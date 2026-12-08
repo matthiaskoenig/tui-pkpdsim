@@ -256,7 +256,19 @@ A release is prepared on a branch, because `develop` takes nothing else, and tag
 3. set the version everywhere: `npm version x.y.z --workspaces --include-workspace-root --no-git-tag-version`, which writes the root, every workspace and `package-lock.json`. It makes no tag: a squash merge would rewrite the commit and leave the tag behind on a commit which is not part of `develop`
 4. make sure everything passes: `npm run typecheck`, `npm test`, `npm run build`, `npm run docs:build`
 5. push the branch, open the pull request against `develop` and merge it once the checks are green
-6. tag the merged commit on `develop` and push the tag:
+6.  pack the resources of the table and make the release with them, from a checkout which has them all. They are 68 MB of compiled models and voice clips, no workflow can build them, and they are what makes a clone of a release a table, so the release is made where they are rather than uploaded to one afterwards:
+
+    ```bash
+    npm run assets:check   # all of them, or there is nothing to pack
+    npm run assets:pack    # writes the two archives and their sha256 files
+    gh release create x.y.z --draft --target develop \
+      tui-pkpdsim-models-x.y.z.tar.gz tui-pkpdsim-voice-x.y.z.tar.gz \
+      tui-pkpdsim-models-x.y.z.tar.gz.sha256 tui-pkpdsim-voice-x.y.z.tar.gz.sha256
+    ```
+
+    `npm run assets:pack` prints that command with the paths it wrote. A draft, because the tag is what publishes it: the notes and the release itself come from the workflow, which is the one copy of them.
+
+7.  tag the merged commit on `develop` and push the tag:
 
     ```bash
     git switch develop
@@ -265,18 +277,14 @@ A release is prepared on a branch, because `develop` takes nothing else, and tag
     git push origin x.y.z
     ```
 
-    This starts `ci.yml` once more on the tagged tree, and when the checks pass it creates the GitHub release from `release-notes/x.y.z.md` and fast-forwards `main` to the tagged commit. Check the version before pushing: a tag can be neither moved nor deleted.
+    This starts `ci.yml` once more on the tagged tree. When the checks pass, the `release` job makes sure the release of the tag carries all four archives, publishes it with the notes of `release-notes/x.y.z.md`, and `sync-main` fast-forwards `main` to the tagged commit. Check the version before pushing: a tag can be neither moved nor deleted.
 
-7.  Put the resources of the table on the release, from a checkout which has them all:
+    A release whose archives are missing fails that job, loudly, and `main` does not move, because `sync-main` waits on it. This is a step which used to be done by hand after the tag and 0.3.0 went out without it: nothing failed, the release page looked finished, and a clone of it was not a table but an empty surface. `npm run assets:released` is the same check and answers for any version:
 
     ```bash
-    npm run assets:check   # all of them, or there is nothing to pack
-    npm run assets:pack    # writes the two archives and their sha256 files
-    gh release upload x.y.z tui-pkpdsim-models-x.y.z.tar.gz tui-pkpdsim-voice-x.y.z.tar.gz \
-      tui-pkpdsim-models-x.y.z.tar.gz.sha256 tui-pkpdsim-voice-x.y.z.tar.gz.sha256
+    npm run assets:released                 # the version of this checkout
+    node scripts/release-assets.mjs --version 0.3.1
     ```
-
-    `npm run assets:pack` prints that command with the paths it wrote. This is what makes a clone of the release a table: an install of it takes these archives, so they belong to every release and a release without them is one which has to be told to run `npm run sync`.
 
 Nothing goes to a registry. The packages are private and a table is served as a build of `apps/table`, so the release is the tag, the notes and `main`. A table is deployed from a tag rather than from a branch:
 

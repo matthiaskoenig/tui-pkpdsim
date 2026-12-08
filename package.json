@@ -35,6 +35,7 @@
     "assets": "node scripts/assets.mjs",
     "assets:check": "node scripts/assets.mjs check",
     "assets:pack": "node scripts/assets.mjs pack",
+    "assets:released": "node scripts/release-assets.mjs",
     "postinstall": "node scripts/assets.mjs --if-missing",
     "sync": "node scripts/sync-assets.mjs",
     "speech:texts": "node scripts/speech.mjs",
