@@ -1,5 +1,5 @@
-# pkpdsim-tui
-[![ci](https://github.com/matthiaskoenig/pkpdsim-tui/actions/workflows/ci.yml/badge.svg)](https://github.com/matthiaskoenig/pkpdsim-tui/actions/workflows/ci.yml) [![documentation](https://github.com/matthiaskoenig/pkpdsim-tui/actions/workflows/docs.yml/badge.svg)](https://github.com/matthiaskoenig/pkpdsim-tui/actions/workflows/docs.yml) [![Documentation](https://img.shields.io/badge/docs-pkpdsim--tui-3f51b5.svg)](https://matthiaskoenig.github.io/pkpdsim-tui) [![TUIO](https://img.shields.io/badge/TUIO-1.1%20%7C%202.0-00897b.svg)](https://tuio.org/) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/license/MIT)
+# tui-pkpdsim
+[![ci](https://github.com/matthiaskoenig/tui-pkpdsim/actions/workflows/ci.yml/badge.svg)](https://github.com/matthiaskoenig/tui-pkpdsim/actions/workflows/ci.yml) [![documentation](https://github.com/matthiaskoenig/tui-pkpdsim/actions/workflows/docs.yml/badge.svg)](https://github.com/matthiaskoenig/tui-pkpdsim/actions/workflows/docs.yml) [![Documentation](https://img.shields.io/badge/docs-tui--pkpdsim-3f51b5.svg)](https://matthiaskoenig.github.io/tui-pkpdsim) [![TUIO](https://img.shields.io/badge/TUIO-1.1%20%7C%202.0-00897b.svg)](https://tuio.org/) [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/license/MIT)
 
 Four tables you can touch, built on the PBPK/PD models of [pkpdsim](https://github.com/matthiaskoenig/pkpdsim). A visitor puts a physical object on a multitouch table, turns it, and the model answers: the blood pressure changes, the liver grows back, the drug moves through the body. The input is [TUIO](https://tuio.org/), which the tables of [Interactive Scape](https://www.interactive-scape.com/) and the [simulator](simulator.md) speak. A mouse works too, so everything also runs on a laptop.
 
@@ -13,6 +13,8 @@ Four tables you can touch, built on the PBPK/PD models of [pkpdsim](https://gith
 | [A liver without a body](apps/perfusion.md) | Keeps a liver alive on a machine and runs the hours |
 
 Everything is one application: it opens on the body of the person at the table, with the four tables on a ring around it, and each table is reached from there. An object says what it is by its marker, which value it carries by its angle, and what it acts on by where it lies; lifting it undoes it. Every table speaks English, German and Spanish, at three levels, and reads itself aloud.
+
+![The circulation table, with two objects on the glass](images/cardiovascular.png)
 
 ## Where to go
 
