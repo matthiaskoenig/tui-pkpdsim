@@ -12,7 +12,7 @@
     "@tui-pkpdsim/cardio-sim": "*",
     "@tui-pkpdsim/core-runtime": "*",
     "@tui-pkpdsim/lobes-sim": "*",
-    "@tui-core/input": "^0.1.0",
-    "@tui-core/kit": "^0.1.0"
+    "@tui-core/input": "^0.1.2",
+    "@tui-core/kit": "^0.1.2"
   }
 }

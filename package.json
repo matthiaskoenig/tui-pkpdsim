@@ -46,7 +46,7 @@
     "docs:build": "uv run zensical build --clean --strict"
   },
   "devDependencies": {
-    "@tui-core/simulator": "^0.1.0",
+    "@tui-core/simulator": "^0.1.2",
     "@types/node": "^26.6.6",
     "jsdom": "^31.0.1",
     "qrcode-generator": "^2.0.4",
