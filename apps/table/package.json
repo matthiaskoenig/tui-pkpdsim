@@ -15,7 +15,7 @@
     "@tui-pkpdsim/glimepiride-table": "*",
     "@tui-pkpdsim/lobes-table": "*",
     "@tui-pkpdsim/perfusion-table": "*",
-    "@tui-core/input": "^0.1.0",
-    "@tui-core/kit": "^0.1.0"
+    "@tui-core/input": "^0.1.2",
+    "@tui-core/kit": "^0.1.2"
   }
 }
