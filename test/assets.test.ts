@@ -16,8 +16,24 @@ const voice = PARTS.find(part => part.id === "voice");
 
 describe("an archive of a release", () => {
   it("is named by what is in it and the version it belongs to", () => {
-    expect(archiveName("models", "0.2.0")).toBe("pkpdsim-tui-models-0.2.0.tar.gz");
-    expect(archiveName("voice", "1.0.0")).toBe("pkpdsim-tui-voice-1.0.0.tar.gz");
+    expect(archiveName("models", "0.3.0")).toBe("tui-pkpdsim-models-0.3.0.tar.gz");
+    expect(archiveName("voice", "1.0.0")).toBe("tui-pkpdsim-voice-1.0.0.tar.gz");
+  });
+
+  // The repository was called `pkpdsim-tui` up to 0.2.4, and the archives of those releases are
+  // on those releases under that name. They cannot be renamed, so a checkout of one of those
+  // tags has to go on asking for what is actually there, or every release before 0.3.0 stops
+  // installing itself.
+  it("asks for what an older release actually carries, which is the older name", () => {
+    expect(archiveName("models", "0.2.4")).toBe("pkpdsim-tui-models-0.2.4.tar.gz");
+    expect(archiveName("voice", "0.1.0")).toBe("pkpdsim-tui-voice-0.1.0.tar.gz");
+  });
+
+  // Compared as three numbers and never as text, or 0.10.0 would sort below 0.3.0 and a release
+  // long after the rename would look for an archive which was never packed.
+  it("compares a version as numbers, so 0.10.0 is after 0.3.0 and not before it", () => {
+    expect(archiveName("models", "0.10.0")).toBe("tui-pkpdsim-models-0.10.0.tar.gz");
+    expect(archiveName("models", "0.2.10")).toBe("pkpdsim-tui-models-0.2.10.tar.gz");
   });
 
   it("is the models of the tables and the clips they read aloud", () => {

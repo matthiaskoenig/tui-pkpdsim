@@ -12,8 +12,8 @@
  * The drawing is in a box of a hundred by a hundred, which is scaled into the room it is given.
  */
 
-import {attributes, mixHex, svg} from "@pkpdsim-tui/tui-kit";
-import type {Box, Voice} from "@pkpdsim-tui/tui-kit";
+import {attributes, mixHex, svg} from "@tui-core/kit";
+import type {Box, Voice} from "@tui-core/kit";
 import {PERFUSION_TEXT} from "./text.ts";
 import type {PerfusionReadout} from "./cards.ts";
 

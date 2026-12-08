@@ -8,14 +8,14 @@
  * the table draws only that half.
  */
 
-import {individualOf, renalFactor} from "@pkpdsim-tui/cardio-sim";
+import {individualOf, renalFactor} from "@tui-pkpdsim/cardio-sim";
 import {
   GLIMEPIRIDE_CONTROLS, GLIMEPIRIDE_DOSE_STEPS, GLIMEPIRIDE_DOSES, NORMAL_CRCL, startingDose,
-} from "@pkpdsim-tui/glimepiride-sim";
-import type {GlimepirideControl} from "@pkpdsim-tui/glimepiride-sim";
-import {namedRole} from "@pkpdsim-tui/tui-kit";
-import type {TableIndividual, Voice} from "@pkpdsim-tui/tui-kit";
-import type {TokenRole} from "@pkpdsim-tui/tuio-input";
+} from "@tui-pkpdsim/glimepiride-sim";
+import type {GlimepirideControl} from "@tui-pkpdsim/glimepiride-sim";
+import {namedRole} from "@tui-core/kit";
+import type {TableIndividual, Voice} from "@tui-core/kit";
+import type {TokenRole} from "@tui-core/input";
 import {GLIMEPIRIDE_TEXT} from "./text.ts";
 
 /** The marker of the dial of the tablets, which is the only object that is not a property. */

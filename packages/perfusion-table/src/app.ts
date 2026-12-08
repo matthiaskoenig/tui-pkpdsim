@@ -9,21 +9,21 @@
 
 import {
   createSolver, fetchSolverAssets, loadCoreHost, sampleAt, toSeries,
-} from "@pkpdsim-tui/core-runtime";
-import type {Series, Solver} from "@pkpdsim-tui/core-runtime";
+} from "@tui-pkpdsim/core-runtime";
+import type {Series, Solver} from "@tui-pkpdsim/core-runtime";
 import {
   PERFUSION_COLUMNS, PERFUSION_SIMULATION, perfusionRequest, REFERENCE_SETTINGS,
-} from "@pkpdsim-tui/perfusion-sim";
-import type {PerfusionSettings} from "@pkpdsim-tui/perfusion-sim";
+} from "@tui-pkpdsim/perfusion-sim";
+import type {PerfusionSettings} from "@tui-pkpdsim/perfusion-sim";
 import {
   createChrome, createInfo, createPlot, createQuiz, createReadout, createTokenLayer, driveHint,
   formatNumber, LAB_ROOM, pointerPoints, surfaceViewport, tokenPoints, visibleStats, words
-} from "@pkpdsim-tui/tui-kit";
-import type {Box, TableHost, Viewport} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {Box, TableHost, Viewport} from "@tui-core/kit";
 import {
   markersOn, openTableInput, rolesOn, unassignedMarkers, valuesFromTokens,
-} from "@pkpdsim-tui/tuio-input";
-import type {TableSnapshot, TableStatus, TrackerOptions} from "@pkpdsim-tui/tuio-input";
+} from "@tui-core/input";
+import type {TableSnapshot, TableStatus, TrackerOptions} from "@tui-core/input";
 import {cardFor, perfusionStats, perfusionTraces} from "./cards.ts";
 import type {PerfusionReadout} from "./cards.ts";
 import {createCircuit} from "./circuit.ts";

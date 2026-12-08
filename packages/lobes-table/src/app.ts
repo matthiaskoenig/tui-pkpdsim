@@ -9,23 +9,23 @@
  * ones of the application, see `apps/table`.
  */
 
-import {createSolver, fetchSolverAssets, loadCoreHost, sampleAt, toSeries} from "@pkpdsim-tui/core-runtime";
-import type {Series, Solver} from "@pkpdsim-tui/core-runtime";
+import {createSolver, fetchSolverAssets, loadCoreHost, sampleAt, toSeries} from "@tui-pkpdsim/core-runtime";
+import type {Series, Solver} from "@tui-pkpdsim/core-runtime";
 import {
   caseChanges, intactStates, loadLobeConfig, loadLobeData, lobeRequest,
   remnantFraction,
-} from "@pkpdsim-tui/lobes-sim";
-import type {Lobe, LobeConfig, LobeState} from "@pkpdsim-tui/lobes-sim";
+} from "@tui-pkpdsim/lobes-sim";
+import type {Lobe, LobeConfig, LobeState} from "@tui-pkpdsim/lobes-sim";
 import {
   bodyName, chooseQuery, createChrome, createInfo, createQuiz, createReadout, createTokenLayer,
   driveHint, formatNumber, pointerPoints, surfaceViewport, visibleStats, words
-} from "@pkpdsim-tui/tui-kit";
-import type {ChoiceGroup, Pictogram, TableHost} from "@pkpdsim-tui/tui-kit";
-import {bodyParameters} from "@pkpdsim-tui/cardio-sim";
-import {markersOn, openTableInput, rolesOn, valueFromAngle} from "@pkpdsim-tui/tuio-input";
+} from "@tui-core/kit";
+import type {ChoiceGroup, Pictogram, TableHost} from "@tui-core/kit";
+import {bodyParameters} from "@tui-pkpdsim/cardio-sim";
+import {markersOn, openTableInput, rolesOn, valueFromAngle} from "@tui-core/input";
 import type {
   TableSnapshot, TableStatus, TokenRole,
-} from "@pkpdsim-tui/tuio-input";
+} from "@tui-core/input";
 import {cardFor, lobeStats} from "./cards.ts";
 import type {Sample} from "./cards.ts";
 import {createLiverScene, plotBox} from "./scene.ts";

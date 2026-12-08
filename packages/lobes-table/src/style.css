@@ -1,4 +1,4 @@
-/* The surface, the objects and the panels are shared; see @pkpdsim-tui/tui-kit. */
+/* The surface, the objects and the panels are shared; see @tui-core/kit. */
 
 /* The organ the blocks are the segments of: it stands behind them and they are clipped to it,
    so that a mosaic of eight rectangles is read as a liver. */

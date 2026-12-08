@@ -5,8 +5,8 @@
  * solver returned.
  */
 
-import {heartColumn} from "@pkpdsim-tui/cardio-sim";
-import type {HeartCase} from "@pkpdsim-tui/cardio-sim";
+import {heartColumn} from "@tui-pkpdsim/cardio-sim";
+import type {HeartCase} from "@tui-pkpdsim/cardio-sim";
 
 /** The last solved beat, as the phase of the cycle from the start of the beat to its end. */
 export interface BeatCycle {

@@ -2,10 +2,10 @@
  * What the liver says: the numbers of the bands at the edges, and the card beside an object.
  */
 
-import {clamp, formatNumber, words} from "@pkpdsim-tui/tui-kit";
-import type {StatDefinition, TokenCard, TokenGlyph, Voice} from "@pkpdsim-tui/tui-kit";
+import {clamp, formatNumber, words} from "@tui-core/kit";
+import type {StatDefinition, TokenCard, TokenGlyph, Voice} from "@tui-core/kit";
 import {LOBE_TEXT} from "./text.ts";
-import type {TableToken, TokenRole} from "@pkpdsim-tui/tuio-input";
+import type {TableToken, TokenRole} from "@tui-core/input";
 import {operationName} from "./operations.ts";
 import type {Operation} from "./operations.ts";
 

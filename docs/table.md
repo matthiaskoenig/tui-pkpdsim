@@ -5,8 +5,8 @@ A multitouch table with object recognition is a browser, a tracker and a sheet o
 ## Install it
 
 ```bash
-git clone https://github.com/matthiaskoenig/pkpdsim-tui.git
-cd pkpdsim-tui
+git clone https://github.com/matthiaskoenig/tui-pkpdsim.git
+cd tui-pkpdsim
 npm install
 ```
 

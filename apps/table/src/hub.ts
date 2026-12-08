@@ -8,15 +8,15 @@
  * the tables, which number them from 1, and a visitor who has just walked up has their hands.
  */
 
-import {figureScale, loadAnatomy, referenceBody} from "@pkpdsim-tui/cardio-sim";
-import type {Body} from "@pkpdsim-tui/cardio-sim";
-import {openTableInput} from "@pkpdsim-tui/tuio-input";
-import type {TableSnapshot, TableStatus, TrackerOptions} from "@pkpdsim-tui/tuio-input";
+import {figureScale, loadAnatomy, referenceBody} from "@tui-pkpdsim/cardio-sim";
+import type {Body} from "@tui-pkpdsim/cardio-sim";
+import {openTableInput} from "@tui-core/input";
+import type {TableSnapshot, TableStatus, TrackerOptions} from "@tui-core/input";
 import {
   attributes, chooseQuery, createInfo, ICONS, LAB_ROOM, pointerPoints, readStars, reportStatus,
   SAY_PATH, SAY_WAVES, surfaceViewport, svg, watchStars, words
-} from "@pkpdsim-tui/tui-kit";
-import type {GlyphKind, TableApp, TableHost, Viewport, Voice} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {GlyphKind, TableApp, TableHost, Viewport, Voice} from "@tui-core/kit";
 import {ABOUT, entryCopy, OVERVIEW, TABLES} from "./tables.ts";
 import type {TableEntry} from "./tables.ts";
 import {personLine} from "./person.ts";

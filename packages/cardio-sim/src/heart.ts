@@ -9,8 +9,8 @@
  * than only what is. Time is in minutes, which is the unit of the model.
  */
 
-import {linspace} from "@pkpdsim-tui/core-runtime";
-import type {SimulationRequest, SimulationResult} from "@pkpdsim-tui/core-runtime";
+import {linspace} from "@tui-pkpdsim/core-runtime";
+import type {SimulationRequest, SimulationResult} from "@tui-pkpdsim/core-runtime";
 import type {HeartCase, HeartSummary, Series} from "./types.ts";
 
 /** The parameter of the model each control writes. */

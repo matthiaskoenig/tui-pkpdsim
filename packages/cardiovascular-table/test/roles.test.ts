@@ -1,13 +1,13 @@
 import {describe, expect, it} from "vitest";
 import reference from "../../../packages/cardio-sim/test/fixtures/pressure-reference.json" with {type: "json"};
-import {parsePressureReference} from "@pkpdsim-tui/cardio-sim";
-import {createVoice} from "@pkpdsim-tui/tui-kit";
-import {roleForMarker, valueFromAngle} from "@pkpdsim-tui/tuio-input";
-import type {TableToken} from "@pkpdsim-tui/tuio-input";
+import {parsePressureReference} from "@tui-pkpdsim/cardio-sim";
+import {createVoice} from "@tui-core/kit";
+import {roleForMarker, valueFromAngle} from "@tui-core/input";
+import type {TableToken} from "@tui-core/input";
 import {
   cardiovascularRoles, controlsFromTokens, heartControlsFromTokens,
 } from "../src/roles.ts";
-import {unassignedMarkers} from "@pkpdsim-tui/tuio-input";
+import {unassignedMarkers} from "@tui-core/input";
 
 const pressure = parsePressureReference(reference);
 

@@ -6,11 +6,11 @@
  * move with them. A segment that lost a branch or was taken away says so where it lies.
  */
 
-import type {Lobe, LobeState} from "@pkpdsim-tui/lobes-sim";
+import type {Lobe, LobeState} from "@tui-pkpdsim/lobes-sim";
 import {
   attributes, clamp, formatNumber, mixHex, perfusionColor, PERFUSION_NEUTRAL, svg, vesselWidth,
-} from "@pkpdsim-tui/tui-kit";
-import type {Box, Viewport, Voice} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {Box, Viewport, Voice} from "@tui-core/kit";
 import {LOBE_TEXT} from "./text.ts";
 import {liverLayout} from "./layout.ts";
 import {monitorWidth} from "./monitors.ts";

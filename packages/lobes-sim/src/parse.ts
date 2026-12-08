@@ -1,6 +1,6 @@
 /** Runtime validation of the exported lobe data and of the configuration of a compiled liver. */
 
-import {assetJson} from "@pkpdsim-tui/core-runtime";
+import {assetJson} from "@tui-pkpdsim/core-runtime";
 import type {Lobe, LobeCase, LobeConfig, LobeData, LobeSpecies} from "./types.ts";
 
 function record(value: unknown, what: string): Record<string, unknown> {

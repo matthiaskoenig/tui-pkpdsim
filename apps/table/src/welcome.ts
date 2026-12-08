@@ -15,12 +15,12 @@
  * the surface itself rather than waiting for the table which comes after it.
  */
 
-import {openTableInput} from "@pkpdsim-tui/tuio-input";
+import {openTableInput} from "@tui-core/input";
 import {
   createPress, createVoice, languageOptions, LEVELS, pictogram, pointerPoints, sayHtml, sayLabel,
   words,
-} from "@pkpdsim-tui/tui-kit";
-import type {Level, Locale} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {Level, Locale} from "@tui-core/kit";
 import {HUB_TEXT} from "./text.ts";
 
 /** What the two questions answered. */

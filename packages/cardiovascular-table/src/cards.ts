@@ -8,12 +8,12 @@
  * object and drives the anatomy, and the heart follows a moment later.
  */
 
-import type {HeartSummary, PressureSolution} from "@pkpdsim-tui/cardio-sim";
-import {clamp, formatFactor, formatNumber, words} from "@pkpdsim-tui/tui-kit";
-import type {StatDefinition, TokenCard, TokenGlyph, Voice} from "@pkpdsim-tui/tui-kit";
+import type {HeartSummary, PressureSolution} from "@tui-pkpdsim/cardio-sim";
+import {clamp, formatFactor, formatNumber, words} from "@tui-core/kit";
+import type {StatDefinition, TokenCard, TokenGlyph, Voice} from "@tui-core/kit";
 import {CARDIO_TEXT} from "./text.ts";
-import {valueFromAngle} from "@pkpdsim-tui/tuio-input";
-import type {TableToken, TokenRole} from "@pkpdsim-tui/tuio-input";
+import {valueFromAngle} from "@tui-core/input";
+import type {TableToken, TokenRole} from "@tui-core/input";
 
 /** What the table has solved: the pulsatile heart, and the steady network of the anatomy. */
 export interface CardioReadout {

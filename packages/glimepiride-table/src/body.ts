@@ -9,9 +9,9 @@
  * numbers which all mean millimoles.
  */
 
-import {attributes, formatNumber, svg} from "@pkpdsim-tui/tui-kit";
-import type {Box, Voice} from "@pkpdsim-tui/tui-kit";
-import type {Body} from "@pkpdsim-tui/cardio-sim";
+import {attributes, formatNumber, svg} from "@tui-core/kit";
+import type {Box, Voice} from "@tui-core/kit";
+import type {Body} from "@tui-pkpdsim/cardio-sim";
 import {GLIMEPIRIDE_TEXT} from "./text.ts";
 
 /** One part of the body a bubble stands on. */

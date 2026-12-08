@@ -3,8 +3,8 @@
  * why every setting is given before the initial values are resolved rather than as a change.
  */
 
-import {linspace} from "@pkpdsim-tui/core-runtime";
-import type {SimulationRequest} from "@pkpdsim-tui/core-runtime";
+import {linspace} from "@tui-pkpdsim/core-runtime";
+import type {SimulationRequest} from "@tui-pkpdsim/core-runtime";
 import {parametersOf} from "./settings.ts";
 import type {PerfusionSettings} from "./settings.ts";
 

@@ -9,8 +9,8 @@
  * between the two rather than a number to remember.
  */
 
-import {attributes, clamp, formatNumber, LAB_ROOM, svg} from "@pkpdsim-tui/tui-kit";
-import type {Box, Viewport, Voice} from "@pkpdsim-tui/tui-kit";
+import {attributes, clamp, formatNumber, LAB_ROOM, svg} from "@tui-core/kit";
+import type {Box, Viewport, Voice} from "@tui-core/kit";
 import {LOBE_TEXT} from "./text.ts";
 import {tickOf} from "./course.ts";
 

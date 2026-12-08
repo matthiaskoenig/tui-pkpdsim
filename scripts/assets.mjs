@@ -38,7 +38,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(root, "apps", "table", "public");
 
 /** The repository the archives of a release come from. */
-const REPOSITORY = "matthiaskoenig/pkpdsim-tui";
+const REPOSITORY = "matthiaskoenig/tui-pkpdsim";
 
 /** The files of one compiled model, which is what a table loads before it can solve anything. */
 function solver(folder) {
@@ -95,8 +95,34 @@ async function version() {
 }
 
 /** What one archive of a release is called. */
+/** The name the repository carries now, and the one it carried up to 0.2.4. */
+const PREFIX = "tui-pkpdsim";
+const FORMER_PREFIX = "pkpdsim-tui";
+
+/** The first release whose archives were packed under the name of the renamed repository. */
+const RENAMED_AT = [0, 3, 0];
+
+/**
+ * Whether `version` is older than `mark`, compared as the numbers it is made of.
+ *
+ * Never as text: "0.10.0" sorts before "0.3.0" that way, and a release long after the rename
+ * would then ask the release server for an archive which was never packed.
+ */
+function olderThan(version, mark) {
+  const parts = version.split(".").map(part => Number.parseInt(part, 10) || 0);
+  for (const [index, bound] of mark.entries()) {
+    const part = parts[index] ?? 0;
+    if (part !== bound) return part < bound;
+  }
+  return false;
+}
+
 export function archiveName(id, release) {
-  return `pkpdsim-tui-${id}-${release}.tar.gz`;
+  // The archives of 0.1.0 to 0.2.4 are on those releases under the name the repository had
+  // then. They cannot be renamed where they lie, so a checkout of one of those tags goes on
+  // asking for what is actually there and installs itself.
+  const prefix = olderThan(release, RENAMED_AT) ? FORMER_PREFIX : PREFIX;
+  return `${prefix}-${id}-${release}.tar.gz`;
 }
 
 async function exists(path) {
@@ -223,7 +249,7 @@ async function published(url) {
 
 async function take(part, options, release, say) {
   const url = `${baseUrl(options, release)}/${archiveName(part.id, release)}`;
-  const folder = await mkdtemp(join(tmpdir(), "pkpdsim-tui-"));
+  const folder = await mkdtemp(join(tmpdir(), "tui-pkpdsim-"));
   const archive = join(folder, archiveName(part.id, release));
   try {
     say(`  taking ${part.what} of ${release}`);
@@ -291,7 +317,7 @@ async function fetchParts(options) {
   if (wanted.length === 0) return;
   if (options.ifMissing) {
     process.stdout.write(
-      `pkpdsim-tui: taking ${wanted.map(part => part.what).join(" and ")} from the release of `
+      `tui-pkpdsim: taking ${wanted.map(part => part.what).join(" and ")} from the release of `
       + `${release}.\n  They are tens of megabytes and this is done once.\n`);
   }
   for (const part of wanted) await take(part, options, release, say);
@@ -335,7 +361,7 @@ if (process.argv[1] !== undefined
   // The checks of the repository need none of this and run on every push, so an install there
   // does not pull 50 MB it will not open. A machine of a booth has no CI in its environment.
   if (installing(argv) && process.env["CI"] !== undefined && process.env["CI"] !== "") {
-    process.stdout.write("pkpdsim-tui: the resources of the release are not taken in CI.\n");
+    process.stdout.write("tui-pkpdsim: the resources of the release are not taken in CI.\n");
   } else {
     try {
       await main(argv);

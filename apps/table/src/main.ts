@@ -25,11 +25,11 @@
 import {
   chooseQuery, clearStars, createLab, createSettings, createVoice, languageOptions, LEVELS,
   voiceOf, watchSay, words,
-} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
 import type {
   ChoiceGroup, GlyphKind, LabOptions, TableApp, TableHost, Voice,
-} from "@pkpdsim-tui/tui-kit";
-import {carryTracker, markerIds} from "@pkpdsim-tui/tuio-input";
+} from "@tui-core/kit";
+import {carryTracker, markerIds} from "@tui-core/input";
 import {startAbout} from "./about.ts";
 import {askWelcome} from "./welcome.ts";
 import {askPerson, personLine, personOf, writePerson} from "./person.ts";
@@ -215,7 +215,7 @@ async function start(): Promise<void> {
   const title = about
     ? copy.about.title
     : entry === undefined ? copy.heading : entryCopy(voice, entry.id).title;
-  document.title = `${title} | pkpdsim-tui`;
+  document.title = `${title} | tui-pkpdsim`;
   // The page says which language it is in, and how much it says, so that the type and the
   // spacing of a table for a six year old can be the type of a table for a six year old.
   document.documentElement.lang = voice.locale;

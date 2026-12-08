@@ -6,11 +6,11 @@
  * relative and start at the end of the run wherever the object is put down.
  */
 
-import {PERFUSION_CONTROLS} from "@pkpdsim-tui/perfusion-sim";
-import type {PerfusionControl} from "@pkpdsim-tui/perfusion-sim";
-import {namedRole} from "@pkpdsim-tui/tui-kit";
-import type {Voice} from "@pkpdsim-tui/tui-kit";
-import type {TokenRole} from "@pkpdsim-tui/tuio-input";
+import {PERFUSION_CONTROLS} from "@tui-pkpdsim/perfusion-sim";
+import type {PerfusionControl} from "@tui-pkpdsim/perfusion-sim";
+import {namedRole} from "@tui-core/kit";
+import type {Voice} from "@tui-core/kit";
+import type {TokenRole} from "@tui-core/input";
 import {PERFUSION_TEXT} from "./text.ts";
 
 /** The dial of the hours, which is the only object that is not a setting of the machine. */

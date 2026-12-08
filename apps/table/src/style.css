@@ -1,5 +1,5 @@
-/* The surface, the objects and the panels are shared; see @pkpdsim-tui/tui-kit. */
-@import "@pkpdsim-tui/tui-kit/table.css";
+/* The surface, the objects and the panels are shared; see @tui-core/kit. */
+@import "@tui-core/kit/table.css";
 
 /* The heading of the landing page: what the whole table is for, before anything is touched. */
 .hub-heading {

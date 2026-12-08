@@ -14,20 +14,20 @@
 import {
   bodyParameters, bodyReference, defaultControls, flowScale, heartCase, heartRequest,
   loadAnatomy, loadCardiovascularData, loadHeartConfig, solvePressure,
-} from "@pkpdsim-tui/cardio-sim";
+} from "@tui-pkpdsim/cardio-sim";
 import type {
   HeartConfig, HeartControls, HeartSummary, PressureControls, PressureSolution,
-} from "@pkpdsim-tui/cardio-sim";
-import {createSolver, fetchSolverAssets, loadCoreHost} from "@pkpdsim-tui/core-runtime";
-import type {Solver} from "@pkpdsim-tui/core-runtime";
-import {markersOn, openTableInput, rolesOn} from "@pkpdsim-tui/tuio-input";
-import type {TableSnapshot, TableStatus} from "@pkpdsim-tui/tuio-input";
-import {unassignedMarkers, winningTokens} from "@pkpdsim-tui/tuio-input";
+} from "@tui-pkpdsim/cardio-sim";
+import {createSolver, fetchSolverAssets, loadCoreHost} from "@tui-pkpdsim/core-runtime";
+import type {Solver} from "@tui-pkpdsim/core-runtime";
+import {markersOn, openTableInput, rolesOn} from "@tui-core/input";
+import type {TableSnapshot, TableStatus} from "@tui-core/input";
+import {unassignedMarkers, winningTokens} from "@tui-core/input";
 import {
   bodyName, chooseQuery, createChrome, createInfo, createQuiz, createReadout, createTokenLayer,
   driveHint, formatFactor, formatNumber, pointerPoints, surfaceViewport, visibleStats, words
-} from "@pkpdsim-tui/tui-kit";
-import type {ChoiceGroup, TableHost} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {ChoiceGroup, TableHost} from "@tui-core/kit";
 import {beatCycle, sampleBeat} from "./beat.ts";
 import {createBeats} from "./beats.ts";
 import {createHepatic} from "./hepatic.ts";

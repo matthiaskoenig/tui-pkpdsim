@@ -13,10 +13,10 @@
  * organs, which sit on each other in the abdomen.
  */
 
-import type {Body, PressureReference, PressureSolution} from "@pkpdsim-tui/cardio-sim";
+import type {Body, PressureReference, PressureSolution} from "@tui-pkpdsim/cardio-sim";
 import {
   attributes, line, organName, organRadius, perfusionColor, svg, vesselWidth,
-} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
 
 /**
  * How wide a vessel of this figure is. A vessel is as wide as the square root of its flow, so
@@ -31,7 +31,7 @@ function width(flow: number): number {
 function radius(flow: number): number {
   return organRadius(flow, 0.8, 1.25, 3.2);
 }
-import type {Voice} from "@pkpdsim-tui/tui-kit";
+import type {Voice} from "@tui-core/kit";
 import {CARDIO_TEXT} from "./text.ts";
 import type {BeatCycle, BeatFrame} from "./beat.ts";
 

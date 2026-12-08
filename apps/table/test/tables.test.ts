@@ -2,7 +2,7 @@
 
 import {describe, expect, it} from "vitest";
 
-import {createVoice, languageOptions, LEVELS, LOCALES, say} from "@pkpdsim-tui/tui-kit";
+import {createVoice, languageOptions, LEVELS, LOCALES, say} from "@tui-core/kit";
 import {
   entryCopy, OVERVIEW, selectedTable, TABLES, tableOf,
 } from "../src/tables.ts";

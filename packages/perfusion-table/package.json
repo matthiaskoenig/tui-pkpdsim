@@ -1,6 +1,6 @@
 {
-  "name": "@pkpdsim-tui/perfusion-table",
-  "version": "0.2.4",
+  "name": "@tui-pkpdsim/perfusion-table",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "The machine perfusion table: the pump, the oxygen and the temperature of a liver kept alive outside the body",
@@ -9,9 +9,9 @@
     "./text": "./src/text.ts"
   },
   "dependencies": {
-    "@pkpdsim-tui/core-runtime": "*",
-    "@pkpdsim-tui/perfusion-sim": "*",
-    "@pkpdsim-tui/tui-kit": "*",
-    "@pkpdsim-tui/tuio-input": "*"
+    "@tui-pkpdsim/core-runtime": "*",
+    "@tui-pkpdsim/perfusion-sim": "*",
+    "@tui-core/input": "^0.1.0",
+    "@tui-core/kit": "^0.1.0"
   }
 }

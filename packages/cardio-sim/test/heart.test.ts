@@ -12,7 +12,7 @@ import {
   normalizeHeartControls,
 } from "../src/heart.ts";
 import type {HeartConfig, HeartControls} from "../src/heart.ts";
-import type {SimulationResult} from "@pkpdsim-tui/core-runtime";
+import type {SimulationResult} from "@tui-pkpdsim/core-runtime";
 
 const config = cases.config as unknown as HeartConfig;
 

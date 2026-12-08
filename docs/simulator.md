@@ -23,7 +23,7 @@ The table and the simulator are two apps, so `npm run dev` starts one of each an
 
 The **Application** field above the surface takes any address, so the simulator drives an application somewhere else just as well. The embedded one gets no mouse: the surface over it owns the pointer, which is what a real table is like. To use a table with the mouse, open it in a window of its own, where the digit keys put an object down under the pointer, dragging moves it, the wheel turns it, backspace lifts it and escape leaves a table for the body.
 
-`npm run simulator` starts the simulator alone. Its options are said to the script itself, `node packages/tuio-simulator/src/server.mjs --host 0.0.0.0 --rate 30`, because npm keeps the flags of `npm run` for itself: `--table <url>` is the table it drives, `--port` the tracker, `--page-port` the page, and `--host`, `--tuio`, `--transport`, `--rate` and `--allow-origin` the rest. [Development](development.md#the-two-apps-and-their-flags) has the whole list of both apps. Two apps are two forwarded ports: `ssh -L 5173:localhost:5173 -L 3344:localhost:3344 <machine>`.
+`npm run simulator` starts the simulator alone. Its options are said to the script itself, `node scripts/simulator.mjs --host 0.0.0.0 --rate 30`, because npm keeps the flags of `npm run` for itself: `--table <url>` is the table it drives, `--port` the tracker, `--page-port` the page, and `--host`, `--tuio`, `--transport`, `--rate` and `--allow-origin` the rest. [Development](development.md#the-two-apps-and-their-flags) has the whole list of both apps. Two apps are two forwarded ports: `ssh -L 5173:localhost:5173 -L 3344:localhost:3344 <machine>`.
 
 ## Drive it
 

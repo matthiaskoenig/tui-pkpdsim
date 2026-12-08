@@ -21,7 +21,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** A repository with nothing in it but the script under test. */
 async function repository(): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), "pkpdsim-tui-sync-"));
+  const directory = await mkdtemp(join(tmpdir(), "tui-pkpdsim-sync-"));
   await mkdir(join(directory, "scripts"), {recursive: true});
   await cp(join(root, "scripts", "sync-assets.mjs"), join(directory, "scripts", "sync-assets.mjs"));
   return directory;

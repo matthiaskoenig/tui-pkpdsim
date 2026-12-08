@@ -46,7 +46,7 @@ jobs:
 
   deploy:
     needs: docs
-    # only the default branch publishes to https://matthiaskoenig.github.io/pkpdsim-tui
+    # only the default branch publishes to https://matthiaskoenig.github.io/tui-pkpdsim
     if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     timeout-minutes: 10

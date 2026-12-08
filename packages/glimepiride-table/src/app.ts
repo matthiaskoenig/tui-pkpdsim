@@ -11,23 +11,23 @@
 
 import {
   createSolver, fetchSolverAssets, loadCoreHost, sampleAt, toSeries,
-} from "@pkpdsim-tui/core-runtime";
-import type {Series, Solver} from "@pkpdsim-tui/core-runtime";
+} from "@tui-pkpdsim/core-runtime";
+import type {Series, Solver} from "@tui-pkpdsim/core-runtime";
 import {
   finalValue, GLIMEPIRIDE_COLUMNS, GLIMEPIRIDE_DOSES, glimepirideRequest, NORMAL_CRCL,
   pharmacokinetics, referenceIndividual, startingDose,
-} from "@pkpdsim-tui/glimepiride-sim";
-import type {GlimepirideIndividual, Sex} from "@pkpdsim-tui/glimepiride-sim";
-import {loadAnatomy, renalFactor} from "@pkpdsim-tui/cardio-sim";
+} from "@tui-pkpdsim/glimepiride-sim";
+import type {GlimepirideIndividual, Sex} from "@tui-pkpdsim/glimepiride-sim";
+import {loadAnatomy, renalFactor} from "@tui-pkpdsim/cardio-sim";
 import {
   chooseQuery, createChrome, createInfo, createPlot, createQuiz, createReadout, createTokenLayer,
   driveHint, formatNumber, LAB_ROOM, pointerPoints, surfaceViewport, visibleStats, words
-} from "@pkpdsim-tui/tui-kit";
-import type {Box, ChoiceGroup, TableHost} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {Box, ChoiceGroup, TableHost} from "@tui-core/kit";
 import {
   markersOn, openTableInput, rolesOn, unassignedMarkers, valuesFromTokens,
-} from "@pkpdsim-tui/tuio-input";
-import type {TableSnapshot, TableStatus, TrackerOptions} from "@pkpdsim-tui/tuio-input";
+} from "@tui-core/input";
+import type {TableSnapshot, TableStatus, TrackerOptions} from "@tui-core/input";
 import {
   cardFor, categoryOf, formatValue, glimepirideStats, glimepirideTraces, MICROMOLAR,
 } from "./cards.ts";

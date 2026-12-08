@@ -11,9 +11,9 @@
  * hypertension is measured by, so it is drawn as the gap it is.
  */
 
-import type {PressureSolution} from "@pkpdsim-tui/cardio-sim";
-import {attributes, formatNumber, svg} from "@pkpdsim-tui/tui-kit";
-import type {Viewport, Voice} from "@pkpdsim-tui/tui-kit";
+import type {PressureSolution} from "@tui-pkpdsim/cardio-sim";
+import {attributes, formatNumber, svg} from "@tui-core/kit";
+import type {Viewport, Voice} from "@tui-core/kit";
 import {ceilingOf} from "./beats.ts";
 import {COLUMN, placePanel} from "./layout.ts";
 import {CARDIO_TEXT} from "./text.ts";

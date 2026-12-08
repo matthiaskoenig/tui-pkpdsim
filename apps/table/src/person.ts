@@ -17,13 +17,13 @@
 import {
   AGE_RANGE, clampAge, clampHeight, clampWeight, figureScale, HEIGHT_RANGE, individualOf,
   loadAnatomy, referenceBody, WEIGHT_RANGE,
-} from "@pkpdsim-tui/cardio-sim";
-import type {Individual, Sex} from "@pkpdsim-tui/cardio-sim";
-import {openTableInput} from "@pkpdsim-tui/tuio-input";
+} from "@tui-pkpdsim/cardio-sim";
+import type {Individual, Sex} from "@tui-pkpdsim/cardio-sim";
+import {openTableInput} from "@tui-core/input";
 import {
   bodyName, createPress, pictogram, pointerPoints, sayHtml, sayLabel,
-} from "@pkpdsim-tui/tui-kit";
-import type {Voice} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {Voice} from "@tui-core/kit";
 import {HUB_TEXT} from "./text.ts";
 
 /** How tall a grown up stands on this screen, in pixels, and the height the two are drawn at. */

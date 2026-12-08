@@ -7,8 +7,8 @@
  * the course, where the curve is log linear.
  */
 
-import {peak, trapezoid} from "@pkpdsim-tui/core-runtime";
-import type {Series} from "@pkpdsim-tui/core-runtime";
+import {peak, trapezoid} from "@tui-pkpdsim/core-runtime";
+import type {Series} from "@tui-pkpdsim/core-runtime";
 
 export interface Pharmacokinetics {
   /** The highest concentration of the course. */

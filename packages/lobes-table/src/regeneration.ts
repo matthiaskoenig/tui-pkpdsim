@@ -8,8 +8,8 @@
  * of the organ.
  */
 
-import {attributes, formatNumber, svg} from "@pkpdsim-tui/tui-kit";
-import type {Box, Voice} from "@pkpdsim-tui/tui-kit";
+import {attributes, formatNumber, svg} from "@tui-core/kit";
+import type {Box, Voice} from "@tui-core/kit";
 import {LOBE_TEXT} from "./text.ts";
 import {tickOf} from "./course.ts";
 import {operationName} from "./operations.ts";

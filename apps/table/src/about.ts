@@ -9,10 +9,10 @@
 
 import {
   createInfo, pointerPoints, tokenPoints, words
-} from "@pkpdsim-tui/tui-kit";
-import type {TableApp, TableHost} from "@pkpdsim-tui/tui-kit";
-import {openTableInput} from "@pkpdsim-tui/tuio-input";
-import type {TableSnapshot} from "@pkpdsim-tui/tuio-input";
+} from "@tui-core/kit";
+import type {TableApp, TableHost} from "@tui-core/kit";
+import {openTableInput} from "@tui-core/input";
+import type {TableSnapshot} from "@tui-core/input";
 
 import {LAB_QR_PATH, LAB_QR_SIZE, LAB_URL} from "./qr.ts";
 import {HUB_TEXT} from "./text.ts";
@@ -78,7 +78,7 @@ ${escapeHtml(kit.back)}
           }</ul>
           <!-- Which release is on this glass. A name and a number say the same in every
                language, so it is the one line of this page which is not translated. -->
-          <p class="about-version">pkpdsim-tui ${escapeHtml(__TABLE_VERSION__)}</p>
+          <p class="about-version">tui-pkpdsim ${escapeHtml(__TABLE_VERSION__)}</p>
         </section>
         <section class="about-card">
           <h2>${escapeHtml(copy.licenceTitle)}</h2>

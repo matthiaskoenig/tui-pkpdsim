@@ -1,6 +1,6 @@
 /** The `config.json` beside the compiled heart: what one run of it asks for. */
 
-import {assetJson} from "@pkpdsim-tui/core-runtime";
+import {assetJson} from "@tui-pkpdsim/core-runtime";
 import type {HeartConfig} from "./heart.ts";
 
 function numberAt(source: Record<string, unknown>, key: string, what: string): number {

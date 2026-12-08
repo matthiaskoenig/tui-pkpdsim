@@ -4,14 +4,11 @@
 
 | Path | What is in it |
 | --- | --- |
-| `packages/tuio-input` | TUIO 2.0 and the mouse behind one `TableInput` interface, and the role, angle and target vocabulary |
-| `packages/tui-kit` | What every application shares: the surface, the dials, pictures and cards of the objects, the band of numbers, the panel in the corner, the notes behind the elements and the course below the scene |
 | `packages/core-runtime` | A compiled SBML model on the sbmlsim-core WebAssembly runtime, solved with SUNDIALS IDA in a Web Worker |
 | `packages/cardio-sim` | The steady pressure network of the cardiovascular model and the loaders of the exported data |
 | `packages/lobes-sim` | The lobed liver: the states of a segment, the parameters they change and the request that solves them |
 | `packages/glimepiride-sim` | The glimepiride individual, the request that solves them and the pharmacokinetics of the result |
 | `packages/perfusion-sim` | The machine perfusion: the settings of the machine, the parameters they are, and the request that solves six hours of it |
-| `packages/tuio-simulator` | The TUIO simulator: a control page and the tracker that serves it, on plain `node`, in either version of the protocol and over either transport |
 | `packages/cardiovascular-table` | The cardiovascular table: its scene, its objects, its cards and what it says about itself |
 | `packages/lobes-table` | The lobed liver table |
 | `packages/glimepiride-table` | The glimepiride table |
@@ -64,8 +61,8 @@ They travel with a release instead, as two archives of the tag:
 
 | Archive | What is in it | Packed |
 | --- | --- | --- |
-| `pkpdsim-tui-models-<version>.tar.gz` | `assets/`: the compiled models of the four tables, their runtimes and their reference data | 4 MB |
-| `pkpdsim-tui-voice-<version>.tar.gz` | `audio/`: the clips of the three languages and the texts they were recorded from | 49 MB |
+| `tui-pkpdsim-models-<version>.tar.gz` | `assets/`: the compiled models of the four tables, their runtimes and their reference data | 4 MB |
+| `tui-pkpdsim-voice-<version>.tar.gz` | `audio/`: the clips of the three languages and the texts they were recorded from | 49 MB |
 
 Each has a `.sha256` beside it, which is checked before anything is unpacked. `scripts/assets.mjs` is both halves of this:
 
@@ -124,7 +121,7 @@ uv run python scripts/export_model.py --sbml ../pkpdsim/models/rat_liver_nmp_fla
 
 `npm run speech` writes the clips a table reads aloud. `scripts/speech.mjs` imports the copy modules straight into `node`, which reads TypeScript of its own, so there is one copy of the text and no build step between it and the clips. [Languages and the voice](languages.md) covers the engines and what is recorded.
 
-A table is developed against the [simulator](simulator.md) of `packages/tuio-simulator`, which is a tracker like the table is. `npm run dev` starts one of each app: the simulator, which is the tracker on 3333 and the surface which drives it on 3344, and the table on 5173, pointed at that tracker and carrying it at `/tuio` so that no address of a page names a machine. A table on another machine is then the port of the table, `ssh -L 5173:localhost:5173 <machine>`, and the surface beside it is the port of the simulator.
+A table is developed against the [simulator](simulator.md), which is `@tui-core/simulator` and a tracker like the table is. `npm run dev` starts one of each app: the simulator, which is the tracker on 3333 and the surface which drives it on 3344, and the table on 5173, pointed at that tracker and carrying it at `/tuio` so that no address of a page names a machine. A table on another machine is then the port of the table, `ssh -L 5173:localhost:5173 <machine>`, and the surface beside it is the port of the simulator.
 
 ### The two apps and their flags
 
@@ -199,11 +196,11 @@ Two rules follow from that, and a table which breaks either of them is a table w
 
 ## The input layer
 
-`packages/tuio-input` speaks TUIO 2.0 and TUIO 1.1 over WebSocket, through the [`tuio-client`](https://github.com/InteractiveScapeGmbH/tuio_client_js) package of Interactive Scape. That package ships no WebSocket receiver, so the repository carries one built on [`osc-js`](https://github.com/adzialocha/osc-js). A browser cannot take the UDP a tracker usually sends, which is why a table has to offer the bundles over a WebSocket; [tuio.org](https://tuio.org/) has the protocol itself.
+[`@tui-core/input`](https://github.com/matthiaskoenig/tui-core) speaks TUIO 2.0 and TUIO 1.1 over WebSocket, through the [`tuio-client`](https://github.com/InteractiveScapeGmbH/tuio_client_js) package of Interactive Scape. That package ships no WebSocket receiver, so `tui-core` carries one built on [`osc-js`](https://github.com/adzialocha/osc-js). A browser cannot take the UDP a tracker usually sends, which is why a table has to offer the bundles over a WebSocket; [tuio.org](https://tuio.org/) has the protocol itself.
 
 What an application sees of it is one small shape:
 
-| TUIO 2.0 | In `packages/tuio-input` |
+| TUIO 2.0 | In `@tui-core/input` |
 | --- | --- |
 | `Tuio20Object.token` with `cId` | `TableToken.marker` |
 | `Tuio20Token.position` | `TableToken.x`, `TableToken.y`, fractions of the sensor |
@@ -222,13 +219,13 @@ Everything that carries logic is a pure function and is tested without a socket:
 
 ## Adding a table
 
-1. Add a package under `packages/<name>-table` whose `src/app.ts` exports one `TableApp`: a function which takes the `TableHost` of `packages/tui-kit` and draws on the surface it is given. It looks for no element of its own, and reads the query and the assets of its table from the host.
+1. Add a package under `packages/<name>-table` whose `src/app.ts` exports one `TableApp`: a function which takes the `TableHost` of `@tui-core/kit` and draws on the surface it is given. It looks for no element of its own, and reads the query and the assets of its table from the host.
 2. Add it to `TABLES` in `apps/table/src/tables.ts`: what `?app` calls it, its card on the body, the organ the card points at, the folder of its assets and the import which loads it.
 3. Add its entry to `APPS` in `scripts/sync-assets.mjs`, naming the exported files it needs, name those files in `PARTS` of `scripts/assets.mjs`, which is what says a release carries them, and add the `dev:<name>` script to the root `package.json`.
 4. Define its roles: which marker does what, over which range, on which scale, and which objects carry their meaning in their position instead (`mode: "position"`).
 5. Put the model layer in a package under `packages/`, never in the application, and hold it to the exported reference of pkpdsim with a test.
 6. Lay it out in `surfaceViewport()` and give that to the `viewBox` of its scene, so the table scales with the glass; see [The size of a surface](#the-size-of-a-surface) for which lengths are `px` and which are `rem`.
-7. Draw it with `packages/tui-kit`: the band, the cards, the panel, the notes and the course are shared, and only the scene of the application is its own. Give every number of the band and every role an `info`, which is the note a visitor opens, and every role a picture with `glyph`, which is what the object says about itself while it is turned.
+7. Draw it with `@tui-core/kit`: the band, the cards, the panel, the notes and the course are shared, and only the scene of the application is its own. Give every number of the band and every role an `info`, which is the note a visitor opens, and every role a picture with `glyph`, which is what the object says about itself while it is turned.
 8. Anything a visitor presses rather than turns carries `data-dwell="<name>"` and a click handler. The note layer of `createInfo` watches the fingers of the tracker, fires the click when one has rested on it for a moment, and marks the element with `data-arming` while it does, which is what the element fills from. The name and not the element is the identity of a target, because a panel is redrawn under a finger which is resting on it.
 9. Write its words in `packages/<name>-table/src/text.ts`: one module with English, German and Spanish side by side, where every explanatory sentence is a `Phrase` of a child, an adult and an expert text. Nothing a visitor reads is written into the code of a scene, a card or a role, and a test walks every locale and every level to insist that nothing was forgotten. See [Languages and the voice](languages.md).
 10. Write its three quiz questions into the same module as `quiz`, in the three languages, with the same ids in the same order: what is asked, two or three answers, which one is right, the one sentence why, and what to turn at the table to see it. `createQuiz(host.chrome, {voice, questions: copy.quiz})` is the whole of what a table does with them. See [Run on a table](table.md).
@@ -255,7 +252,7 @@ The version is one number for the whole repository: the root `package.json`, eve
 A release is prepared on a branch, because `develop` takes nothing else, and tagged once that pull request is merged:
 
 1. branch off `develop`: `git switch -c release/x.y.z develop`
-2. write the release notes in `release-notes/x.y.z.md`. The first line is `# Release notes for pkpdsim-tui x.y.z`, which is what the test looks for and what the GitHub release is built from
+2. write the release notes in `release-notes/x.y.z.md`. The first line is `# Release notes for tui-pkpdsim x.y.z`, which is what the test looks for and what the GitHub release is built from
 3. set the version everywhere: `npm version x.y.z --workspaces --include-workspace-root --no-git-tag-version`, which writes the root, every workspace and `package-lock.json`. It makes no tag: a squash merge would rewrite the commit and leave the tag behind on a commit which is not part of `develop`
 4. make sure everything passes: `npm run typecheck`, `npm test`, `npm run build`, `npm run docs:build`
 5. push the branch, open the pull request against `develop` and merge it once the checks are green
@@ -275,8 +272,8 @@ A release is prepared on a branch, because `develop` takes nothing else, and tag
     ```bash
     npm run assets:check   # all of them, or there is nothing to pack
     npm run assets:pack    # writes the two archives and their sha256 files
-    gh release upload x.y.z pkpdsim-tui-models-x.y.z.tar.gz pkpdsim-tui-voice-x.y.z.tar.gz \
-      pkpdsim-tui-models-x.y.z.tar.gz.sha256 pkpdsim-tui-voice-x.y.z.tar.gz.sha256
+    gh release upload x.y.z tui-pkpdsim-models-x.y.z.tar.gz tui-pkpdsim-voice-x.y.z.tar.gz \
+      tui-pkpdsim-models-x.y.z.tar.gz.sha256 tui-pkpdsim-voice-x.y.z.tar.gz.sha256
     ```
 
     `npm run assets:pack` prints that command with the paths it wrote. This is what makes a clone of the release a table: an install of it takes these archives, so they belong to every release and a release without them is one which has to be told to run `npm run sync`.

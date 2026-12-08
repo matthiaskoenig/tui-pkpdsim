@@ -71,8 +71,9 @@ jobs:
 
   release:
     name: release
-    # the release is made from the tree the checks passed on, see docs/development.md
-    needs: node
+    # The release is made from the tree the checks passed on, see docs/development.md, and that
+    # means every check and not the one platform: a release is the thing people take.
+    needs: [node, windows]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     timeout-minutes: 10

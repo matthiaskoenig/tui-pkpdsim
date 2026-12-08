@@ -44,6 +44,6 @@ describe("the version of the repository", () => {
   it("has release notes, which are written before the version is tagged", () => {
     const notes = readFileSync(new URL(`release-notes/${VERSION}.md`, root), "utf8");
     // Whatever a checkout did to the line endings of the file, see `.gitattributes`.
-    expect(notes.split(/\r?\n/u)[0]).toBe(`# Release notes for pkpdsim-tui ${VERSION}`);
+    expect(notes.split(/\r?\n/u)[0]).toBe(`# Release notes for tui-pkpdsim ${VERSION}`);
   });
 });

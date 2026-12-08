@@ -105,7 +105,7 @@ function parseOptions(argv) {
     } else if (flag === "--ids") {
       // The ids of the markers of a real table, which the address of the page carries. They are
       // read here as well so a list which is not one is said at the prompt rather than on the
-      // glass, see `markers.ts` of `@pkpdsim-tui/tuio-input`.
+      // glass, see `markers.ts` of `@tui-core/input`.
       index += 1;
       const value = (argv[index] ?? "").trim();
       if (!/^\d+(,\d+)*$/u.test(value)) {
