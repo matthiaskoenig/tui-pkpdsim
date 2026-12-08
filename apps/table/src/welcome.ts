@@ -59,6 +59,11 @@ export function askWelcome(
   const askHtml = (locale: Locale, question: string, options: string): string => {
     const voice = createVoice(locale, "adult");
     const copy = HUB_TEXT[locale];
+    // The page says which language it is in from the first screen, and not only once a table is
+    // open. Everything here is written in one language already, and a page which claims another
+    // is read in that other one: a browser hyphenates a long word only in the language the page
+    // says it is in, and a screen reader pronounces it in that language too.
+    document.documentElement.lang = locale;
     return `<div class="welcome-card">`
       + `<h1 class="welcome-title">${escapeHtml(copy.heading)}</h1>`
       + `<div class="welcome-question">${question}`
