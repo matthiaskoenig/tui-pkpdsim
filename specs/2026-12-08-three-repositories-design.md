@@ -271,8 +271,11 @@ anything is unpacked, and gitignored:
 - an example `result.zarr` for the viewer, which is 15 MB in 2D and 157 MB in 3D
 
 slidesim builds all of this in CI for its documentation site today but does not publish it on a
-release. Adding that is a prerequisite of this repository and is tracked as its own piece of
-work in the slidesim repository.
+release, and its viewer is on the branch `feat/viewer-pins` with no release that carries it.
+Decided: the slidesim side is part of this work and comes before `tui-lobule`. Merge the viewer
+branch, add a job to its CI that packs the viewer, the wasm and the cell model into one archive
+with a `.sha256` beside it, and cut a release. `tui-lobule` then installs from that release and
+nothing is planned against an invented layout.
 
 ### What its server must send
 
@@ -347,9 +350,9 @@ repository until `tui-core` is published and installable.
   `docs/development.md`.
 - Which slidesim release `tui-lobule` pins, and the name and layout of the artifact archive,
   agreed with the slidesim side.
-- Whether `tui-core` carries a small example application of its own, to prove the kit works
-  without either real application. Worth it, and the cheapest guard against the kit drifting
-  toward one caller.
+- The content of the example application in `tui-core`. It carries one scene, two roles and the
+  full chrome of the kit, in three languages, and exists to be the kit's second caller. Decided
+  in: it ships with 0.1.0.
 
 ## Calls made in writing this up
 
@@ -373,8 +376,11 @@ These were not decided in conversation. They are the writer's calls and are open
   `tui-pkpdsim` can be cut. The order above is the mitigation; the risk is a half-finished
   state that lasts.
 - **The kit was written for the four tables.** Pulling it out will expose places where it knows
-  something about them. Those are found by building `tui-lobule`, which is the last step, so
-  some of them will come back as `tui-core` 0.2.0.
+  something about them. Decided: `tui-core` 0.1.0 ships the kit as it is, without an audit, and
+  what `tui-lobule` finds comes back as 0.2.0. `tui-pkpdsim` is therefore likely to be re-cut
+  once 0.2.0 lands, which is accepted. The example application inside `tui-core` is the cheap
+  half of the audit: it gives the kit a second caller from the first release, so the worst of
+  the coupling is found before either real application depends on it.
 - **The published build changes how types are consumed.** Today one `tsc` checks everything.
   After the split an application checks against the `.d.ts` of a release, so a kit change that
   type-checks in `tui-core` can still break an application. The example application in
