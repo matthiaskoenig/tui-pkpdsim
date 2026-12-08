@@ -55,7 +55,7 @@ repository. They travel with a GitHub release and `npm install` takes them. See
 
 Read `docs/development.md` for the full layout. The parts that take several files to see:
 
-- **One input interface.** `packages/tuio-input` reduces TUIO 2.0 and TUIO 1.1 to one
+- **One input interface.** `@tui-core/input` reduces TUIO 2.0 and TUIO 1.1 to one
   `TableInput`: markers, positions as fractions of the sensor, and an angle that keeps counting
   past 2 pi (`turn`). `createMockTableInput` implements the same interface from mouse, touch and
   keyboard. An application never learns which input it is drawing. `openTableInput` decides.
@@ -67,10 +67,15 @@ Read `docs/development.md` for the full layout. The parts that take several file
   repository, and a port of one is held to its exported reference by a test. `packages/*-sim` is
   the model layer, `packages/core-runtime` solves a compiled SBML model with SUNDIALS IDA in a
   Web Worker, `packages/*-table` is the scene and the words.
-- **Dependency direction.** `tuio-input` and `core-runtime` depend on nothing of ours.
-  `tui-kit` depends on `tuio-input`. A `*-sim` depends on `core-runtime`. A `*-table` depends on
-  its own `*-sim`, `tui-kit` and `tuio-input`. `apps/table` depends on the four tables.
-  `packages/tuio-simulator` depends on no package of this repository and nothing depends on it.
+- **The input layer, the kit and the simulator are not here.** They are
+  [tui-core](https://github.com/matthiaskoenig/tui-core): `@tui-core/input`, `@tui-core/kit` and
+  `@tui-core/simulator`, taken from the registry at a released version. That repository is the
+  reference copy of the setup all three repositories share, so a workflow, a ruleset or the
+  shape of this file changes there first. A change of the kit that type-checks there can still
+  break a scene here, which is what the checks of this repository are for.
+- **Dependency direction.** `core-runtime` depends on nothing of ours. A `*-sim` depends on
+  `core-runtime`. A `*-table` depends on its own `*-sim` and on `@tui-core/kit` and
+  `@tui-core/input`. `apps/table` depends on the four tables.
 - **The table and the simulator are two apps.** Neither carries the other: a table at an
   exhibition has no simulator in it, and the simulator drives the table of this repository as
   readily as somebody else's application. `npm run dev` starts one of each.
