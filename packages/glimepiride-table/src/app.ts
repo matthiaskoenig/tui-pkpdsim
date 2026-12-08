@@ -50,10 +50,16 @@ const HOLD = 3000;
 /** What the panel at the near edge takes, which the figure keeps clear of. */
 const PANEL = 430;
 
-/** The individual stands in the left half of what is left, the curve in the right half. */
+/**
+ * The individual stands in the left half of what is left, the curve in the right half.
+ *
+ * A little over half, because that half is three things and not one: the figure, and a column
+ * of names at each side of it. Cut to an even half, the columns stood over the hands of a
+ * figure drawn to the height of the surface, and the figure gave up the difference instead.
+ */
 function bodyBox(viewport: {width: number; height: number}): Box {
   const left = PANEL;
-  const width = Math.max(340, (viewport.width - left - GAP * 2) * 0.48);
+  const width = Math.max(340, (viewport.width - left - GAP * 2) * 0.54);
   const top = BAND + GAP;
   return {x: left, y: top, width, height: Math.max(260, viewport.height - top - BAND - GAP)};
 }
