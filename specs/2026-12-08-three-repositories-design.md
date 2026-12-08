@@ -320,8 +320,7 @@ The release ritual is the one in `docs/development.md` today, in all three: bran
    confirm it with a `npm publish --dry-run` of a placeholder. Every import, `exports` map, test
    and documentation page in all three repositories carries this name, so finding out at the
    first real publish that the scope is taken would be a rename across three plans. Until it is
-   confirmed the name is a parameter of the work, and the fallback is
-   `@matthiaskoenig/tui-core-*`.
+   confirmed the name is a parameter of the work, and the fallbacks are the unscoped `tui-core-*` names or `@konigmatt/tui-core-*`.
 1. **`tui-core` first**, because both applications depend on it. Subtree-split
    `packages/tuio-input`, `packages/tui-kit` and `packages/tuio-simulator` out of this
    repository with their history, assemble the workspace around them, add the build and the
@@ -337,9 +336,12 @@ repository until `tui-core` is published and installable.
 
 ## What is left to the builder
 
-- The npm scope. `@tui-core/*` was chosen and its packages are free on the registry; whether the
-  scope itself can be created is confirmed at the first publish, and the fallback is
-  `@matthiaskoenig/tui-core-*`.
+- The npm scope. `@tui-core/*` was chosen. The registry answers "Scope not found" for it, so it
+  is free, but a scope that is not the publisher's own username has to exist as an npm
+  organization, and an organization is created in the web interface and not by the CLI. The
+  account is `konigmatt`, so the two fallbacks that need nothing created are the unscoped
+  `tui-core-input`, `tui-core-kit` and `tui-core-simulator`, all three free, or
+  `@konigmatt/tui-core-*`.
 - Whether each `tui-core` package builds with `tsc` alone or with Vite in library mode. `tsc`
   is the simpler answer and the preference unless the CSS or the SVG assets of the kit force
   otherwise.
