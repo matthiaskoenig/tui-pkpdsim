@@ -9,10 +9,10 @@
 
 import {
   createInfo, pointerPoints, tokenPoints, words
-} from "@pkpdsim-tui/tui-kit";
-import type {TableApp, TableHost} from "@pkpdsim-tui/tui-kit";
-import {openTableInput} from "@pkpdsim-tui/tuio-input";
-import type {TableSnapshot} from "@pkpdsim-tui/tuio-input";
+} from "@tui-core/kit";
+import type {TableApp, TableHost} from "@tui-core/kit";
+import {openTableInput} from "@tui-core/input";
+import type {TableSnapshot} from "@tui-core/input";
 
 import {LAB_QR_PATH, LAB_QR_SIZE, LAB_URL} from "./qr.ts";
 import {HUB_TEXT} from "./text.ts";

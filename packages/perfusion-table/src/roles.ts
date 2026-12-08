@@ -8,9 +8,9 @@
 
 import {PERFUSION_CONTROLS} from "@pkpdsim-tui/perfusion-sim";
 import type {PerfusionControl} from "@pkpdsim-tui/perfusion-sim";
-import {namedRole} from "@pkpdsim-tui/tui-kit";
-import type {Voice} from "@pkpdsim-tui/tui-kit";
-import type {TokenRole} from "@pkpdsim-tui/tuio-input";
+import {namedRole} from "@tui-core/kit";
+import type {Voice} from "@tui-core/kit";
+import type {TokenRole} from "@tui-core/input";
 import {PERFUSION_TEXT} from "./text.ts";
 
 /** The dial of the hours, which is the only object that is not a setting of the machine. */

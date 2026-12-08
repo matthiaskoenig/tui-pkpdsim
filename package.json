@@ -28,7 +28,7 @@
     "build": "npm run build --workspaces --if-present",
     "preview": "node scripts/table.mjs --preview",
     "table:preview": "npm run table -- --preview",
-    "simulator": "node packages/tuio-simulator/src/server.mjs",
+    "simulator": "node scripts/simulator.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
@@ -45,6 +45,7 @@
     "docs:build": "uv run zensical build --clean --strict"
   },
   "devDependencies": {
+    "@tui-core/simulator": "^0.1.0",
     "@types/node": "^26.6.6",
     "jsdom": "^31.0.1",
     "qrcode-generator": "^2.0.4",

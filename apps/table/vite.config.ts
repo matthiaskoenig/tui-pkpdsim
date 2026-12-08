@@ -83,12 +83,6 @@ export default defineConfig({
   // server, so every asset is referenced relatively.
   base: "./",
   plugins: [dataNotFound()],
-  resolve: {
-    alias: {
-      // `tuio-client` declares itself an ES module but points `main` at its CommonJS bundle.
-      "tuio-client": "tuio-client/dist/tuio-client.es.js",
-    },
-  },
   define: {
     __TABLE_VERSION__: JSON.stringify(VERSION),
     __TABLE_TRACKER__: JSON.stringify(TABLE_TRACKER),

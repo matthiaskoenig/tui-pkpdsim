@@ -19,13 +19,13 @@ import type {Lobe, LobeConfig, LobeState} from "@pkpdsim-tui/lobes-sim";
 import {
   bodyName, chooseQuery, createChrome, createInfo, createQuiz, createReadout, createTokenLayer,
   driveHint, formatNumber, pointerPoints, surfaceViewport, visibleStats, words
-} from "@pkpdsim-tui/tui-kit";
-import type {ChoiceGroup, Pictogram, TableHost} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {ChoiceGroup, Pictogram, TableHost} from "@tui-core/kit";
 import {bodyParameters} from "@pkpdsim-tui/cardio-sim";
-import {markersOn, openTableInput, rolesOn, valueFromAngle} from "@pkpdsim-tui/tuio-input";
+import {markersOn, openTableInput, rolesOn, valueFromAngle} from "@tui-core/input";
 import type {
   TableSnapshot, TableStatus, TokenRole,
-} from "@pkpdsim-tui/tuio-input";
+} from "@tui-core/input";
 import {cardFor, lobeStats} from "./cards.ts";
 import type {Sample} from "./cards.ts";
 import {createLiverScene, plotBox} from "./scene.ts";

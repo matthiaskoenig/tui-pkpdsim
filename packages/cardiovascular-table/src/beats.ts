@@ -8,8 +8,8 @@
  * as a comb, and a hand on the first object makes the comb visibly finer.
  */
 
-import {formatNumber, svg} from "@pkpdsim-tui/tui-kit";
-import type {Viewport, Voice} from "@pkpdsim-tui/tui-kit";
+import {formatNumber, svg} from "@tui-core/kit";
+import type {Viewport, Voice} from "@tui-core/kit";
 import {COLUMN, placePanel} from "./layout.ts";
 import {CARDIO_TEXT} from "./text.ts";
 import type {CardioCopy} from "./text.ts";

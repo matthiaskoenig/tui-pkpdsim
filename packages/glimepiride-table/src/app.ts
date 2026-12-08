@@ -22,12 +22,12 @@ import {loadAnatomy, renalFactor} from "@pkpdsim-tui/cardio-sim";
 import {
   chooseQuery, createChrome, createInfo, createPlot, createQuiz, createReadout, createTokenLayer,
   driveHint, formatNumber, LAB_ROOM, pointerPoints, surfaceViewport, visibleStats, words
-} from "@pkpdsim-tui/tui-kit";
-import type {Box, ChoiceGroup, TableHost} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {Box, ChoiceGroup, TableHost} from "@tui-core/kit";
 import {
   markersOn, openTableInput, rolesOn, unassignedMarkers, valuesFromTokens,
-} from "@pkpdsim-tui/tuio-input";
-import type {TableSnapshot, TableStatus, TrackerOptions} from "@pkpdsim-tui/tuio-input";
+} from "@tui-core/input";
+import type {TableSnapshot, TableStatus, TrackerOptions} from "@tui-core/input";
 import {
   cardFor, categoryOf, formatValue, glimepirideStats, glimepirideTraces, MICROMOLAR,
 } from "./cards.ts";

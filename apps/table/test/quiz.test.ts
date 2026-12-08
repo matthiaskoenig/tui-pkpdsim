@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest";
 
-import {LOCALES} from "@pkpdsim-tui/tui-kit";
-import type {QuizQuestion} from "@pkpdsim-tui/tui-kit";
+import {LOCALES} from "@tui-core/kit";
+import type {QuizQuestion} from "@tui-core/kit";
 
 import {CARDIO_TEXT} from "@pkpdsim-tui/cardiovascular-table/text";
 import {LOBE_TEXT} from "@pkpdsim-tui/lobes-table/text";

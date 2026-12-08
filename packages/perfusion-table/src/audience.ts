@@ -1,7 +1,7 @@
 /** What the perfusion table says to whoever is standing at it, in their language. */
 
-import {formatNumber} from "@pkpdsim-tui/tui-kit";
-import type {Voice} from "@pkpdsim-tui/tui-kit";
+import {formatNumber} from "@tui-core/kit";
+import type {Voice} from "@tui-core/kit";
 import type {PerfusionSettings} from "@pkpdsim-tui/perfusion-sim";
 import {REFERENCE_SETTINGS} from "@pkpdsim-tui/perfusion-sim";
 import type {PerfusionReadout} from "./cards.ts";

@@ -2,7 +2,7 @@ import {describe, expect, it} from "vitest";
 
 import {individualOf} from "@pkpdsim-tui/cardio-sim";
 import {referenceIndividual} from "@pkpdsim-tui/glimepiride-sim";
-import {createVoice, LEVELS, LOCALES} from "@pkpdsim-tui/tui-kit";
+import {createVoice, LEVELS, LOCALES} from "@tui-core/kit";
 import {glimepirideReading} from "../src/audience.ts";
 import {categoryOf, glimepirideStats} from "../src/cards.ts";
 import {glimepirideRoles} from "../src/roles.ts";

@@ -1,6 +1,6 @@
 /** What the glimepiride table says, in the three languages and at the three levels. */
 
-import type {Locale, Named, Phrase, QuizQuestion} from "@pkpdsim-tui/tui-kit";
+import type {Locale, Named, Phrase, QuizQuestion} from "@tui-core/kit";
 
 /** What the sentence of the panel is built from. */
 export interface GlimepirideFacts {

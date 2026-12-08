@@ -59,7 +59,9 @@ describe("every command of the repository", () => {
   it("has one for each app, and one which starts both", () => {
     expect(scripts["table"] ?? "").toContain("scripts/table.mjs");
     expect(scripts["table"] ?? "").not.toContain("simulator");
-    expect(scripts["simulator"] ?? "").toContain("tuio-simulator");
+    // The simulator is `@tui-core/simulator` now, so the command is the launcher which resolves
+    // it out of `node_modules`, and no path into a package of this repository.
+    expect(scripts["simulator"] ?? "").toContain("scripts/simulator.mjs");
     expect(scripts["simulator"] ?? "").not.toContain("scripts/table.mjs");
     expect(scripts["dev"] ?? "").toContain("scripts/dev.mjs");
   });

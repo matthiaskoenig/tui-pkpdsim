@@ -11,7 +11,7 @@
   "dependencies": {
     "@pkpdsim-tui/core-runtime": "*",
     "@pkpdsim-tui/perfusion-sim": "*",
-    "@pkpdsim-tui/tui-kit": "*",
-    "@pkpdsim-tui/tuio-input": "*"
+    "@tui-core/input": "^0.1.0",
+    "@tui-core/kit": "^0.1.0"
   }
 }

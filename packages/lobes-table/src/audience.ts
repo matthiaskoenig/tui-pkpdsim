@@ -6,8 +6,8 @@
 
 import {remnantFraction} from "@pkpdsim-tui/lobes-sim";
 import type {Lobe, LobeState} from "@pkpdsim-tui/lobes-sim";
-import {formatNumber} from "@pkpdsim-tui/tui-kit";
-import type {Voice} from "@pkpdsim-tui/tui-kit";
+import {formatNumber} from "@tui-core/kit";
+import type {Voice} from "@tui-core/kit";
 import {LOBE_TEXT} from "./text.ts";
 import {operationName} from "./operations.ts";
 import type {Operation} from "./operations.ts";

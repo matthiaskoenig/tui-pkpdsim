@@ -5,8 +5,8 @@
  */
 
 import type {GlimepirideIndividual, Sex} from "@pkpdsim-tui/glimepiride-sim";
-import {bodyName, formatNumber, GROWN_UP, words} from "@pkpdsim-tui/tui-kit";
-import type {Pictogram, TableIndividual, Voice} from "@pkpdsim-tui/tui-kit";
+import {bodyName, formatNumber, GROWN_UP, words} from "@tui-core/kit";
+import type {Pictogram, TableIndividual, Voice} from "@tui-core/kit";
 import {GLIMEPIRIDE_TEXT} from "./text.ts";
 import type {GlimepirideFacts} from "./text.ts";
 import {categoryOf} from "./cards.ts";

@@ -30,6 +30,8 @@
  */
 
 import {spawn} from "node:child_process";
+
+import {binScript} from "./bin.mjs";
 import {dirname, join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 
@@ -184,7 +186,9 @@ async function main() {
   };
 
   const simulator = spawn(process.execPath, [
-    join(root, "packages", "tuio-simulator", "src", "server.mjs"),
+    // The simulator is `@tui-core/simulator` now, so it is resolved out of `node_modules`
+    // through its manifest rather than found at a path inside this repository.
+    binScript("@tui-core/simulator", "tui-simulator"),
     "--page-port", String(options.pagePort), "--port", String(options.tuioPort),
     // The table this simulator drives, which its page opens under the surface. It is an app of
     // its own on a port of its own, so the simulator is told where it is rather than serving it.

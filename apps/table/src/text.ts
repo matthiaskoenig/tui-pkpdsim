@@ -4,7 +4,7 @@
  * says its own numbers; this is what a visitor reads before they have opened anything.
  */
 
-import type {Level, Locale, Phrase} from "@pkpdsim-tui/tui-kit";
+import type {Level, Locale, Phrase} from "@tui-core/kit";
 
 /** What one table is called and what it is, on its card and behind it. */
 export interface EntryCopy {

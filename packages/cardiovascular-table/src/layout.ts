@@ -8,8 +8,8 @@
  * instead of letting the last one off the glass.
  */
 
-import {LAB_ROOM} from "@pkpdsim-tui/tui-kit";
-import type {Viewport} from "@pkpdsim-tui/tui-kit";
+import {LAB_ROOM} from "@tui-core/kit";
+import type {Viewport} from "@tui-core/kit";
 
 export type PanelName = "pulse" | "beats" | "hepatic";
 

@@ -7,13 +7,13 @@ import {
   CIRRHOSIS_CLASSES, GENOTYPES, nearestCategory, RENAL_CLASSES,
 } from "@pkpdsim-tui/glimepiride-sim";
 import type {Pharmacokinetics} from "@pkpdsim-tui/glimepiride-sim";
-import {clamp, formatNumber, words} from "@pkpdsim-tui/tui-kit";
+import {clamp, formatNumber, words} from "@tui-core/kit";
 import type {
   PlotTrace, StatDefinition, TokenCard, TokenGlyph, Voice,
-} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
 import {GLIMEPIRIDE_TEXT} from "./text.ts";
-import {valueFromAngle} from "@pkpdsim-tui/tuio-input";
-import type {TableToken, TokenRole} from "@pkpdsim-tui/tuio-input";
+import {valueFromAngle} from "@tui-core/input";
+import type {TableToken, TokenRole} from "@tui-core/input";
 
 /** Plasma concentrations are solved in mM and read in uM. */
 export const MICROMOLAR = 1000;

@@ -1,6 +1,6 @@
 /** What the lobed liver table says, in the three languages and at the three levels. */
 
-import type {Locale, Named, Phrase, QuizQuestion} from "@pkpdsim-tui/tui-kit";
+import type {Locale, Named, Phrase, QuizQuestion} from "@tui-core/kit";
 
 /** What the sentence of the panel is built from, which every language says its own way. */
 export interface LobeFacts {

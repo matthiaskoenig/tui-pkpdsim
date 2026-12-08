@@ -4,8 +4,8 @@
  * is loaded when it is opened, so a visitor who looks at the body waits for nothing.
  */
 
-import type {TokenRole} from "@pkpdsim-tui/tuio-input";
-import type {Pictogram, TableApp, Voice} from "@pkpdsim-tui/tui-kit";
+import type {TokenRole} from "@tui-core/input";
+import type {Pictogram, TableApp, Voice} from "@tui-core/kit";
 import {HUB_TEXT} from "./text.ts";
 import type {EntryCopy} from "./text.ts";
 

@@ -10,9 +10,9 @@
 
 import type {Lobe, LobeCase, LobeSpecies, LobeState} from "@pkpdsim-tui/lobes-sim";
 import {intactStates} from "@pkpdsim-tui/lobes-sim";
-import {namedRole} from "@pkpdsim-tui/tui-kit";
-import type {Voice} from "@pkpdsim-tui/tui-kit";
-import type {TokenRole} from "@pkpdsim-tui/tuio-input";
+import {namedRole} from "@tui-core/kit";
+import type {Voice} from "@tui-core/kit";
+import type {TokenRole} from "@tui-core/input";
 import {LOBE_TEXT} from "./text.ts";
 
 /** The marker of the object which picks the operation: the scalpel. */

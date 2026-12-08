@@ -9,8 +9,8 @@
 import type {Lobe, LobeState} from "@pkpdsim-tui/lobes-sim";
 import {
   attributes, clamp, formatNumber, mixHex, perfusionColor, PERFUSION_NEUTRAL, svg, vesselWidth,
-} from "@pkpdsim-tui/tui-kit";
-import type {Box, Viewport, Voice} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
+import type {Box, Viewport, Voice} from "@tui-core/kit";
 import {LOBE_TEXT} from "./text.ts";
 import {liverLayout} from "./layout.ts";
 import {monitorWidth} from "./monitors.ts";

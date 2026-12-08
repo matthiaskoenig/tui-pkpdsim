@@ -1,4 +1,4 @@
-/* The surface, the objects and the panels are shared; see @pkpdsim-tui/tui-kit. */
+/* The surface, the objects and the panels are shared; see @tui-core/kit. */
 
 /* Where the drug is: a bubble on every part of the body, as big as what that part holds. */
 .drug-bubble {

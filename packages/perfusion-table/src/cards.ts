@@ -1,13 +1,13 @@
 /** What the perfusion table says: the numbers of the band, and the card beside an object. */
 
-import {clamp, formatNumber, words} from "@pkpdsim-tui/tui-kit";
+import {clamp, formatNumber, words} from "@tui-core/kit";
 import type {
   PlotTrace, StatDefinition, TokenCard, TokenGlyph, Voice,
-} from "@pkpdsim-tui/tui-kit";
+} from "@tui-core/kit";
 import {PERFUSION_TEXT} from "./text.ts";
 import {PERFUSION_CONTROLS} from "@pkpdsim-tui/perfusion-sim";
-import {valueFromAngle} from "@pkpdsim-tui/tuio-input";
-import type {TableToken, TokenRole} from "@pkpdsim-tui/tuio-input";
+import {valueFromAngle} from "@tui-core/input";
+import type {TableToken, TokenRole} from "@tui-core/input";
 
 /** What the band reads at the hour the dial points at. */
 export interface PerfusionReadout {
