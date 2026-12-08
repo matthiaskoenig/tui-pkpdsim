@@ -62,8 +62,11 @@ export function createBeats(parent: SVGSVGElement, voice: Voice): Beats {
   svg("rect", {
     class: "beats-frame", x: 0, y: 0, width: PANEL.width, height: PANEL.height, rx: 14,
   }, group);
+  // The unit stands once, in the title of the card. It stood over the scale before, against
+  // the axis, and the margin a card keeps beside its plot is the room of the numbers of the
+  // scale and not of a word: the unit was written out past the rounded corner of the panel.
   const title = svg("text", {class: "beats-title", x: PAD.left - 24, y: 30}, group);
-  title.textContent = copy.title;
+  title.textContent = `${copy.title} · mmHg`;
   const count = svg("text", {class: "beats-number", x: PAD.left - 24, y: 66}, group);
   const rate = svg("text", {
     class: "beats-rate", x: PANEL.width - PAD.right, y: 66, "text-anchor": "end",
@@ -85,10 +88,6 @@ export function createBeats(parent: SVGSVGElement, voice: Voice): Beats {
     class: "beats-tick", x: PAD.left - 8, y: PLOT.top + PLOT.height, "text-anchor": "end",
   }, group);
   low.textContent = "0";
-  const unit = svg("text", {
-    class: "beats-tick", x: PAD.left - 8, y: PLOT.top - 10, "text-anchor": "end",
-  }, group);
-  unit.textContent = "mmHg";
   const span = svg("text", {
     class: "beats-tick", x: PANEL.width - PAD.right, y: PLOT.top + PLOT.height + 18,
     "text-anchor": "end",

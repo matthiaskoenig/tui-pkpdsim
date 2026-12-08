@@ -212,9 +212,13 @@ export function createHepatic(parent: SVGSVGElement, voice: Voice): Hepatic {
       // sample has left the window.
       flowTopValue = ceilingOf(flowTopValue, Math.max(FLOOR.flow, flowSeen * 1.1));
       pressureTopValue = ceilingOf(pressureTopValue, Math.max(FLOOR.pressure, pressureSeen * 1.1));
-      flowTop.textContent = `${formatNumber(flowTopValue, 1)} l/min`;
+      // The scales carry numbers and nothing else. The unit stood on the highest number of
+      // each of them, which is where a plot with room to spare writes it; in a card this
+      // narrow "16 mmHg" reached out past the rounded corner of the panel. The two numbers
+      // over the plots say the unit once each, which is where this panel says it.
+      flowTop.textContent = formatNumber(flowTopValue, 1);
       flowMiddle.textContent = formatNumber(flowTopValue / 2, 1);
-      pressureTop.textContent = `${formatNumber(pressureTopValue, 0)} mmHg`;
+      pressureTop.textContent = formatNumber(pressureTopValue, 0);
       pressureMiddle.textContent = formatNumber(pressureTopValue / 2, 0);
       traces.qh.setAttribute("d", trace(FLOW, now, flowTopValue, sample => sample.qh));
       traces.qpo.setAttribute("d", trace(FLOW, now, flowTopValue, sample => sample.qpo));

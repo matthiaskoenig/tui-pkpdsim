@@ -203,7 +203,12 @@ export function createLiverScene(
   const defs = svg("defs", {}, root);
   const clip = svg("clipPath", {id: "lobes-liver-clip"}, defs);
   const clipPath = svg("path", {d: ""}, clip);
-  const blockLayer = svg("g", {class: "liver-blocks", "clip-path": "url(#lobes-liver-clip)"}, root);
+  // The eight blocks are one map, and `data-info-clear` is what says so: the note behind a
+  // segment is given the room below the whole mosaic rather than below the one segment, where
+  // it would stand on the segment underneath and hide the map the visitor is reading.
+  const blockLayer = svg("g", {
+    class: "liver-blocks", "clip-path": "url(#lobes-liver-clip)", "data-info-clear": "true",
+  }, root);
   // What the eight blocks are, in one line under the organ.
   const caption = svg("text", {class: "liver-caption"}, root);
   caption.textContent = voice.say(copy.segmentsNote);
