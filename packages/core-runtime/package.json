@@ -1,5 +1,5 @@
 {
-  "name": "@pkpdsim-tui/core-runtime",
+  "name": "@tui-pkpdsim/core-runtime",
   "version": "0.2.4",
   "private": true,
   "type": "module",

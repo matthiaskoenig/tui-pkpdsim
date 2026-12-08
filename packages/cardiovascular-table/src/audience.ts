@@ -4,8 +4,8 @@
  * what they mean.
  */
 
-import {DEFAULT_HEART_CONTROLS} from "@pkpdsim-tui/cardio-sim";
-import type {HeartControls, HeartSummary} from "@pkpdsim-tui/cardio-sim";
+import {DEFAULT_HEART_CONTROLS} from "@tui-pkpdsim/cardio-sim";
+import type {HeartControls, HeartSummary} from "@tui-pkpdsim/cardio-sim";
 import {formatNumber, GROWN_UP} from "@tui-core/kit";
 import type {TableIndividual, Voice} from "@tui-core/kit";
 import {CARDIO_TEXT} from "./text.ts";

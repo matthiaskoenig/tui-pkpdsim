@@ -50,7 +50,7 @@ function asked(url: string): {
 }
 
 async function folder(files: readonly string[]): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), "pkpdsim-tui-public-"));
+  const directory = await mkdtemp(join(tmpdir(), "tui-pkpdsim-public-"));
   for (const file of files) {
     await mkdir(dirname(join(directory, file)), {recursive: true});
     await writeFile(join(directory, file), "{}");

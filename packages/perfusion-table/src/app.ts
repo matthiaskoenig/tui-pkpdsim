@@ -9,12 +9,12 @@
 
 import {
   createSolver, fetchSolverAssets, loadCoreHost, sampleAt, toSeries,
-} from "@pkpdsim-tui/core-runtime";
-import type {Series, Solver} from "@pkpdsim-tui/core-runtime";
+} from "@tui-pkpdsim/core-runtime";
+import type {Series, Solver} from "@tui-pkpdsim/core-runtime";
 import {
   PERFUSION_COLUMNS, PERFUSION_SIMULATION, perfusionRequest, REFERENCE_SETTINGS,
-} from "@pkpdsim-tui/perfusion-sim";
-import type {PerfusionSettings} from "@pkpdsim-tui/perfusion-sim";
+} from "@tui-pkpdsim/perfusion-sim";
+import type {PerfusionSettings} from "@tui-pkpdsim/perfusion-sim";
 import {
   createChrome, createInfo, createPlot, createQuiz, createReadout, createTokenLayer, driveHint,
   formatNumber, LAB_ROOM, pointerPoints, surfaceViewport, tokenPoints, visibleStats, words

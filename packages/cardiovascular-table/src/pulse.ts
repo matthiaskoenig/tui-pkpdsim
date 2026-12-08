@@ -10,7 +10,7 @@
  * The curves are the course the compiled model returned. The panel only draws them.
  */
 
-import type {HeartSummary} from "@pkpdsim-tui/cardio-sim";
+import type {HeartSummary} from "@tui-pkpdsim/cardio-sim";
 import {attributes, formatNumber, svg} from "@tui-core/kit";
 import type {Viewport, Voice} from "@tui-core/kit";
 import {COLUMN, placePanel} from "./layout.ts";

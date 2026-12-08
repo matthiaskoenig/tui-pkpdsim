@@ -10,7 +10,7 @@
  * the liver is on the left of the picture.
  */
 
-import type {Lobe} from "@pkpdsim-tui/lobes-sim";
+import type {Lobe} from "@tui-pkpdsim/lobes-sim";
 import type {Box} from "@tui-core/kit";
 
 export type {Box};

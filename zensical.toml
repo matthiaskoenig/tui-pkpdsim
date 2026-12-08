@@ -1,13 +1,13 @@
 [project]
-site_name = "pkpdsim-tui"
-site_url = "https://matthiaskoenig.github.io/pkpdsim-tui/"
+site_name = "tui-pkpdsim"
+site_url = "https://matthiaskoenig.github.io/tui-pkpdsim/"
 site_description = "Tangible table applications of the PBPK/PD models of pkpdsim: physical objects on a multitouch table with object recognition, driven by TUIO."
 site_author = "Matthias König"
 
 copyright = 'Copyright &copy; 2026 <a href="https://livermetabolism.com">Matthias König</a>'
 
-repo_url = "https://github.com/matthiaskoenig/pkpdsim-tui"
-repo_name = "matthiaskoenig/pkpdsim-tui"
+repo_url = "https://github.com/matthiaskoenig/tui-pkpdsim"
+repo_name = "matthiaskoenig/tui-pkpdsim"
 edit_uri = "edit/develop/docs/"
 
 extra_css = ["stylesheets/extra.css"]

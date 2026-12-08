@@ -11,14 +11,14 @@
 
 import {
   createSolver, fetchSolverAssets, loadCoreHost, sampleAt, toSeries,
-} from "@pkpdsim-tui/core-runtime";
-import type {Series, Solver} from "@pkpdsim-tui/core-runtime";
+} from "@tui-pkpdsim/core-runtime";
+import type {Series, Solver} from "@tui-pkpdsim/core-runtime";
 import {
   finalValue, GLIMEPIRIDE_COLUMNS, GLIMEPIRIDE_DOSES, glimepirideRequest, NORMAL_CRCL,
   pharmacokinetics, referenceIndividual, startingDose,
-} from "@pkpdsim-tui/glimepiride-sim";
-import type {GlimepirideIndividual, Sex} from "@pkpdsim-tui/glimepiride-sim";
-import {loadAnatomy, renalFactor} from "@pkpdsim-tui/cardio-sim";
+} from "@tui-pkpdsim/glimepiride-sim";
+import type {GlimepirideIndividual, Sex} from "@tui-pkpdsim/glimepiride-sim";
+import {loadAnatomy, renalFactor} from "@tui-pkpdsim/cardio-sim";
 import {
   chooseQuery, createChrome, createInfo, createPlot, createQuiz, createReadout, createTokenLayer,
   driveHint, formatNumber, LAB_ROOM, pointerPoints, surfaceViewport, visibleStats, words

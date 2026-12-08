@@ -64,8 +64,8 @@ They travel with a release instead, as two archives of the tag:
 
 | Archive | What is in it | Packed |
 | --- | --- | --- |
-| `pkpdsim-tui-models-<version>.tar.gz` | `assets/`: the compiled models of the four tables, their runtimes and their reference data | 4 MB |
-| `pkpdsim-tui-voice-<version>.tar.gz` | `audio/`: the clips of the three languages and the texts they were recorded from | 49 MB |
+| `tui-pkpdsim-models-<version>.tar.gz` | `assets/`: the compiled models of the four tables, their runtimes and their reference data | 4 MB |
+| `tui-pkpdsim-voice-<version>.tar.gz` | `audio/`: the clips of the three languages and the texts they were recorded from | 49 MB |
 
 Each has a `.sha256` beside it, which is checked before anything is unpacked. `scripts/assets.mjs` is both halves of this:
 
@@ -255,7 +255,7 @@ The version is one number for the whole repository: the root `package.json`, eve
 A release is prepared on a branch, because `develop` takes nothing else, and tagged once that pull request is merged:
 
 1. branch off `develop`: `git switch -c release/x.y.z develop`
-2. write the release notes in `release-notes/x.y.z.md`. The first line is `# Release notes for pkpdsim-tui x.y.z`, which is what the test looks for and what the GitHub release is built from
+2. write the release notes in `release-notes/x.y.z.md`. The first line is `# Release notes for tui-pkpdsim x.y.z`, which is what the test looks for and what the GitHub release is built from
 3. set the version everywhere: `npm version x.y.z --workspaces --include-workspace-root --no-git-tag-version`, which writes the root, every workspace and `package-lock.json`. It makes no tag: a squash merge would rewrite the commit and leave the tag behind on a commit which is not part of `develop`
 4. make sure everything passes: `npm run typecheck`, `npm test`, `npm run build`, `npm run docs:build`
 5. push the branch, open the pull request against `develop` and merge it once the checks are green
@@ -275,8 +275,8 @@ A release is prepared on a branch, because `develop` takes nothing else, and tag
     ```bash
     npm run assets:check   # all of them, or there is nothing to pack
     npm run assets:pack    # writes the two archives and their sha256 files
-    gh release upload x.y.z pkpdsim-tui-models-x.y.z.tar.gz pkpdsim-tui-voice-x.y.z.tar.gz \
-      pkpdsim-tui-models-x.y.z.tar.gz.sha256 pkpdsim-tui-voice-x.y.z.tar.gz.sha256
+    gh release upload x.y.z tui-pkpdsim-models-x.y.z.tar.gz tui-pkpdsim-voice-x.y.z.tar.gz \
+      tui-pkpdsim-models-x.y.z.tar.gz.sha256 tui-pkpdsim-voice-x.y.z.tar.gz.sha256
     ```
 
     `npm run assets:pack` prints that command with the paths it wrote. This is what makes a clone of the release a table: an install of it takes these archives, so they belong to every release and a release without them is one which has to be told to run `npm run sync`.

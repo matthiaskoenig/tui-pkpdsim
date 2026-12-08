@@ -215,7 +215,7 @@ async function start(): Promise<void> {
   const title = about
     ? copy.about.title
     : entry === undefined ? copy.heading : entryCopy(voice, entry.id).title;
-  document.title = `${title} | pkpdsim-tui`;
+  document.title = `${title} | tui-pkpdsim`;
   // The page says which language it is in, and how much it says, so that the type and the
   // spacing of a table for a six year old can be the type of a table for a six year old.
   document.documentElement.lang = voice.locale;

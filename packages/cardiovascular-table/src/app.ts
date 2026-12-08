@@ -14,12 +14,12 @@
 import {
   bodyParameters, bodyReference, defaultControls, flowScale, heartCase, heartRequest,
   loadAnatomy, loadCardiovascularData, loadHeartConfig, solvePressure,
-} from "@pkpdsim-tui/cardio-sim";
+} from "@tui-pkpdsim/cardio-sim";
 import type {
   HeartConfig, HeartControls, HeartSummary, PressureControls, PressureSolution,
-} from "@pkpdsim-tui/cardio-sim";
-import {createSolver, fetchSolverAssets, loadCoreHost} from "@pkpdsim-tui/core-runtime";
-import type {Solver} from "@pkpdsim-tui/core-runtime";
+} from "@tui-pkpdsim/cardio-sim";
+import {createSolver, fetchSolverAssets, loadCoreHost} from "@tui-pkpdsim/core-runtime";
+import type {Solver} from "@tui-pkpdsim/core-runtime";
 import {markersOn, openTableInput, rolesOn} from "@tui-core/input";
 import type {TableSnapshot, TableStatus} from "@tui-core/input";
 import {unassignedMarkers, winningTokens} from "@tui-core/input";

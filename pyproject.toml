@@ -1,9 +1,9 @@
 # The documentation of this repository is built with Zensical, which is a python tool. The
 # applications themselves are node, see package.json; nothing here is imported by them.
 [project]
-name = "pkpdsim-tui-docs"
+name = "tui-pkpdsim-docs"
 version = "0.1.0"
-description = "The documentation build of pkpdsim-tui."
+description = "The documentation build of tui-pkpdsim."
 readme = "README.md"
 requires-python = ">=3.14"
 license = "MIT"

@@ -5,8 +5,8 @@
 
 import {
   CIRRHOSIS_CLASSES, GENOTYPES, nearestCategory, RENAL_CLASSES,
-} from "@pkpdsim-tui/glimepiride-sim";
-import type {Pharmacokinetics} from "@pkpdsim-tui/glimepiride-sim";
+} from "@tui-pkpdsim/glimepiride-sim";
+import type {Pharmacokinetics} from "@tui-pkpdsim/glimepiride-sim";
 import {clamp, formatNumber, words} from "@tui-core/kit";
 import type {
   PlotTrace, StatDefinition, TokenCard, TokenGlyph, Voice,

@@ -8,8 +8,8 @@
  * animals the hepatectomies their studies are built on.
  */
 
-import type {Lobe, LobeCase, LobeSpecies, LobeState} from "@pkpdsim-tui/lobes-sim";
-import {intactStates} from "@pkpdsim-tui/lobes-sim";
+import type {Lobe, LobeCase, LobeSpecies, LobeState} from "@tui-pkpdsim/lobes-sim";
+import {intactStates} from "@tui-pkpdsim/lobes-sim";
 import {namedRole} from "@tui-core/kit";
 import type {Voice} from "@tui-core/kit";
 import type {TokenRole} from "@tui-core/input";

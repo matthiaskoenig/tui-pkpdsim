@@ -4,7 +4,7 @@
  * the sentence that says what they mean.
  */
 
-import type {GlimepirideIndividual, Sex} from "@pkpdsim-tui/glimepiride-sim";
+import type {GlimepirideIndividual, Sex} from "@tui-pkpdsim/glimepiride-sim";
 import {bodyName, formatNumber, GROWN_UP, words} from "@tui-core/kit";
 import type {Pictogram, TableIndividual, Voice} from "@tui-core/kit";
 import {GLIMEPIRIDE_TEXT} from "./text.ts";

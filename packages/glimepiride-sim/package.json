@@ -1,5 +1,5 @@
 {
-  "name": "@pkpdsim-tui/glimepiride-sim",
+  "name": "@tui-pkpdsim/glimepiride-sim",
   "version": "0.2.4",
   "private": true,
   "type": "module",
@@ -8,6 +8,6 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@pkpdsim-tui/core-runtime": "*"
+    "@tui-pkpdsim/core-runtime": "*"
   }
 }

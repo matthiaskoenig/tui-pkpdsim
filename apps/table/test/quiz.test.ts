@@ -3,10 +3,10 @@ import {describe, expect, it} from "vitest";
 import {LOCALES} from "@tui-core/kit";
 import type {QuizQuestion} from "@tui-core/kit";
 
-import {CARDIO_TEXT} from "@pkpdsim-tui/cardiovascular-table/text";
-import {LOBE_TEXT} from "@pkpdsim-tui/lobes-table/text";
-import {PERFUSION_TEXT} from "@pkpdsim-tui/perfusion-table/text";
-import {GLIMEPIRIDE_TEXT} from "@pkpdsim-tui/glimepiride-table/text";
+import {CARDIO_TEXT} from "@tui-pkpdsim/cardiovascular-table/text";
+import {LOBE_TEXT} from "@tui-pkpdsim/lobes-table/text";
+import {PERFUSION_TEXT} from "@tui-pkpdsim/perfusion-table/text";
+import {GLIMEPIRIDE_TEXT} from "@tui-pkpdsim/glimepiride-table/text";
 
 const TABLES = {
   cardiovascular: CARDIO_TEXT,

@@ -4,7 +4,7 @@
  */
 
 import {describe, expect, it} from "vitest";
-import {referenceBody} from "@pkpdsim-tui/cardio-sim";
+import {referenceBody} from "@tui-pkpdsim/cardio-sim";
 import {CHILD_AGE, personOf} from "../src/person.ts";
 
 describe("the person of the address", () => {

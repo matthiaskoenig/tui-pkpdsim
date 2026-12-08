@@ -1,6 +1,6 @@
 /** Loading the exported data of a pkpdsim checkout from the assets of an application. */
 
-import {assetJson} from "@pkpdsim-tui/core-runtime";
+import {assetJson} from "@tui-pkpdsim/core-runtime";
 import {parseAnatomy, parseCardiovascularData} from "./parse.ts";
 import type {Anatomy, CardiovascularData} from "./types.ts";
 

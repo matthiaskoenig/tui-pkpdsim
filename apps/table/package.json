@@ -1,5 +1,5 @@
 {
-  "name": "@pkpdsim-tui/table",
+  "name": "@tui-pkpdsim/table",
   "version": "0.2.4",
   "private": true,
   "type": "module",
@@ -10,11 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@pkpdsim-tui/cardio-sim": "*",
-    "@pkpdsim-tui/cardiovascular-table": "*",
-    "@pkpdsim-tui/glimepiride-table": "*",
-    "@pkpdsim-tui/lobes-table": "*",
-    "@pkpdsim-tui/perfusion-table": "*",
+    "@tui-pkpdsim/cardio-sim": "*",
+    "@tui-pkpdsim/cardiovascular-table": "*",
+    "@tui-pkpdsim/glimepiride-table": "*",
+    "@tui-pkpdsim/lobes-table": "*",
+    "@tui-pkpdsim/perfusion-table": "*",
     "@tui-core/input": "^0.1.0",
     "@tui-core/kit": "^0.1.0"
   }

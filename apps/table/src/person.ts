@@ -17,8 +17,8 @@
 import {
   AGE_RANGE, clampAge, clampHeight, clampWeight, figureScale, HEIGHT_RANGE, individualOf,
   loadAnatomy, referenceBody, WEIGHT_RANGE,
-} from "@pkpdsim-tui/cardio-sim";
-import type {Individual, Sex} from "@pkpdsim-tui/cardio-sim";
+} from "@tui-pkpdsim/cardio-sim";
+import type {Individual, Sex} from "@tui-pkpdsim/cardio-sim";
 import {openTableInput} from "@tui-core/input";
 import {
   bodyName, createPress, pictogram, pointerPoints, sayHtml, sayLabel,

@@ -8,7 +8,7 @@
  * object and drives the anatomy, and the heart follows a moment later.
  */
 
-import type {HeartSummary, PressureSolution} from "@pkpdsim-tui/cardio-sim";
+import type {HeartSummary, PressureSolution} from "@tui-pkpdsim/cardio-sim";
 import {clamp, formatFactor, formatNumber, words} from "@tui-core/kit";
 import type {StatDefinition, TokenCard, TokenGlyph, Voice} from "@tui-core/kit";
 import {CARDIO_TEXT} from "./text.ts";

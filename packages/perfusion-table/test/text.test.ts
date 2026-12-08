@@ -1,6 +1,6 @@
 import {describe, expect, it} from "vitest";
 
-import {REFERENCE_SETTINGS} from "@pkpdsim-tui/perfusion-sim";
+import {REFERENCE_SETTINGS} from "@tui-pkpdsim/perfusion-sim";
 import {createVoice, LEVELS, LOCALES} from "@tui-core/kit";
 import {perfusionReading} from "../src/audience.ts";
 import {perfusionStats} from "../src/cards.ts";

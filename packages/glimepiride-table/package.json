@@ -1,5 +1,5 @@
 {
-  "name": "@pkpdsim-tui/glimepiride-table",
+  "name": "@tui-pkpdsim/glimepiride-table",
   "version": "0.2.4",
   "private": true,
   "type": "module",
@@ -9,9 +9,9 @@
     "./text": "./src/text.ts"
   },
   "dependencies": {
-    "@pkpdsim-tui/cardio-sim": "*",
-    "@pkpdsim-tui/core-runtime": "*",
-    "@pkpdsim-tui/glimepiride-sim": "*",
+    "@tui-pkpdsim/cardio-sim": "*",
+    "@tui-pkpdsim/core-runtime": "*",
+    "@tui-pkpdsim/glimepiride-sim": "*",
     "@tui-core/input": "^0.1.0",
     "@tui-core/kit": "^0.1.0"
   }

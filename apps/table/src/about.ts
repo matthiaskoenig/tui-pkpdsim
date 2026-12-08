@@ -78,7 +78,7 @@ ${escapeHtml(kit.back)}
           }</ul>
           <!-- Which release is on this glass. A name and a number say the same in every
                language, so it is the one line of this page which is not translated. -->
-          <p class="about-version">pkpdsim-tui ${escapeHtml(__TABLE_VERSION__)}</p>
+          <p class="about-version">tui-pkpdsim ${escapeHtml(__TABLE_VERSION__)}</p>
         </section>
         <section class="about-card">
           <h2>${escapeHtml(copy.licenceTitle)}</h2>

@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest";
 import fixture from "../../../packages/lobes-sim/test/fixtures/human-cases.json" with {type: "json"};
 import {blockAt, liverLayout} from "../src/layout.ts";
-import type {Lobe} from "@pkpdsim-tui/lobes-sim";
+import type {Lobe} from "@tui-pkpdsim/lobes-sim";
 import type {LobeBlock} from "../src/layout.ts";
 
 const lobes = fixture.lobes as Lobe[];

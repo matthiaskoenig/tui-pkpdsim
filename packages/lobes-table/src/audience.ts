@@ -4,8 +4,8 @@
  * as they are; this is the sentence that says what they mean.
  */
 
-import {remnantFraction} from "@pkpdsim-tui/lobes-sim";
-import type {Lobe, LobeState} from "@pkpdsim-tui/lobes-sim";
+import {remnantFraction} from "@tui-pkpdsim/lobes-sim";
+import type {Lobe, LobeState} from "@tui-pkpdsim/lobes-sim";
 import {formatNumber} from "@tui-core/kit";
 import type {Voice} from "@tui-core/kit";
 import {LOBE_TEXT} from "./text.ts";

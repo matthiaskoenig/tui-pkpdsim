@@ -13,7 +13,7 @@
  * organs, which sit on each other in the abdomen.
  */
 
-import type {Body, PressureReference, PressureSolution} from "@pkpdsim-tui/cardio-sim";
+import type {Body, PressureReference, PressureSolution} from "@tui-pkpdsim/cardio-sim";
 import {
   attributes, line, organName, organRadius, perfusionColor, svg, vesselWidth,
 } from "@tui-core/kit";

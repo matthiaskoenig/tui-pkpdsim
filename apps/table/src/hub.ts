@@ -8,8 +8,8 @@
  * the tables, which number them from 1, and a visitor who has just walked up has their hands.
  */
 
-import {figureScale, loadAnatomy, referenceBody} from "@pkpdsim-tui/cardio-sim";
-import type {Body} from "@pkpdsim-tui/cardio-sim";
+import {figureScale, loadAnatomy, referenceBody} from "@tui-pkpdsim/cardio-sim";
+import type {Body} from "@tui-pkpdsim/cardio-sim";
 import {openTableInput} from "@tui-core/input";
 import type {TableSnapshot, TableStatus, TrackerOptions} from "@tui-core/input";
 import {

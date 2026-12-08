@@ -50,7 +50,7 @@ export const TABLES: readonly TableEntry[] = [
     organ: "he",
     organs: ["he", "lu"],
     assets: "cardiovascular/",
-    load: async () => (await import("@pkpdsim-tui/cardiovascular-table")).startCardiovascularTable,
+    load: async () => (await import("@tui-pkpdsim/cardiovascular-table")).startCardiovascularTable,
   },
   {
     id: "glimepiride",
@@ -59,7 +59,7 @@ export const TABLES: readonly TableEntry[] = [
     organ: "si",
     organs: ["si", "li", "ki"],
     assets: "glimepiride/",
-    load: async () => (await import("@pkpdsim-tui/glimepiride-table")).startGlimepirideTable,
+    load: async () => (await import("@tui-pkpdsim/glimepiride-table")).startGlimepirideTable,
   },
   {
     id: "lobes",
@@ -68,7 +68,7 @@ export const TABLES: readonly TableEntry[] = [
     organ: "li",
     organs: ["li"],
     assets: "lobes/",
-    load: async () => (await import("@pkpdsim-tui/lobes-table")).startLobesTable,
+    load: async () => (await import("@tui-pkpdsim/lobes-table")).startLobesTable,
   },
   {
     id: "perfusion",
@@ -77,7 +77,7 @@ export const TABLES: readonly TableEntry[] = [
     organ: "li",
     organs: ["li"],
     assets: "perfusion/",
-    load: async () => (await import("@pkpdsim-tui/perfusion-table")).startPerfusionTable,
+    load: async () => (await import("@tui-pkpdsim/perfusion-table")).startPerfusionTable,
   },
 ];
 

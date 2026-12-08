@@ -3,8 +3,8 @@
  * and how the objects on the surface become the controls of the model.
  */
 
-import {DEFAULT_HEART_CONTROLS, defaultControls, HEART_RATE_RANGE} from "@pkpdsim-tui/cardio-sim";
-import type {HeartControls, PressureControls, PressureReference} from "@pkpdsim-tui/cardio-sim";
+import {DEFAULT_HEART_CONTROLS, defaultControls, HEART_RATE_RANGE} from "@tui-pkpdsim/cardio-sim";
+import type {HeartControls, PressureControls, PressureReference} from "@tui-pkpdsim/cardio-sim";
 import {namedRole} from "@tui-core/kit";
 import type {Voice} from "@tui-core/kit";
 import {valuesFromTokens} from "@tui-core/input";

@@ -4,8 +4,8 @@
  * starts.
  */
 
-import {linspace} from "@pkpdsim-tui/core-runtime";
-import type {SimulationRequest, TimedChange} from "@pkpdsim-tui/core-runtime";
+import {linspace} from "@tui-pkpdsim/core-runtime";
+import type {SimulationRequest, TimedChange} from "@tui-pkpdsim/core-runtime";
 import {GLIMEPIRIDE_CONTROLS, heightOf, parametersOf} from "./individual.ts";
 import type {GlimepirideIndividual} from "./individual.ts";
 

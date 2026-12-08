@@ -5,7 +5,7 @@ import type {
   PlotTrace, StatDefinition, TokenCard, TokenGlyph, Voice,
 } from "@tui-core/kit";
 import {PERFUSION_TEXT} from "./text.ts";
-import {PERFUSION_CONTROLS} from "@pkpdsim-tui/perfusion-sim";
+import {PERFUSION_CONTROLS} from "@tui-pkpdsim/perfusion-sim";
 import {valueFromAngle} from "@tui-core/input";
 import type {TableToken, TokenRole} from "@tui-core/input";
 

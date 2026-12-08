@@ -2,8 +2,8 @@
 
 import {formatNumber} from "@tui-core/kit";
 import type {Voice} from "@tui-core/kit";
-import type {PerfusionSettings} from "@pkpdsim-tui/perfusion-sim";
-import {REFERENCE_SETTINGS} from "@pkpdsim-tui/perfusion-sim";
+import type {PerfusionSettings} from "@tui-pkpdsim/perfusion-sim";
+import {REFERENCE_SETTINGS} from "@tui-pkpdsim/perfusion-sim";
 import type {PerfusionReadout} from "./cards.ts";
 import {PERFUSION_TEXT} from "./text.ts";
 

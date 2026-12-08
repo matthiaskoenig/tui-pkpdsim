@@ -7,8 +7,8 @@
  * running model, which is a surgery at a time point.
  */
 
-import {linspace} from "@pkpdsim-tui/core-runtime";
-import type {SimulationRequest, TimedChange, ValueChange} from "@pkpdsim-tui/core-runtime";
+import {linspace} from "@tui-pkpdsim/core-runtime";
+import type {SimulationRequest, TimedChange, ValueChange} from "@tui-pkpdsim/core-runtime";
 import type {LobeConfig} from "./types.ts";
 
 /** The marker drug the exported runs give the individual. */
