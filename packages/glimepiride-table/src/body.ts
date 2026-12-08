@@ -87,6 +87,8 @@ interface Bubble {
 const NAME_GAP = 44;
 /** How much of each side of the box the names take, in pixels. */
 const NAME_COLUMN = 152;
+/** Between a name and the figure it points at, in pixels, so that it never touches it. */
+const NAME_CLEAR = 12;
 
 /** What is in one part of the body, in millimoles. */
 export function amountIn(
@@ -119,8 +121,13 @@ export function createBodyFigure(
 
   return {
     resize(box: Box): void {
-      const scale = box.height / body.height;
       const bounds = art.getBBox();
+      // The figure stands between the two columns of names: as tall as the box where it fits
+      // between them, and as wide as the room between them where it does not. A figure scaled
+      // to the height of the box alone reached its hands into the columns, and the table drew
+      // "Out of the body" and the thread behind it across a hand.
+      const room = Math.max(1, box.width - 2 * (NAME_COLUMN + NAME_CLEAR));
+      const scale = Math.min(box.height / body.height, room / Math.max(1, bounds.width));
       const left = box.x + (box.width - bounds.width * scale) / 2 - bounds.x * scale;
       const top = box.y;
       layout = {scale, left, top};
