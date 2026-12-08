@@ -83,6 +83,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903  # v6.0.0
+        with:
+          node-version: 24
+      - name: Check the release carries the resources of the table
+        # 68 MB of compiled models and voice clips which no workflow can build: they come from a
+        # checkout which has a pkpdsim beside it and from a run of the voice, so they are packed
+        # by hand and the release is made where they are. Without them an install writes the
+        # assets from a checkout instead of taking them, every check still passes, and the table
+        # a visitor stands in front of is empty. 0.3.0 went out that way.
+        # The tag, not the version of the tree: they agree on a released tree and
+        # `test/release.test.ts` fails where they do not, but what is being released here is the
+        # tag, so that is what is asked about.
+        run: node scripts/release-assets.mjs --version ${{ github.ref_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Create the GitHub release
         # the notes of the version are written before it is tagged, and a test
         # of the repository fails without them

@@ -117,7 +117,10 @@ Adding a table is a numbered recipe in
 `.github/rulesets/` reject a push straight to it. `main` tracks the latest release and is
 fast-forwarded by the `sync-main` job of `ci.yml`, never by hand. The release procedure is
 [Branches, the version and a release](docs/development.md#branches-the-version-and-a-release):
-notes, version across every workspace, green checks, merge, then tag.
+notes, version across every workspace, green checks, merge, the release made with its archives
+on it, then tag. The archives come last in nobody's hands: the `release` job of `ci.yml` fails
+when the release of a tag does not carry all four of them, so a release which installs as an
+empty surface never becomes `main`.
 
 ## Working style
 

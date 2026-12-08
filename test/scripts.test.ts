@@ -43,6 +43,13 @@ describe("every command of the repository", () => {
     expect(scripts["assets:pack"] ?? "").toContain("pack");
   });
 
+  // The archives are packed by hand and a step done by hand gets forgotten. The `release` job
+  // runs this one, so a tag whose release carries none of them fails instead of publishing a
+  // release which looks finished and installs as an empty surface.
+  it("can ask whether a release carries the resources of the table", () => {
+    expect(scripts["assets:released"] ?? "").toBe("node scripts/release-assets.mjs");
+  });
+
   // The command a booth is started with. It is the one place the table of this exhibition is
   // written down: the tracker it reports its objects over and the ids printed on its pucks, so
   // `npm run table` is the whole of it and no address of that table carries either.
