@@ -19,7 +19,7 @@ dev = [
     # scripts/export_model.py. The same release that pkpdsim exports its own
     # examples with, so a model exported here and one exported there run on the
     # same runtime
-    "sbmlsim-core>=0.13.0",
+    "sbmlsim-core>=0.83.0",
 ]
 
 [tool.uv]
