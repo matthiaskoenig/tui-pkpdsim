@@ -99,6 +99,8 @@ export interface AboutCopy {
   readonly licenceLines: readonly string[];
   readonly fundingTitle: string;
   readonly fundingText: string;
+  /** The two words of the credits at the foot of the page before the libraries, "built with". */
+  readonly builtWith: string;
 }
 
 const EN: HubCopy = {
@@ -140,7 +142,7 @@ const EN: HubCopy = {
     softwareTitle: "The software",
     software: [
       {name: "pkpdsim", line: "the models of the body, in SBML"},
-      {name: "sbmlsim", line: "which solves them, in the browser as WebAssembly"},
+      {name: "sbmlsim-core", line: "which solves them, in the browser as WebAssembly"},
       {name: "sbmlutils", line: "which writes and annotates the SBML"},
       {name: "TUIO", line: "the protocol the table speaks to the objects with"},
       {name: "Piper", line: "the voice which reads the tables aloud, offline"},
@@ -153,6 +155,7 @@ const EN: HubCopy = {
     ],
     fundingTitle: "Funding",
     fundingText: "German Research Foundation (DFG) within the Research Unit Programme FOR 5151 QuaLiPerF, grant 436883643, and grant 465194077 (SPP 2311, SimLivA); Federal Ministry of Education and Research (BMBF) within LiSyM, grant 031L0054.",
+    builtWith: "built with",
   },
   labName: "Prof. Dr. Matthias König",
   labPlace: "University of Lübeck and Humboldt-Universität zu Berlin",
@@ -298,7 +301,7 @@ const DE: HubCopy = {
     softwareTitle: "Die Software",
     software: [
       {name: "pkpdsim", line: "die Modelle des Körpers, in SBML"},
-      {name: "sbmlsim", line: "rechnet sie, im Browser als WebAssembly"},
+      {name: "sbmlsim-core", line: "rechnet sie, im Browser als WebAssembly"},
       {name: "sbmlutils", line: "schreibt und annotiert das SBML"},
       {name: "TUIO", line: "die Sprache, in der der Tisch über die Objekte spricht"},
       {name: "Piper", line: "die Stimme, die die Tische vorliest, ohne Netz"},
@@ -311,6 +314,7 @@ const DE: HubCopy = {
     ],
     fundingTitle: "Förderung",
     fundingText: "Deutsche Forschungsgemeinschaft (DFG), Forschungsgruppe FOR 5151 QuaLiPerF, Projektnummer 436883643, und Projektnummer 465194077 (SPP 2311, SimLivA); Bundesministerium für Bildung und Forschung (BMBF), LiSyM, Förderkennzeichen 031L0054.",
+    builtWith: "gebaut mit",
   },
   labName: "Prof. Dr. Matthias König",
   labPlace: "Universität zu Lübeck und Humboldt-Universität zu Berlin",
@@ -456,7 +460,7 @@ const ES: HubCopy = {
     softwareTitle: "El software",
     software: [
       {name: "pkpdsim", line: "los modelos del cuerpo, en SBML"},
-      {name: "sbmlsim", line: "los resuelve, en el navegador como WebAssembly"},
+      {name: "sbmlsim-core", line: "los resuelve, en el navegador como WebAssembly"},
       {name: "sbmlutils", line: "escribe y anota el SBML"},
       {name: "TUIO", line: "el protocolo con el que la mesa habla con los objetos"},
       {name: "Piper", line: "la voz que lee las mesas en voz alta, sin red"},
@@ -469,6 +473,7 @@ const ES: HubCopy = {
     ],
     fundingTitle: "Financiación",
     fundingText: "Deutsche Forschungsgemeinschaft (DFG), FOR 5151 QuaLiPerF, proyecto 436883643, y proyecto 465194077 (SPP 2311, SimLivA); Bundesministerium für Bildung und Forschung (BMBF), LiSyM, 031L0054.",
+    builtWith: "hecho con",
   },
   labName: "Prof. Dr. Matthias König",
   labPlace: "Universidad de Lübeck y Humboldt-Universität zu Berlin",

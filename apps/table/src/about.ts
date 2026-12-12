@@ -4,7 +4,8 @@
  *
  * It is one page rather than a line under every table. A visitor who wants to know where the
  * bodies come from, or whether they may use the models, asks once, and a credit which has its
- * own page can say the whole thing instead of fitting into a footnote on the glass.
+ * own page can say the whole thing instead of fitting into a footnote on the glass. The page
+ * ends in the credits every web app of the laboratory ends in.
  */
 
 import {
@@ -76,9 +77,6 @@ ${escapeHtml(kit.back)}
             copy.software.map(item => `<li><b>${escapeHtml(item.name)}</b> ${
               escapeHtml(item.line)}</li>`).join("")
           }</ul>
-          <!-- Which release is on this glass. A name and a number say the same in every
-               language, so it is the one line of this page which is not translated. -->
-          <p class="about-version">tui-pkpdsim ${escapeHtml(__TABLE_VERSION__)}</p>
         </section>
         <section class="about-card">
           <h2>${escapeHtml(copy.licenceTitle)}</h2>
@@ -87,6 +85,17 @@ ${escapeHtml(kit.back)}
           <p class="about-funding">${escapeHtml(copy.fundingText)}</p>
         </section>
       </div>
+      <!-- The credits of every web app of the laboratory: which release is on this glass, what
+           it is built with, where its code is and whose laboratory it comes from. A table has
+           no click, so the addresses are written out rather than linked, and the square of the
+           laboratory above takes a phone there. Names and numbers say the same in every
+           language; only "built with" is translated. -->
+      <footer class="about-credits">
+        <span class="about-credits-part">tui-pkpdsim ${escapeHtml(__TABLE_VERSION__)}
+          · ${escapeHtml(copy.builtWith)} pkpdsim, sbmlsim-core
+          · github.com/matthiaskoenig/tui-pkpdsim (MIT)</span>
+        <span class="about-credits-part">© 2026 Matthias König · livermetabolism.com</span>
+      </footer>
     </div>
   `;
   host.chrome.appendChild(page);
