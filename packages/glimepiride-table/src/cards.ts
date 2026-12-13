@@ -4,7 +4,7 @@
  */
 
 import {
-  CIRRHOSIS_CLASSES, GENOTYPES, nearestCategory, RENAL_CLASSES,
+  CIRRHOSIS_CLASSES, GENOTYPES, nearestCategory, RENAL_CLASSES, stageClearance,
 } from "@tui-pkpdsim/glimepiride-sim";
 import type {Pharmacokinetics} from "@tui-pkpdsim/glimepiride-sim";
 import {clamp, formatNumber, words} from "@tui-core/kit";
@@ -61,7 +61,15 @@ export function glimepirideStats(voice: Voice): readonly StatDefinition<Glimepir
   ];
 }
 
-export function categoryOf(voice: Voice, roleId: string, value: number): string {
+/**
+ * The clinical class of the value of a dial. The renal stage is read on the clearance of the
+ * body the table is solved for, carried to the reference adult (`stageClearance`), so a child
+ * with healthy kidneys is normal; without a body the clearance is read as it is.
+ */
+export function categoryOf(
+  voice: Voice, roleId: string, value: number,
+  body?: {readonly weight: number; readonly height: number},
+): string {
   const said = (label: string): string =>
     voice.pick(GLIMEPIRIDE_TEXT).categories[label] ?? label;
   switch (roleId) {
@@ -71,7 +79,8 @@ export function categoryOf(voice: Voice, roleId: string, value: number): string 
     case "cirrhosis":
       return said(nearestCategory(CIRRHOSIS_CLASSES, value).label);
     case "renal":
-      return said(nearestCategory(RENAL_CLASSES, value).label);
+      return said(nearestCategory(
+        RENAL_CLASSES, body === undefined ? value : stageClearance(value, body)).label);
     default:
       return "";
   }
@@ -88,6 +97,8 @@ export interface CardContext {
   /** How many daily tablets the person takes. */
   readonly doses: number;
   readonly readout: GlimepirideReadout;
+  /** The body the table is solved for, which the renal stage is read on. */
+  readonly body?: {readonly weight: number; readonly height: number};
 }
 
 /** The picture inside the object: what it sets about this person, or the clock of the hours. */
@@ -132,7 +143,7 @@ export function cardFor(
       glyph: glyphFor(role, value), info: role.description,
     };
   }
-  const category = categoryOf(voice, role.id, value);
+  const category = categoryOf(voice, role.id, value, context.body);
   return {
     kind: "dial", title: role.label, value: formatValue(role, value),
     reference: formatValue(role, role.reference),

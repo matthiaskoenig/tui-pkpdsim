@@ -1,6 +1,6 @@
 import {describe, expect, it} from "vitest";
 import {
-  CIRRHOSIS_CLASSES, GENOTYPES, nearestCategory, RENAL_CLASSES,
+  CIRRHOSIS_CLASSES, GENOTYPES, nearestCategory, RENAL_CLASSES, stageClearance,
 } from "../src/categories.ts";
 import {
   bodySurfaceArea, GLIMEPIRIDE_CONTROLS, GLIMEPIRIDE_DOSE_STEPS, healthyClearance, heightOf,
@@ -168,6 +168,20 @@ describe("the clinical categories", () => {
     expect(nearestCategory(RENAL_CLASSES, 30).label).toBe("moderate");
     expect(nearestCategory(RENAL_CLASSES, 20).label).toBe("severe");
     expect(nearestCategory(RENAL_CLASSES, 10).label).toBe("end stage");
+  });
+});
+
+describe("stageClearance", () => {
+  it("reads the clearance of a body at the surface of the reference adult", () => {
+    expect(stageClearance(125, {weight: 73, height: 176})).toBeCloseTo(125, 9);
+    // The healthy kidneys of a child of nine are normal, not mild.
+    const child = {weight: 29.4, height: 132};
+    const healthy = healthyClearance(child.weight, child.height);
+    expect(healthy).toBeLessThan(75);
+    expect(stageClearance(healthy, child)).toBeCloseTo(125, 9);
+    expect(nearestCategory(RENAL_CLASSES, stageClearance(healthy, child)).label).toBe("normal");
+    expect(nearestCategory(RENAL_CLASSES, stageClearance(healthy / 3.5, child)).label)
+      .toBe("moderate");
   });
 });
 
