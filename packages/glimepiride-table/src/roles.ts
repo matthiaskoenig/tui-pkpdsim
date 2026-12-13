@@ -10,7 +10,8 @@
 
 import {individualOf, renalFactor} from "@tui-pkpdsim/cardio-sim";
 import {
-  GLIMEPIRIDE_CONTROLS, GLIMEPIRIDE_DOSE_STEPS, GLIMEPIRIDE_DOSES, NORMAL_CRCL, startingDose,
+  GLIMEPIRIDE_CONTROLS, GLIMEPIRIDE_DOSE_STEPS, GLIMEPIRIDE_DOSES, healthyClearance,
+  startingDose,
 } from "@tui-pkpdsim/glimepiride-sim";
 import type {GlimepirideControl} from "@tui-pkpdsim/glimepiride-sim";
 import {namedRole} from "@tui-core/kit";
@@ -40,22 +41,23 @@ function dial(
  * is the person the whole collection is set to.
  *
  * Two of the dials rest where that person puts them: the dose is what a body of their weight
- * is started on, and the clearance of the kidneys rests where the years have left it, because
- * the kidneys of a body of ninety are not the kidneys of a body of thirty.
+ * is started on, and the clearance of the kidneys rests at the healthy GFR of their body, which
+ * grows with its surface and falls with the years, because the kidneys of a child are not the
+ * kidneys of a grown up and the kidneys of a body of ninety are not those of a body of thirty.
  */
 export function individualRoles(
   voice: Voice, person: TableIndividual = individualOf(),
 ): readonly TokenRole[] {
+  // The healthy kidneys of this body are the most they clear, so the dial rests at its top.
+  const renal = healthyClearance(
+    person.weight, person.height, renalFactor(person.age, person.sex));
   const roles: readonly TokenRole[] = [
     dial({...GLIMEPIRIDE_CONTROLS.dose, value: startingDose(person.weight)}, 1, "dose", voice,
       GLIMEPIRIDE_DOSE_STEPS),
     dial(GLIMEPIRIDE_CONTROLS.absorption, 2, "absorption", voice),
     dial(GLIMEPIRIDE_CONTROLS.cyp2c9, 4, "cyp2c9", voice),
     dial(GLIMEPIRIDE_CONTROLS.cirrhosis, 5, "cirrhosis", voice),
-    dial({
-      ...GLIMEPIRIDE_CONTROLS.renal,
-      value: NORMAL_CRCL * renalFactor(person.age, person.sex),
-    }, 6, "renal", voice),
+    dial({...GLIMEPIRIDE_CONTROLS.renal, value: renal, max: renal}, 6, "renal", voice),
   ];
   return roles;
 }

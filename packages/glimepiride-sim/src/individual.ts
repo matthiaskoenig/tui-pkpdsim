@@ -2,9 +2,9 @@
  * The individual the glimepiride model is solved for: the dose they take, the activity of their
  * CYP2C9, how cirrhotic their liver is, what their kidneys still clear and what they weigh.
  *
- * The parameters are the ones of `glimepiride_body_flat.xml` of glimepiride-model 0.7.0, and the
- * named categories are the ones its simulation experiments use, so a table and the model describe
- * the same patient with the same numbers.
+ * The parameters are the ones of `glimepiride_body_flat.xml` of glimepiride-model 0.8.0, the
+ * model on the PBPK library of pkpdsim, and the named categories are the ones its simulation
+ * experiments use, so a table and the model describe the same patient with the same numbers.
  */
 
 /** The parameter of the model each control writes, and the values it may take. */
@@ -37,9 +37,39 @@ export const REFERENCE_BODIES: Readonly<Record<Sex, {weight: number; height: num
 /** What the body of an individual is set from: the height, which no dial carries. */
 export const HEIGHT_PARAMETER = "HEIGHT";
 
+/** What the age of the individual sets: the factor of the age of their healthy GFR. */
+export const AGE_FACTOR_PARAMETER = "fage_GFR";
+
 /**
- * The reference individual takes 4 mg, has two wild type alleles, no cirrhosis, a creatinine
- * clearance of 101 ml/min and is the reference adult female of 60 kg. The male body is the same
+ * The healthy GFR of the reference individual of the model, `GFR_ref`, in ml/min: the reference
+ * man of 73 kg and 176 cm.
+ */
+export const REFERENCE_GFR = 125;
+
+/**
+ * The body surface area of the reference individual of the model, `BSA_ref`, in m2, which the
+ * healthy GFR of an individual is scaled by.
+ */
+export const REFERENCE_BSA = 1.8891881960671537;
+
+/** The body surface area of the model (Du Bois), in m2, from kilograms and centimetres. */
+export function bodySurfaceArea(weight: number, height: number): number {
+  return 0.007184 * weight ** 0.425 * height ** 0.725;
+}
+
+/**
+ * The creatinine clearance of healthy kidneys of this body, in ml/min: `GFR_base` of the model
+ * without cirrhosis, the reference GFR scaled with the body surface area (the same GFR per
+ * 1.73 m2) and the factor of the age, `fage_GFR`. A child of 20 kg has half the GFR of a grown
+ * up, and a body of ninety the GFR its years have left.
+ */
+export function healthyClearance(weight: number, height: number, ageFactor = 1): number {
+  return REFERENCE_GFR * bodySurfaceArea(weight, height) / REFERENCE_BSA * ageFactor;
+}
+
+/**
+ * The reference individual takes 4 mg, has two wild type alleles, no cirrhosis, the healthy
+ * kidneys of their body and is the reference adult female of 60 kg. The male body is the same
  * individual at the male reference of 73 kg and 176 cm.
  */
 /**
@@ -76,7 +106,7 @@ export const GLIMEPIRIDE_CONTROLS = {
   absorption: {
     // How fast the tablet dissolves in the stomach, which is the A of ADME on this table: the
     // drug has to be in solution before the gut wall lets it through.
-    id: "absorption", parameter: "GU__Ka_dis_gli", label: "Dissolution", unit: "/h",
+    id: "absorption", parameter: "Ka_dis_gli", label: "Dissolution", unit: "/h",
     min: 0.25, max: 8, value: 2,
   },
   cyp2c9: {
@@ -84,14 +114,19 @@ export const GLIMEPIRIDE_CONTROLS = {
     min: 0.23, max: 1, value: 1,
   },
   cirrhosis: {
-    id: "cirrhosis", parameter: "f_cirrhosis", label: "Cirrhosis", unit: "",
-    min: 0, max: 0.95, value: 0,
+    // The Child-Pugh severity of the model, 0 healthy and 1, 2 and 3 the classes A, B and C,
+    // linear in between. It takes the shunt, the functional liver, the flows, the GFR, the
+    // proteins of the plasma and CYP2C9 down together.
+    id: "cirrhosis", parameter: "CP_severity", label: "Cirrhosis", unit: "",
+    min: 0, max: 3, value: 0,
   },
   renal: {
-    // The model takes the creatinine clearance as its glomerular filtration rate, which is
-    // 101 ml/min in health (`KI__GFR_base`), and down to the end stage renal disease of 10 ml/min.
-    id: "renal", parameter: "KI__f_renal_function", label: "Creatinine clearance", unit: "ml/min",
-    min: 10, max: 101, value: 101,
+    // The model takes the creatinine clearance as its glomerular filtration rate, relative to
+    // the healthy GFR of the body (`GFR_base`), down to the end stage renal disease of 10 ml/min.
+    // The reference is the healthy GFR of the reference man; the reference of a body is its own
+    // `healthyClearance`, and the most anybody of the table clears is below the maximum.
+    id: "renal", parameter: "f_renal_function", label: "Creatinine clearance", unit: "ml/min",
+    min: 10, max: 200, value: REFERENCE_GFR,
   },
   weight: {
     // From the lightest body of four years, which is where the tables start, to a heavy adult.
@@ -105,19 +140,13 @@ export type GlimepirideIndividual = {
   -readonly [K in keyof typeof GLIMEPIRIDE_CONTROLS]: number;
 };
 
-/**
- * The creatinine clearance of a person whose kidneys work as the model expects: its glomerular
- * filtration rate in health, `KI__GFR_base` of glimepiride-model 0.7.0, which `KI__crcl` of the
- * model is equal to.
- */
-export const NORMAL_CRCL = 101;
-
 /** The reference individual of a body, which is who is simulated with nothing on the table. */
 export function referenceIndividual(sex: Sex = "female"): GlimepirideIndividual {
   const individual = Object.fromEntries(
     Object.entries(GLIMEPIRIDE_CONTROLS).map(([key, control]) => [key, control.value]),
   ) as GlimepirideIndividual;
-  return {...individual, weight: REFERENCE_BODIES[sex].weight};
+  const body = REFERENCE_BODIES[sex];
+  return {...individual, weight: body.weight, renal: healthyClearance(body.weight, body.height)};
 }
 
 /**
@@ -147,28 +176,37 @@ export function normalizeIndividual(
 
 /**
  * The individual as the parameters of the model. The kidneys are the one control that is not a
- * parameter: the model takes the fraction of the renal function that is left, and a clearance
- * above the reference does not make the kidneys clear more than they can.
+ * parameter: the model takes the fraction of the healthy GFR of the body that is left, and a
+ * clearance above the healthy kidneys of the body does not make them clear more than they can.
+ * The healthy GFR is the one without cirrhosis: the dial is the kidneys themselves, and the
+ * model lowers the GFR of a cirrhotic liver on top of it (`fcp_gfr`).
  *
  * The height is a number and not a sex, because the person at the table has an age: a body of
  * nine years is the reference child of nine years, and only the grown ups are the two reference
- * adults of the library.
+ * adults of the library. The age gives the factor of the healthy GFR, which is 1 for a young
+ * adult and what the years have left of it after forty.
  */
 export function parametersOf(
   individual: Partial<GlimepirideIndividual> = {},
   height: number = heightOf(),
+  ageFactor = 1,
 ): [string, number][] {
   const values = normalizeIndividual(individual);
   if (!Number.isFinite(height) || height <= 0) {
     throw new RangeError("The height must be a positive number of centimetres.");
   }
+  if (!Number.isFinite(ageFactor) || ageFactor <= 0) {
+    throw new RangeError("The factor of the age must be a positive number.");
+  }
+  const healthy = healthyClearance(values.weight, height, ageFactor);
   return [
+    [AGE_FACTOR_PARAMETER, ageFactor],
     [HEIGHT_PARAMETER, height],
     [GLIMEPIRIDE_CONTROLS.dose.parameter, values.dose],
     [GLIMEPIRIDE_CONTROLS.absorption.parameter, values.absorption],
     [GLIMEPIRIDE_CONTROLS.cyp2c9.parameter, values.cyp2c9],
     [GLIMEPIRIDE_CONTROLS.cirrhosis.parameter, values.cirrhosis],
-    [GLIMEPIRIDE_CONTROLS.renal.parameter, Math.min(values.renal / NORMAL_CRCL, 1)],
+    [GLIMEPIRIDE_CONTROLS.renal.parameter, Math.min(values.renal / healthy, 1)],
     [GLIMEPIRIDE_CONTROLS.weight.parameter, values.weight],
   ];
 }
