@@ -4,7 +4,7 @@ One individual on the table, six objects that say who they are, and the body of 
 
 ![The drug breakdown table, with the dose and the CYP2C9 activity on the glass](../images/glimepiride.png)
 
-The model is the [glimepiride model](https://github.com/matthiaskoenig/glimepiride-model), a whole body PBPK model of the sulfonylurea glimepiride and of its two metabolites M1 and M2. A tablet is swallowed, the liver turns glimepiride into M1 with CYP2C9, M1 becomes M2, and the kidneys clear both into the urine. Every dial is one of the things that make two people respond differently to the same tablet.
+The model is the [glimepiride model](https://github.com/matthiaskoenig/glimepiride-model), a whole body PBPK model of the sulfonylurea glimepiride and of its two metabolites M1 and M2. A tablet is swallowed, the liver turns glimepiride into M1 with CYP2C9, M1 becomes M2, the kidneys clear both into the urine and the bile carries a part of them into the faeces. Every dial is one of the things that make two people respond differently to the same tablet.
 
 ## Background
 
@@ -25,11 +25,11 @@ This is what a physiologically based model is for. It does not fit a curve to a 
 | 3 | Tablets, one a day | How many mornings in a row a tablet is taken | 1 to 10 | 1 |
 | 4 | CYP2C9 activity | The activity of the enzyme that makes M1 | 0.23 to 1.00 | 1.00, which is `*1/*1` |
 | 5 | Cirrhosis | How cirrhotic the liver is | 0 to 0.95 | 0, healthy |
-| 6 | Creatinine clearance | What the kidneys still clear | 10 to 110 ml/min | 110 ml/min |
+| 6 | Creatinine clearance | What the kidneys still clear | 10 to 101 ml/min | 101 ml/min, the age of the person carried in |
 
 The dose clicks through the tablets that exist, 0.5, 1, 2, 3, 4, 6 and 8 mg, rather than through the milligrams between them. Where it rests is the dose a body of that weight is started on: the four milligrams of the label carried down with the weight and rounded to a tablet, so a child of twenty kilograms opens at one milligram. What a child is given is a decision of a doctor, and glimepiride is not a drug children are given at all; the dial says what the arithmetic of the body weight says.
 
-Three dials say in words what they are set to, because that is how a clinician reads them: the CYP2C9 dial names the genotype it is nearest to (`*1/*1` through `*3/*3`, from the allele activities of the model's marimo application), the cirrhosis dial names the Child-Pugh class, and the kidney dial names the stage of impairment. Where the reference sits at one end of what is possible, as a creatinine clearance that cannot be better than normal does, the dial has half a span and the table draws only that half.
+Three dials say in words what they are set to, because that is how a clinician reads them: the CYP2C9 dial names the genotype it is nearest to (`*1/*1` through `*3/*3`, from the allele activities of the model's simulation experiments), the cirrhosis dial names the Child-Pugh class, and the kidney dial names the stage of impairment (normal, mild, moderate, severe and end stage, at the 101, 50, 35, 20 and 10.5 ml/min of the model). Where the reference sits at one end of what is possible, as a creatinine clearance that cannot be better than normal does, the dial has half a span and the table draws only that half.
 
 The tablets object is the course rather than a property of the person: one tablet every 24 hours, and the course runs to the end of the day of the last of them. One tablet is one day, which is the question this table asks. The table solves that course, and the clock then runs along it by itself, over and over, so the drug arrives and leaves without anything to wind.
 
@@ -37,7 +37,7 @@ Who the person is comes from the first screen and the settings in the far corner
 
 ## What the table shows
 
-The individual carries a bubble on every part of the body the model holds: the gut with the tablet that has not been taken up, the liver, the blood, the lungs, the kidneys, the rest of the body and what has left it. The area of a bubble is what that part holds, counted in millimoles of glimepiride and both metabolites together, because one molecule of the drug becomes one of M1 and then one of M2. The bubbles are the dose that was swallowed, wherever it has got to.
+The individual carries a bubble on every part of the body the model holds: the gut with the tablet that has not been taken up and the metabolites the bile has brought into it, the liver, the blood, the lungs, the kidneys, the rest of the body and what has left it. The area of a bubble is what that part holds, counted in millimoles of glimepiride and both metabolites together, because one molecule of the drug becomes one of M1 and then one of M2. The bubbles are the dose that was swallowed, wherever it has got to.
 
 | Number | What it is |
 | --- | --- |
@@ -59,11 +59,11 @@ The plot beside the body is the plasma course of glimepiride, M1 and M2. All thr
 
 ## Where the numbers come from
 
-The model is the SBML of its own repository, compiled here by `scripts/export_model.py` with the same release of sbmlsim-core that pkpdsim exports its examples with, and the compiled model travels with the release. [The resources of a release](../development.md#the-resources-of-a-release) is how it is written again.
+The model is the SBML of its own repository at the tag `0.7.0`, compiled here by `scripts/export_model.py` with the same release of sbmlsim-core that pkpdsim exports its examples with, and the compiled model travels with the release. [The resources of a release](../development.md#the-resources-of-a-release) is how it is written again.
 
-The individual becomes five parameters of that model (`PODOSE_gli`, `LI__f_cyp2c9`, `f_cirrhosis`, `KI__f_renal_function`, `BW`), set before the initial values are resolved, because that is how an oral dose is given: the tablet is in the intestine when the clock starts. The creatinine clearance is the one control that is not a parameter; the model takes the fraction of the renal function that is left, and a clearance above the reference does not make the kidneys clear more than they can.
+The individual becomes seven parameters of that model (`HEIGHT`, `BW`, `PODOSE_gli`, `GU__Ka_dis_gli`, `LI__f_cyp2c9`, `f_cirrhosis`, `KI__f_renal_function`), set before the initial values are resolved, because that is how an oral dose is given: the tablet is in the intestine when the clock starts. The creatinine clearance is the one control that is not a parameter; the model takes it as its glomerular filtration rate, 101 ml/min in health (`KI__GFR_base`), and is given the fraction of that which is left. A clearance above the reference does not make the kidneys clear more than they can.
 
-The pharmacokinetics are arithmetic on the solved course: the peak and its time are the largest value of the curve, the exposure is the trapezoid area under the simulated window rather than an extrapolation to infinity, and the half life is the slope of a straight line through the logarithm of its last third.
+The pharmacokinetics are arithmetic on the solved course: the peak and its time are the largest value of the curve, the exposure is the trapezoid area under the simulated window rather than an extrapolation to infinity, and the half life is the slope of a straight line through the logarithm of its last third. In the model of 0.7.0 that last third is a slow phase, in which glimepiride comes back out of the tissues of the rest of the body: the plasma falls with a half life of a few hours over the first twelve hours and of 30 to 40 hours after them, so the half life the table reads for one tablet is that of the slow phase, about 31 hours for the reference individual, and the drug builds up over ten daily tablets more than it did in the model of 0.6.
 
 ## Run it
 

@@ -12,6 +12,7 @@
 import {attributes, formatNumber, svg} from "@tui-core/kit";
 import type {Box, Voice} from "@tui-core/kit";
 import type {Body} from "@tui-pkpdsim/cardio-sim";
+import {LUMEN} from "@tui-pkpdsim/glimepiride-sim";
 import {GLIMEPIRIDE_TEXT} from "./text.ts";
 
 /** One part of the body a bubble stands on. */
@@ -36,13 +37,16 @@ function withMetabolites(columns: readonly string[]): readonly string[] {
 
 /**
  * The parts of the body, in the order the drug passes them. The stomach and the lumen of the
- * gut are the tablet which has not been taken up yet, `LI__gli` is the drug in the hepatocytes,
- * and the blood is the four vessels of the model together.
+ * gut are the tablet which has not been taken up yet and the metabolites the bile has brought
+ * back into the gut, `LI__gli` is the drug in the hepatocytes, and the blood is the four vessels
+ * of the model together.
  */
 export const REGIONS: readonly Region[] = [
   {id: "gut", organ: "si",
     // Only the tablet is swallowed, so only it has a stomach to dissolve in.
-    columns: ["GU__gli_stomach", ...withMetabolites(["GU__gli_lumen", "Cgu_plasma_gli"])],
+    columns: [
+      "GU__gli_stomach", LUMEN.gli, LUMEN.m1, LUMEN.m2, ...withMetabolites(["Cgu_plasma_gli"]),
+    ],
     side: "left"},
   {id: "liver", organ: "li", columns: withMetabolites(["LI__gli", "Cli_plasma_gli"]),
     side: "right"},
