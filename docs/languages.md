@@ -17,7 +17,7 @@ node scripts/speech.mjs            # every sentence of every language and level
 uv run python scripts/speak.py     # one clip per sentence
 ```
 
-`scripts/speech.mjs` walks the copy of the four tables, the landing page and the kit, resolves every phrase at every level, and writes `apps/table/public/audio/texts.json`: each sentence and the name of its clip, which is a hash of the sentence. `scripts/speak.py` records them into `apps/table/public/audio/<locale>/` with a manifest. Both are idempotent, so a changed sentence costs one clip and not an afternoon.
+`scripts/speech.mjs` walks the copy of the four tables, the landing page and the kit, resolves every phrase at every level, and writes `apps/table/public/audio/texts.json`: each sentence and the name of its clip, which is a hash of the sentence. `scripts/speak.py` records them into `apps/table/public/audio/<locale>/` with a manifest. Both are idempotent, so a changed sentence costs one clip and not an afternoon, and `speak.py` removes the clip of a sentence which is no longer said, so the voice of a release carries only the clips of its own sentences.
 
 | Engine | What it needs | What it sounds like |
 | --- | --- | --- |

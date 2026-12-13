@@ -212,7 +212,27 @@ def main() -> None:
         (folder / "manifest.json").write_text(
             json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
         )
-        print(f"{locale}: {len(clips)} clips, {written} recorded, {folder}")
+        stale = stale_clips(folder, clips)
+        for clip in stale:
+            clip.unlink()
+        print(
+            f"{locale}: {len(clips)} clips, {written} recorded, {len(stale)} stale removed, "
+            f"{folder}"
+        )
+
+
+def stale_clips(folder: Path, clips: dict[str, str]) -> list[Path]:
+    """The clips of a folder which no sentence of the manifest reads any more.
+
+    A clip is named by the hash of its sentence, so a sentence which changes leaves the clip of
+    the old one behind. The archive of a release packs the whole folder, and without this the
+    voice of every release carried the clips of every sentence there ever was.
+    """
+    kept = {Path(path).name for path in clips.values()}
+    return sorted(
+        path for path in folder.iterdir()
+        if path.suffix in {".ogg", ".wav"} and path.name not in kept
+    )
 
 
 if __name__ == "__main__":
