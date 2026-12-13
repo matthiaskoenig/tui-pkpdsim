@@ -3,23 +3,29 @@ import {
   CIRRHOSIS_CLASSES, GENOTYPES, nearestCategory, RENAL_CLASSES,
 } from "../src/categories.ts";
 import {
-  GLIMEPIRIDE_CONTROLS, GLIMEPIRIDE_DOSE_STEPS, heightOf, NORMAL_CRCL, normalizeIndividual,
-  parametersOf, REFERENCE_BODIES, referenceIndividual, startingDose,
+  bodySurfaceArea, GLIMEPIRIDE_CONTROLS, GLIMEPIRIDE_DOSE_STEPS, healthyClearance, heightOf,
+  normalizeIndividual, parametersOf, REFERENCE_BODIES, REFERENCE_BSA, REFERENCE_GFR,
+  referenceIndividual, startingDose,
 } from "../src/individual.ts";
-import {GLIMEPIRIDE_SIMULATION, glimepirideRequest} from "../src/request.ts";
+import {
+  GLIMEPIRIDE_COLUMNS, GLIMEPIRIDE_SIMULATION, glimepirideRequest, LUMEN_STATES, organStates,
+} from "../src/request.ts";
 
 describe("the reference individual", () => {
   it("takes four milligrams and is otherwise the reference adult of their sex", () => {
-    expect(referenceIndividual()).toEqual(
-      {dose: 4, absorption: 2, cyp2c9: 1, cirrhosis: 0, renal: 101, weight: 60});
+    const {renal, ...rest} = referenceIndividual();
+    expect(rest).toEqual({dose: 4, absorption: 2, cyp2c9: 1, cirrhosis: 0, weight: 60});
+    // The healthy kidneys of the reference woman, smaller than those of the reference man.
+    expect(renal).toBeCloseTo(108.8, 1);
+    expect(referenceIndividual("male").renal).toBeCloseTo(REFERENCE_GFR, 0);
     expect(referenceIndividual("male").weight).toBe(73);
     expect(REFERENCE_BODIES.female).toEqual({weight: 60, height: 163});
   });
 
   it("leaves the parameters of the model at their own defaults, apart from the dose", () => {
-    expect(parametersOf()).toEqual([
-      ["HEIGHT", 163], ["PODOSE_gli", 4], ["GU__Ka_dis_gli", 2], ["LI__f_cyp2c9", 1],
-      ["f_cirrhosis", 0], ["KI__f_renal_function", 1], ["BW", 60],
+    expect(parametersOf(referenceIndividual())).toEqual([
+      ["fage_GFR", 1], ["HEIGHT", 163], ["PODOSE_gli", 4], ["Ka_dis_gli", 2],
+      ["LI__f_cyp2c9", 1], ["CP_severity", 0], ["f_renal_function", 1], ["BW", 60],
     ]);
   });
 
@@ -46,17 +52,39 @@ describe("normalizeIndividual", () => {
   });
 });
 
-describe("parametersOf", () => {
-  it("turns the creatinine clearance into the renal function the model takes", () => {
-    // The model takes the clearance as its glomerular filtration rate of 101 ml/min in health.
-    const parameters = new Map(parametersOf({renal: 50.5}));
-    expect(parameters.get("KI__f_renal_function")).toBeCloseTo(0.5, 9);
-    expect(NORMAL_CRCL).toBe(101);
+describe("the healthy kidneys of a body", () => {
+  it("are the GFR of the reference man scaled with the body surface area", () => {
+    expect(bodySurfaceArea(73, 176)).toBeCloseTo(REFERENCE_BSA, 12);
+    expect(healthyClearance(73, 176)).toBeCloseTo(125, 9);
+    // A child of 20 kg clears less than half of what a grown up clears.
+    expect(healthyClearance(20, 115)).toBeCloseTo(52.96, 1);
   });
 
-  it("never clears more than the reference kidney", () => {
-    const parameters = new Map(parametersOf({renal: NORMAL_CRCL}));
-    expect(parameters.get("KI__f_renal_function")).toBe(1);
+  it("fall with the factor of the age", () => {
+    expect(healthyClearance(73, 176, 0.578)).toBeCloseTo(125 * 0.578, 9);
+  });
+});
+
+describe("parametersOf", () => {
+  it("turns the creatinine clearance into the renal function the model takes", () => {
+    // The model takes the clearance relative to the healthy GFR of the body.
+    const healthy = healthyClearance(60, 163);
+    const parameters = new Map(parametersOf({renal: healthy / 2, weight: 60}, 163));
+    expect(parameters.get("f_renal_function")).toBeCloseTo(0.5, 9);
+    const child = new Map(parametersOf({renal: 26.48, weight: 20}, 115));
+    expect(child.get("f_renal_function")).toBeCloseTo(0.5, 2);
+  });
+
+  it("never clears more than the healthy kidneys of the body", () => {
+    const parameters = new Map(parametersOf({renal: 150, weight: 60}, 163));
+    expect(parameters.get("f_renal_function")).toBe(1);
+  });
+
+  it("gives the model the factor of the age and the clearance against it", () => {
+    const parameters = new Map(parametersOf({renal: 125 * 0.578, weight: 73}, 176, 0.578));
+    expect(parameters.get("fage_GFR")).toBe(0.578);
+    expect(parameters.get("f_renal_function")).toBeCloseTo(1, 9);
+    expect(() => parametersOf({}, 163, 0)).toThrow(RangeError);
   });
 });
 
@@ -91,19 +119,31 @@ describe("glimepirideRequest", () => {
     }
   });
 
-  it("reads the lumen of the gut by the names glimepiride-model 0.7.0 gives it", () => {
+  it("reads the lumen of the gut by the names glimepiride-model 0.8.0 gives it", () => {
     const selections = glimepirideRequest().selections;
-    for (const column of ["GU__gli_lumen", "Clumen_m1", "Clumen_m2"]) {
+    expect(LUMEN_STATES).toHaveLength(3 * 12 + 11);
+    for (const column of ["GU__Clumen_st_gli", "GU__Clumen_rec_gli_m1", "GU__Asolid_du_gli"]) {
       expect(selections).toContain(column);
     }
-    expect(selections).not.toContain("GU__m1_lumen");
-    expect(selections).not.toContain("GU__m2_lumen");
+    expect(selections).not.toContain("GU__Asolid_st_gli");
+  });
+
+  it("reads the liver in both of its spaces, and another organ in one tissue", () => {
+    expect(organStates("LI")).toContain("LI__Cic_gli_m1");
+    expect(organStates("KI")).toEqual([
+      "KI__Cpl_gli", "KI__Cis_gli", "KI__Cic_gli",
+      "KI__Cpl_gli_m1", "KI__Cti_gli_m1", "KI__Cpl_gli_m2", "KI__Cti_gli_m2",
+    ]);
+  });
+
+  it("asks for every column once", () => {
+    expect(new Set(GLIMEPIRIDE_COLUMNS).size).toBe(GLIMEPIRIDE_COLUMNS.length);
   });
 
   it("asks for the plasma of the parent and of both metabolites", () => {
     expect(glimepirideRequest().selections).toContain("[Cve_gli]");
-    expect(glimepirideRequest().selections).toContain("[Cve_m1]");
-    expect(glimepirideRequest().selections).toContain("[Cve_m2]");
+    expect(glimepirideRequest().selections).toContain("[Cve_gli_m1]");
+    expect(glimepirideRequest().selections).toContain("[Cve_gli_m2]");
   });
 });
 
@@ -122,7 +162,8 @@ describe("the clinical categories", () => {
 
   it("finds the Child-Pugh class and the renal stage", () => {
     expect(nearestCategory(CIRRHOSIS_CLASSES, 0).label).toBe("healthy");
-    expect(nearestCategory(CIRRHOSIS_CLASSES, 0.8).label).toBe("CPT C");
+    expect(nearestCategory(CIRRHOSIS_CLASSES, 0.8).label).toBe("CPT A");
+    expect(nearestCategory(CIRRHOSIS_CLASSES, 2.6).label).toBe("CPT C");
     expect(nearestCategory(RENAL_CLASSES, 101).label).toBe("normal");
     expect(nearestCategory(RENAL_CLASSES, 30).label).toBe("moderate");
     expect(nearestCategory(RENAL_CLASSES, 20).label).toBe("severe");

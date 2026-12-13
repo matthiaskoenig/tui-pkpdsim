@@ -194,7 +194,7 @@ const EN: GlimepirideCopy = {
       info: {
         child: "Turn it up and the liver is scarred: it is smaller, gets less blood and works less well.",
         adult: "Changes how cirrhotic the liver is, from healthy to Child-Pugh C. It takes the working liver volume, the blood flow and the enzymes down together.",
-        expert: "The degree of cirrhosis, which scales the functional liver volume, the blood flow and the enzyme activity, with the Child-Pugh classes as detents.",
+        expert: "The Child-Pugh severity of cirrhosis, which raises the shunt around the liver and takes the functional liver volume, the blood flows, the GFR, the plasma proteins and CYP2C9 down together, with the Child-Pugh classes as detents.",
       },
     },
     renal: {
@@ -203,7 +203,7 @@ const EN: GlimepirideCopy = {
       info: {
         child: "Turn it down and the kidneys wash less out, so the pieces of the tablet stay in the blood.",
         adult: "Changes what the kidneys still clear, the E of ADME. M1 and M2 leave in the urine, so impairment holds them back.",
-        expert: "The creatinine clearance of the individual, which scales the renal clearance of M1 and M2.",
+        expert: "The creatinine clearance of the individual against the healthy GFR of their body, which scales the renal clearance of M1 and M2 and lowers the binding of glimepiride to albumin.",
       },
     },
     doses: {
@@ -404,7 +404,7 @@ const DE: GlimepirideCopy = {
       info: {
         child: "Dreh hoch, dann ist die Leber vernarbt: Sie ist kleiner, bekommt weniger Blut und arbeitet schlechter.",
         adult: "Ändert, wie zirrhotisch die Leber ist, von gesund bis Child-Pugh C. Funktionelles Lebervolumen, Blutfluss und Enzyme gehen zusammen herunter.",
-        expert: "Der Grad der Zirrhose, der funktionelles Lebervolumen, Blutfluss und Enzymaktivität skaliert, mit den Child-Pugh-Klassen als Rasten.",
+        expert: "Der Child-Pugh-Schweregrad der Zirrhose, der den Shunt an der Leber vorbei erhöht und funktionelles Lebervolumen, Blutflüsse, GFR, Plasmaproteine und CYP2C9 zusammen senkt, mit den Child-Pugh-Klassen als Rasten.",
       },
     },
     renal: {
@@ -413,7 +413,7 @@ const DE: GlimepirideCopy = {
       info: {
         child: "Dreh herunter, dann waschen die Nieren weniger hinaus, und die Teile der Tablette bleiben im Blut.",
         adult: "Ändert, was die Nieren noch klären, das E von ADME. M1 und M2 gehen mit dem Urin hinaus, eine Einschränkung hält sie also zurück.",
-        expert: "Die Kreatinin-Clearance des Individuums, die die renale Clearance von M1 und M2 skaliert.",
+        expert: "Die Kreatinin-Clearance des Individuums gegenüber der gesunden GFR seines Körpers, die die renale Clearance von M1 und M2 skaliert und die Bindung von Glimepirid an Albumin senkt.",
       },
     },
     doses: {
@@ -617,7 +617,7 @@ const ES: GlimepirideCopy = {
       info: {
         child: "Súbelo y el hígado tiene cicatrices: es más pequeño, recibe menos sangre y trabaja peor.",
         adult: "Cambia cómo de cirrótico está el hígado, de sano a Child-Pugh C. Bajan juntos el volumen hepático funcional, el flujo sanguíneo y las enzimas.",
-        expert: "El grado de cirrosis, que escala el volumen hepático funcional, el flujo sanguíneo y la actividad enzimática, con las clases de Child-Pugh como topes.",
+        expert: "La gravedad Child-Pugh de la cirrosis, que aumenta el shunt que rodea el hígado y reduce a la vez el volumen hepático funcional, los flujos sanguíneos, la TFG, las proteínas del plasma y CYP2C9, con las clases de Child-Pugh como topes.",
       },
     },
     renal: {
@@ -626,7 +626,7 @@ const ES: GlimepirideCopy = {
       info: {
         child: "Bájalo y los riñones lavan menos, así que los trozos de la pastilla se quedan en la sangre.",
         adult: "Cambia lo que los riñones todavía aclaran, la E de ADME. M1 y M2 salen con la orina, así que la insuficiencia los retiene.",
-        expert: "El aclaramiento de creatinina del individuo, que escala el aclaramiento renal de M1 y M2.",
+        expert: "El aclaramiento de creatinina del individuo frente a la TFG sana de su cuerpo, que escala el aclaramiento renal de M1 y M2 y reduce la unión de la glimepirida a la albúmina.",
       },
     },
     doses: {

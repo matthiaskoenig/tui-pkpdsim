@@ -14,7 +14,7 @@ import {
 } from "@tui-pkpdsim/core-runtime";
 import type {Series, Solver} from "@tui-pkpdsim/core-runtime";
 import {
-  finalValue, GLIMEPIRIDE_COLUMNS, GLIMEPIRIDE_DOSES, glimepirideRequest, NORMAL_CRCL,
+  finalValue, GLIMEPIRIDE_COLUMNS, GLIMEPIRIDE_DOSES, glimepirideRequest, healthyClearance,
   pharmacokinetics, referenceIndividual, startingDose,
 } from "@tui-pkpdsim/glimepiride-sim";
 import type {GlimepirideIndividual, Sex} from "@tui-pkpdsim/glimepiride-sim";
@@ -93,6 +93,8 @@ export async function startGlimepirideTable(host: TableHost): Promise<void> {
   // and the reference weight of the body, and whose years carry what the kidneys still clear.
   const person = host.individual;
   const sex: Sex = person.sex;
+  // What the years have left of the healthy GFR of a young adult, `fage_GFR` of the model.
+  const ageFactor = renalFactor(person.age, sex);
   // The objects of this table, read from the markers this table carries, see `?ids=`.
   const roles = rolesOn(host.markerIds, glimepirideRoles(voice, person));
   const reference: GlimepirideIndividual = {
@@ -101,7 +103,7 @@ export async function startGlimepirideTable(host: TableHost): Promise<void> {
     // walk up to the four milligrams of a grown up.
     dose: startingDose(person.weight),
     weight: person.weight,
-    renal: NORMAL_CRCL * renalFactor(person.age, sex),
+    renal: healthyClearance(person.weight, person.height, ageFactor),
   };
   // The figure is the one every table of the application is solved on: the reference body of
   // the pkpdsim physiology, which the circulation exports with its anatomy.
@@ -166,7 +168,7 @@ export async function startGlimepirideTable(host: TableHost): Promise<void> {
   const readoutOf = (course: Series, hour: number): GlimepirideReadout => ({
     pk: pharmacokinetics(course, "[Cve_gli]", {factor: MICROMOLAR}),
     now: (sampleAt(course, hour * 60)["[Cve_gli]"] ?? 0) * MICROMOLAR,
-    urine: finalValue(course, "Aurine_m1_m2", 1000),
+    urine: finalValue(course, "Aurine_gli_m1_m2", 1000),
   });
 
   const solve = async (
@@ -178,7 +180,8 @@ export async function startGlimepirideTable(host: TableHost): Promise<void> {
     solving = true;
     schedule();
     try {
-      const request = glimepirideRequest(individual, person.height, GLIMEPIRIDE_COLUMNS, doses);
+      const request = glimepirideRequest(
+        individual, person.height, GLIMEPIRIDE_COLUMNS, doses, ageFactor);
       span = request.end;
       const result = await solver.simulate(request, {signal: controller.signal});
       series = toSeries(result);
@@ -252,7 +255,7 @@ export async function startGlimepirideTable(host: TableHost): Promise<void> {
     // Every bubble is a share of what has been swallowed by now, so the gut is full right
     // after a tablet and the body fills from it.
     const sample = sampleAt(series, minutes);
-    const molar = sample["Mr_gli"] ?? 490.62;
+    const molar = sample["Mr_gli"] ?? 490.616;
     const taken = Math.min(doses, Math.floor(minutes / (24 * 60)) + 1);
     figure.update({sample, dose: molar > 0 ? (taken * individual.dose) / molar : 0});
     tokenLayer.update({

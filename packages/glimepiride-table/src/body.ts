@@ -2,17 +2,21 @@
  * Where the drug is: the body of the individual with a bubble on every part of it the model
  * carries, each as big as the amount of glimepiride in that part.
  *
- * The model is a lumped PBPK, so the parts are the ones it has: the gut with the tablet which
- * has not been taken up, the liver, the kidneys, the lungs, the blood and everything else of the
- * body together. The bubbles are measured against the dose which was swallowed, so a visitor
- * sees the drug move from the gut into the body and out of it again rather than a row of
- * numbers which all mean millimoles.
+ * The model is a whole body PBPK of the library of pkpdsim, with fourteen organs. The table
+ * shows the parts a visitor follows the drug through: the gut with the tablet which has not been
+ * taken up, the liver, the kidneys, the lungs, the blood and the other organs of the body
+ * together. The bubbles are measured against the dose which was swallowed, so a visitor sees the
+ * drug move from the gut into the body and out of it again rather than a row of numbers which
+ * all mean millimoles.
  */
 
 import {attributes, formatNumber, svg} from "@tui-core/kit";
 import type {Box, Voice} from "@tui-core/kit";
 import type {Body} from "@tui-pkpdsim/cardio-sim";
-import {LUMEN} from "@tui-pkpdsim/glimepiride-sim";
+import {
+  BILE_STATES, GONE_STATES, LUMEN_STATES, organStates, TABLET, VESSEL_STATES,
+} from "@tui-pkpdsim/glimepiride-sim";
+import type {Organ} from "@tui-pkpdsim/glimepiride-sim";
 import {GLIMEPIRIDE_TEXT} from "./text.ts";
 
 /** One part of the body a bubble stands on. */
@@ -22,43 +26,35 @@ export interface Region {
   readonly organ: string;
   /** The states of the model which are the drug in this part, in millimoles. */
   readonly columns: readonly string[];
+  /** The states of the model which are the drug in this part, in milligrams of glimepiride. */
+  readonly milligrams?: readonly string[];
   /** Which side of the figure the name is written on. */
   readonly side: "left" | "right";
 }
 
-/**
- * A part holds the drug and the two metabolites the liver makes of it, because one molecule of
- * glimepiride becomes one of M1 and then one of M2: counted in millimoles the three of them
- * are the dose which was swallowed, wherever it has got to.
- */
-function withMetabolites(columns: readonly string[]): readonly string[] {
-  return columns.flatMap(column => [column, column.replace("gli", "m1"), column.replace("gli", "m2")]);
-}
+/** The organs which are the rest of the body on the table: none of them clears the drug. */
+export const REST_ORGANS: readonly Organ[] = [
+  "HE", "BR", "ST", "SP", "PA", "MU", "SK", "AD", "BO", "GO",
+];
 
 /**
- * The parts of the body, in the order the drug passes them. The stomach and the lumen of the
- * gut are the tablet which has not been taken up yet and the metabolites the bile has brought
- * back into the gut, `LI__gli` is the drug in the hepatocytes, and the blood is the four vessels
- * of the model together.
+ * The parts of the body, in the order the drug passes them. Each holds the drug and the two
+ * metabolites the liver makes of it, because one molecule of glimepiride becomes one of M1 and
+ * then one of M2: counted in millimoles the three of them are the dose which was swallowed,
+ * wherever it has got to. The gut is the tablet which is still being swallowed, the lumen with
+ * what has not been taken up yet, the bile with the metabolites it brings back into the gut and
+ * the wall of the gut; the blood is the arteries, the veins and the portal vein together.
  */
 export const REGIONS: readonly Region[] = [
   {id: "gut", organ: "si",
-    // Only the tablet is swallowed, so only it has a stomach to dissolve in.
-    columns: [
-      "GU__gli_stomach", LUMEN.gli, LUMEN.m1, LUMEN.m2, ...withMetabolites(["Cgu_plasma_gli"]),
-    ],
-    side: "left"},
-  {id: "liver", organ: "li", columns: withMetabolites(["LI__gli", "Cli_plasma_gli"]),
-    side: "right"},
-  {id: "blood", organ: "he",
-    columns: withMetabolites(["Cve_gli", "Car_gli", "Cpo_gli", "Chv_gli"]), side: "right"},
-  {id: "lung", organ: "lu", columns: withMetabolites(["Clu_gli", "Clu_plasma_gli"]),
-    side: "left"},
-  {id: "kidney", organ: "ki", columns: withMetabolites(["Cki_plasma_gli"]), side: "left"},
-  {id: "rest", organ: "mu", columns: withMetabolites(["Cre_gli", "Cre_plasma_gli"]),
-    side: "right"},
-  {id: "gone", organ: "go", columns: ["Aurine_m1_m2", "Afeces_gli", "Afeces_m1", "Afeces_m2"],
-    side: "right"},
+    columns: [...LUMEN_STATES, ...BILE_STATES, ...organStates("GU")],
+    milligrams: [TABLET], side: "left"},
+  {id: "liver", organ: "li", columns: organStates("LI"), side: "right"},
+  {id: "blood", organ: "he", columns: VESSEL_STATES, side: "right"},
+  {id: "lung", organ: "lu", columns: organStates("LU"), side: "left"},
+  {id: "kidney", organ: "ki", columns: organStates("KI"), side: "left"},
+  {id: "rest", organ: "mu", columns: REST_ORGANS.flatMap(organStates), side: "right"},
+  {id: "gone", organ: "go", columns: GONE_STATES, side: "right"},
 ];
 
 /** The radius of the bubble which holds the whole dose, in the centimetres of the figure. */
@@ -94,11 +90,18 @@ const NAME_COLUMN = 152;
 /** Between a name and the figure it points at, in pixels, so that it never touches it. */
 const NAME_CLEAR = 12;
 
+/** The molar mass of glimepiride in g/mol, `Mr_gli` of the model, until a row carries it. */
+const MOLAR_MASS = 490.616;
+
 /** What is in one part of the body, in millimoles. */
 export function amountIn(
   region: Region, sample: Readonly<Record<string, number>>,
 ): number {
-  return region.columns.reduce((sum, column) => sum + (sample[column] ?? 0), 0);
+  const molar = sample["Mr_gli"] ?? MOLAR_MASS;
+  const swallowed = (region.milligrams ?? [])
+    .reduce((sum, column) => sum + (sample[column] ?? 0), 0);
+  return region.columns.reduce((sum, column) => sum + (sample[column] ?? 0), 0)
+    + (molar > 0 ? swallowed / molar : 0);
 }
 
 export function createBodyFigure(

@@ -5,14 +5,16 @@ export {
 } from "./categories.ts";
 export type {Category} from "./categories.ts";
 export {
-  GLIMEPIRIDE_CONTROLS, GLIMEPIRIDE_DOSE_STEPS, heightOf, HEIGHT_PARAMETER, NORMAL_CRCL,
-  normalizeIndividual, parametersOf, startingDose,
-  REFERENCE_BODIES, referenceIndividual, SEXES,
+  AGE_FACTOR_PARAMETER, bodySurfaceArea, GLIMEPIRIDE_CONTROLS, GLIMEPIRIDE_DOSE_STEPS,
+  healthyClearance, heightOf, HEIGHT_PARAMETER, normalizeIndividual, parametersOf,
+  REFERENCE_BODIES, REFERENCE_BSA, REFERENCE_GFR, referenceIndividual, SEXES, startingDose,
 } from "./individual.ts";
 export type {GlimepirideControl, GlimepirideIndividual, Sex} from "./individual.ts";
 export {finalValue, pharmacokinetics} from "./pk.ts";
 export type {Pharmacokinetics} from "./pk.ts";
 export {
-  GLIMEPIRIDE_COLUMNS, GLIMEPIRIDE_DOSES, GLIMEPIRIDE_SIMULATION, glimepirideRequest, LUMEN,
-  SOLVER_SETTINGS,
+  BILE_STATES, DRUGS, GLIMEPIRIDE_COLUMNS, GLIMEPIRIDE_DOSES, GLIMEPIRIDE_SIMULATION,
+  glimepirideRequest, GONE_STATES, LUMEN_STATES, ORGANS, organStates, SEGMENTS,
+  SOLVER_SETTINGS, TABLET, VESSEL_STATES,
 } from "./request.ts";
+export type {Drug, Organ} from "./request.ts";

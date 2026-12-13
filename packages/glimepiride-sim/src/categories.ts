@@ -8,7 +8,7 @@
 
 /**
  * The activity of one allele, as a fraction of the wild type: `cyp2c9_allele_activity` of the
- * simulation experiments of glimepiride-model 0.7.0, which a genotype averages over its two.
+ * simulation experiments of glimepiride-model 0.8.0 (Dai2014, Yang2018), which a genotype averages over its two.
  */
 export const ALLELE_ACTIVITY: Readonly<Record<string, number>> = {
   "*1": 1,
@@ -29,18 +29,22 @@ export const GENOTYPES: readonly Category[] = Object.entries(ALLELE_ACTIVITY)
   })))
   .sort((left, right) => right.value - left.value);
 
-/** The degrees of cirrhosis of the model, by Child-Pugh class (`cirrhosis_map` of the model). */
+/**
+ * The Child-Pugh classes of cirrhosis, by the severity of the model (`CP_severity`, the
+ * `cirrhosis_map` of its simulation experiments): 0 healthy, 1, 2 and 3 the classes A, B and C.
+ */
 export const CIRRHOSIS_CLASSES: readonly Category[] = [
   {label: "healthy", value: 0},
-  {label: "CPT A", value: 0.3994897959183674},
-  {label: "CPT B", value: 0.6979591836734694},
-  {label: "CPT C", value: 0.8127551020408164},
+  {label: "CPT A", value: 1},
+  {label: "CPT B", value: 2},
+  {label: "CPT C", value: 3},
 ];
 
 /**
- * The stages of renal impairment, by creatinine clearance in ml/min: `renal_map` of the model,
- * which is the glomerular filtration rate at the limits of the classes (50, 35 and 20 ml/min)
- * and of the end stage renal disease, against the 101 ml/min of a healthy kidney.
+ * The stages of renal impairment, by creatinine clearance in ml/min: the GFR of the classes of
+ * `pkpdsim.impairment.RENAL_FUNCTION_GFR` which `renal_map` of the experiments of the model
+ * scales (normal 101, mild 50, moderate 35, severe 20 and end stage 10.5 ml/min), the same
+ * classes the app of the model labels its clearances with.
  */
 export const RENAL_CLASSES: readonly Category[] = [
   {label: "normal", value: 101},
