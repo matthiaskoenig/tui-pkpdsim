@@ -6,8 +6,8 @@ import type {
 } from "@tui-core/kit";
 import {PERFUSION_TEXT} from "./text.ts";
 import {PERFUSION_CONTROLS} from "@tui-pkpdsim/perfusion-sim";
-import {valueFromAngle} from "@tui-core/input";
-import type {TableToken, TokenRole} from "@tui-core/input";
+import {angleForValue, roleForMarker, valueFromAngle, wrapAngle} from "@tui-core/input";
+import type {TableSnapshot, TableToken, TokenRole} from "@tui-core/input";
 
 /** What the band reads at the hour the dial points at. */
 export interface PerfusionReadout {
@@ -109,4 +109,31 @@ export function cardFor(
     kind: "dial", title: role.label, value: written(value), reference: written(role.reference),
     note, glyph: glyphFor(role, value), info: role.description,
   };
+}
+
+/**
+ * The objects as their rings are drawn. The kit takes the band and the arrow of an object from
+ * the angle it stands at, which is right for a setting of the machine, whose angle is its value,
+ * and wrong for the hours: they are relative, so one angle is the end of the run for an object
+ * put down there and an hour before it for one turned back to it, and an object put down a
+ * quarter turn to the right and turned back a little wore a red band and an arrow up beside
+ * a time that had gone back. The ring of a relative object shows the value its card writes
+ * instead, where a dial of that value would stand: at the detent at the end of the run, and
+ * further towards the stop the further the hours go back. Its arrow then follows the value as
+ * it is written, which is the rule of the kit: no arrow while the card writes the reference,
+ * and the way the value went otherwise. The cards are written from the objects themselves.
+ */
+export function drawnSnapshot(
+  snapshot: TableSnapshot, roles: readonly TokenRole[], origins: ReadonlyMap<number, number>,
+): TableSnapshot {
+  let tokens: Map<number, TableToken> | null = null;
+  for (const [sessionId, token] of snapshot.tokens) {
+    const role = roleForMarker(roles, token.marker);
+    if (role === undefined || role.mode !== "relative") continue;
+    const value = valueFromAngle(role, token.turn, origins.get(sessionId) ?? token.turn);
+    const angle = wrapAngle(angleForValue(role, value));
+    tokens ??= new Map(snapshot.tokens);
+    tokens.set(sessionId, {...token, angle, turn: angle});
+  }
+  return tokens === null ? snapshot : {...snapshot, tokens};
 }
