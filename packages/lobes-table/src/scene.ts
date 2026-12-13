@@ -13,6 +13,8 @@ import {
 import type {Box, Viewport, Voice} from "@tui-core/kit";
 import {LOBE_TEXT} from "./text.ts";
 import {liverLayout} from "./layout.ts";
+import {fitLines, segmentSpan} from "./labels.ts";
+import type {Inside, Span} from "./labels.ts";
 import {monitorWidth} from "./monitors.ts";
 import type {LobeBlock} from "./layout.ts";
 
@@ -101,6 +103,19 @@ const CAPTION_CLEAR = 24;
 const NARROW = 190;
 /** A block narrower than this has no room for a number either. */
 const SLIVER = 96;
+/** How far the second line of the name of a segment is set below the first. */
+const NAME_LINE = 16;
+/** How far the second line of the note of a segment is set below the first. */
+const NOTE_LINE = 15;
+/** A block at least this tall has the room for the name of its segment on two lines. */
+const TALL = 150;
+const NO_SPAN: Span = {x: 0, width: 0};
+/** Where the two branches in the corner of a block end, with a little room after them. */
+const PIP_CLEAR = 46;
+/** How far the value of a segment rises above its baseline. */
+const VALUE_ASCENT = 13;
+/** How far the value of a segment keeps below the numeral or the name above it. */
+const VALUE_GAP = 8;
 
 /** The room between the panel in the near corner and the monitors at the far side. */
 function room(viewport: Viewport): {left: number; width: number} {
@@ -147,6 +162,14 @@ interface BlockElements {
   readonly portalPip: SVGCircleElement;
   readonly arterialPip: SVGCircleElement;
   block: LobeBlock;
+  /** The words each line should say, which `fit` writes into the room the block has. */
+  readonly texts: {label: string; name: string; value: string; note: string};
+  /** The width each line may take, measured when the blocks are laid out. */
+  spans: {label: Span; name: Span; bottom: Span};
+  /** Where the numeral stands, and whether the name is shown under it. */
+  head: {labelY: number; named: boolean; pips: boolean};
+  /** What each line was last fitted to, so a line is measured only when it changes. */
+  readonly fitted: Map<SVGTextElement, string>;
 }
 
 export interface LiverScene {
@@ -227,7 +250,78 @@ export function createLiverScene(
     const note = svg("text", {class: "segment-note"}, group);
     const portalPip = svg("circle", {class: "pip pip--portal", r: 5}, group);
     const arterialPip = svg("circle", {class: "pip pip--arterial", r: 5}, group);
-    return {group, plate, label, name, value, note, portalPip, arterialPip, block};
+    return {
+      group, plate, label, name, value, note, portalPip, arterialPip, block,
+      texts: {label: "", name: "", value: "", note: ""},
+      spans: {label: NO_SPAN, name: NO_SPAN, bottom: NO_SPAN}, head: {labelY: 0, named: false, pips: false},
+      fitted: new Map(),
+    };
+  };
+
+  // Whether a point is inside the organ the blocks are clipped to, which is what the visitor
+  // sees of a block at its edge. Without the geometry of a browser the whole block counts.
+  const inside: Inside = (x, y) => {
+    if (typeof clipPath.isPointInFill !== "function") return true;
+    const point = typeof DOMPoint === "function" ? new DOMPoint(x, y) : {x, y};
+    return clipPath.isPointInFill(point as DOMPointInit);
+  };
+
+  // One line of a block, written into the width it has; returns the lines it took. A line is
+  // written again only when its words, its width or its place changed.
+  const fitLine = (
+    visual: BlockElements, element: SVGTextElement, text: string, span: Span,
+    lineHeight: number, lines: 1 | 2,
+  ): number => {
+    const key = `${text}|${span.x.toFixed(1)}|${span.width.toFixed(1)}|${lines}`;
+    if (visual.fitted.get(element) === key) return element.childElementCount || 1;
+    element.setAttribute("x", span.x.toFixed(1));
+    const taken = fitLines(element, text, span.width, lineHeight, lines);
+    if (taken > 0) visual.fitted.set(element, key);
+    return Math.max(1, taken);
+  };
+
+  // The numeral stands in the middle of its block, except where it would stand on the two
+  // branches in the corner: on a block not much wider than "VIII" it moves right of them.
+  const clearPips = (visual: BlockElements): void => {
+    const {block, head} = visual;
+    const line = visual.label.firstElementChild as SVGTSpanElement | null;
+    if (!head.pips || line === null) return;
+    let width = 0;
+    try {
+      width = line.getComputedTextLength();
+    } catch {
+      return;
+    }
+    const centre = block.x + block.width / 2;
+    const clear = block.x + PIP_CLEAR + width / 2;
+    if (width <= 0 || centre >= clear) return;
+    const x = Math.min(clear, block.x + block.width - 2 - width / 2).toFixed(1);
+    visual.label.setAttribute("x", x);
+    line.setAttribute("x", x);
+  };
+
+  // The words of a block in the room it has. The note below the value may take two lines on a
+  // narrow block, and the value moves up by the line it took, so both stay inside the block;
+  // a block too short to lift the value clear of the numeral and the name above it squeezes
+  // the note onto one line instead.
+  const fit = (visual: BlockElements): void => {
+    const {block, texts, spans, head} = visual;
+    const bottom = block.y + block.height;
+    const before = visual.fitted.get(visual.label);
+    fitLine(visual, visual.label, texts.label, spans.label, 0, 1);
+    if (visual.fitted.get(visual.label) !== before) clearPips(visual);
+    const nameLines = fitLine(visual, visual.name, texts.name, spans.name, NAME_LINE,
+      block.height >= TALL ? 2 : 1);
+    const above = head.named && texts.name !== ""
+      ? block.y + 56 + (nameLines - 1) * NAME_LINE + VALUE_GAP
+      : head.labelY + VALUE_GAP;
+    const roomy = bottom - 34 - NOTE_LINE - VALUE_ASCENT >= above;
+    const noteLines = fitLine(visual, visual.note, texts.note, spans.bottom, NOTE_LINE,
+      roomy ? 2 : 1);
+    const lift = (noteLines - 1) * NOTE_LINE;
+    attributes(visual.note, {y: bottom - 14 - lift});
+    attributes(visual.value, {y: bottom - 34 - lift});
+    fitLine(visual, visual.value, texts.value, spans.bottom, 0, 1);
   };
 
   return {
@@ -262,18 +356,26 @@ export function createLiverScene(
         attributes(visual.plate, {
           x: block.x, y: block.y, width: block.width, height: block.height,
         });
-        const centre = block.x + block.width / 2;
         const short = block.height < 90;
         const narrow = block.width < NARROW;
         const sliver = block.width < SLIVER;
-        attributes(visual.label, {x: centre, y: block.y + (short ? block.height / 2 + 10 : 36)});
-        attributes(visual.name, {x: centre, y: block.y + 56, opacity: short || narrow ? 0 : 1});
-        attributes(visual.value, {
-          x: centre, y: block.y + block.height - 34, opacity: short || sliver ? 0 : 1,
-        });
-        attributes(visual.note, {
-          x: centre, y: block.y + block.height - 14, opacity: short || sliver ? 0 : 1,
-        });
+        const labelY = block.y + (short ? block.height / 2 + 10 : 36);
+        const bottom = block.y + block.height;
+        attributes(visual.label, {y: labelY});
+        attributes(visual.name, {y: block.y + 56, opacity: short || narrow ? 0 : 1});
+        attributes(visual.value, {opacity: short || sliver ? 0 : 1});
+        attributes(visual.note, {opacity: short || sliver ? 0 : 1});
+        // The room of each line: the numeral at the top, the name under it, and the value with
+        // its note at the foot, which may take one line more when the note takes two.
+        visual.head = {labelY, named: !(short || narrow), pips: !sliver};
+        visual.spans = {
+          // The numeral is one or a few letters and keeps only a hair from the edge, so that
+          // the narrow segment I still carries its "I" unsqueezed.
+          label: segmentSpan(block, labelY - 26, labelY, inside, {pad: 2, centred: true}),
+          name: segmentSpan(block, block.y + 45, block.y + 56 + NAME_LINE, inside),
+          bottom: segmentSpan(block, bottom - 34 - NOTE_LINE - 14, bottom - 10, inside),
+        };
+        fit(visual);
         // The two branches sit in the corner, out of the way of the numbers below. A block too
         // narrow to hold them beside its numeral does without them.
         attributes(visual.portalPip, {cx: block.x + 16, cy: block.y + 18, opacity: sliver ? 0 : 1});
@@ -309,14 +411,15 @@ export function createLiverScene(
           : mixHex(perfusionColor(volume), STATE_FILL[state], state === "intact" ? 0 : 0.5);
         attributes(visual.plate, {fill, "data-state": state});
         visual.group.setAttribute("data-state", state);
-        visual.label.textContent = blockLabel(visual.block);
-        visual.name.textContent = blockName(voice, visual.block);
-        visual.value.textContent = resected
+        visual.texts.label = blockLabel(visual.block);
+        visual.texts.name = blockName(voice, visual.block);
+        visual.texts.value = resected
           ? copy.resected
           : `${formatNumber(volume * 100, 0)} %`;
-        visual.note.textContent = resected
+        visual.texts.note = resected
           ? copy.massGone(`${formatNumber(visual.block.share * 100, 0)} %`)
           : `${formatNumber(flow * 1000, 0)} ml/min`;
+        fit(visual);
         visual.portalPip.setAttribute("data-closed",
           String(state === "portal" || resected));
         visual.arterialPip.setAttribute("data-closed",
