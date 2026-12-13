@@ -25,18 +25,22 @@ interface Description {
   readonly selections: readonly Symbol[];
 }
 
-describe.skipIf(!existsSync(MODEL))("the compiled glimepiride model", () => {
-  const description = JSON.parse(readFileSync(MODEL, "utf8")) as Description;
+/** The description of the compiled model, read only by a test which runs. */
+function described(): Description {
+  return JSON.parse(readFileSync(MODEL, "utf8")) as Description;
+}
 
+describe.skipIf(!existsSync(MODEL))("the compiled glimepiride model", () => {
   // A column the model does not have fails every solve, and the table stays empty.
   it("has every column the table reads", () => {
     // The time is the one column every model has and no description lists.
-    const selections = new Set(["time", ...description.selections.map(selection => selection.id)]);
+    const selections = new Set(["time", ...described().selections.map(selection => selection.id)]);
     const missing = GLIMEPIRIDE_COLUMNS.filter(column => !selections.has(column));
     expect(missing).toEqual([]);
   });
 
   it("lets the table set every parameter of the individual and of a further tablet", () => {
+    const description = described();
     const settable = new Set(
       [...description.states, ...description.parameters]
         .filter(symbol => symbol.settable === true)
