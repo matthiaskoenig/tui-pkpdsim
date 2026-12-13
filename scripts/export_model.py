@@ -24,6 +24,9 @@ from pathlib import Path
 import sbmlsim_core
 from sbmlsim_core import web as core_web
 
+#: The WebAssembly of the runtime a table loads beside its compiled model.
+RUNTIME_WASM = ("engine", "mathlib")
+
 
 def export_model(sbml_path: Path, output: Path, *, runtime: bool = True) -> dict[str, object]:
     """Compile `sbml_path` into `output` and return the configuration that was written."""
@@ -41,8 +44,12 @@ def export_model(sbml_path: Path, output: Path, *, runtime: bool = True) -> dict
     (output / "model.xml").write_text(sbml, encoding="utf-8", newline="\n")
 
     if runtime:
-        for name, wasm in sbmlsim_core.runtime_wasm().items():
-            (output / f"{name}.wasm").write_bytes(wasm)
+        # The engine and its math library are what a page solves a compiled model with. The
+        # runtime also carries `compiler.wasm`, 10 MB for a page which compiles SBML itself,
+        # which no table does, so it is left out of the export and out of the release.
+        runtime_wasm = sbmlsim_core.runtime_wasm()
+        for name in RUNTIME_WASM:
+            (output / f"{name}.wasm").write_bytes(runtime_wasm[name])
         (output / "sbmlsim-core.js").write_text(
             core_web.script().replace("\r\n", "\n"), encoding="utf-8", newline="\n"
         )
