@@ -30,6 +30,9 @@ const RETURN_TUBE = "M 94 62 L 94 86 L 20 86 L 20 78";
 /** Where the sinusoid lies inside the organ, and how long each of its zones is. */
 const SINUSOID = {x: 61, y: 49, width: 30, height: 3.4} as const;
 
+/** The pixels of the surface the line of the motivation takes above the drawing. */
+const MOTIVATION_ROOM = 30;
+
 export interface CircuitSettings {
   /** The pump, in millilitres a minute. */
   readonly flow: number;
@@ -223,11 +226,14 @@ export function createCircuit(parent: SVGSVGElement, voice: Voice): Circuit {
 
   return {
     resize(box: Box): void {
-      const scale = Math.min(box.width / 100, box.height / 100);
+      // The line of the motivation takes the top of the box and the drawing the rest, so the
+      // line stays clear of the changes which hang under the numbers of the band above it.
+      const height = Math.max(0, box.height - MOTIVATION_ROOM);
+      const scale = Math.min(box.width / 100, height / 100);
       const left = box.x + (box.width - 100 * scale) / 2;
-      const top = box.y + (box.height - 100 * scale) / 2;
+      const top = box.y + MOTIVATION_ROOM + (height - 100 * scale) / 2;
       inner.setAttribute("transform", `translate(${left} ${top}) scale(${scale})`);
-      attributes(motivation, {x: left, y: Math.max(top - 14, 24), "text-anchor": "start"});
+      attributes(motivation, {x: left, y: top - 14, "text-anchor": "start"});
     },
 
     update(readout: PerfusionReadout, settings: CircuitSettings): void {
