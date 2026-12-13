@@ -24,7 +24,7 @@ import {
   markersOn, openTableInput, rolesOn, unassignedMarkers, valuesFromTokens,
 } from "@tui-core/input";
 import type {TableSnapshot, TableStatus, TrackerOptions} from "@tui-core/input";
-import {cardFor, perfusionStats, perfusionTraces} from "./cards.ts";
+import {cardFor, drawnSnapshot, perfusionStats, perfusionTraces} from "./cards.ts";
 import type {PerfusionReadout} from "./cards.ts";
 import {createCircuit} from "./circuit.ts";
 import {
@@ -193,8 +193,9 @@ export async function startPerfusionTable(host: TableHost): Promise<void> {
     plot.update({series, baseline, cursor: hour * 60, axis});
     readout.update(current, reference);
     tokenLayer.update({
-      snapshot, roles, viewport,
-      card: (token, role) => cardFor(voice, token, role, current, origins),
+      snapshot: drawnSnapshot(snapshot, roles, origins), roles, viewport,
+      card: (token, role) =>
+        cardFor(voice, snapshot.tokens.get(token.sessionId) ?? token, role, current, origins),
     });
     chrome.update({
       title: host.title, about: voice.say(copy.about),

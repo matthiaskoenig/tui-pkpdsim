@@ -22,6 +22,13 @@ const STARVED = "#2f6fd0";
 const SUPPLIED = "#e8a33d";
 const DEAD = "#6b4a4a";
 
+/**
+ * How far the drawing reaches across its box. The housing of the pump bulges out to the left of
+ * it, to -4.9 and its stroke beyond, so a drawing scaled to the width of its room put the pump
+ * under the panel beside it on a surface taller than 16 by 9, as on a screen of 1440 by 900.
+ */
+const REACH = {left: -6, right: 100} as const;
+
 /** The way round the loop: out of the reservoir, through the pump, the heater and the gas. */
 const TUBE = "M 10 64 L 10 44 M 10 36 L 10 26 L 16 20 L 30 20 L 44 20 L 50 20 L 50 34";
 /** And back from the organ to the reservoir. */
@@ -229,11 +236,17 @@ export function createCircuit(parent: SVGSVGElement, voice: Voice): Circuit {
       // The line of the motivation takes the top of the box and the drawing the rest, so the
       // line stays clear of the changes which hang under the numbers of the band above it.
       const height = Math.max(0, box.height - MOTIVATION_ROOM);
-      const scale = Math.min(box.width / 100, height / 100);
-      const left = box.x + (box.width - 100 * scale) / 2;
+      const across = REACH.right - REACH.left;
+      const scale = Math.min(box.width / across, height / 100);
+      const left = box.x + (box.width - across * scale) / 2 - REACH.left * scale;
       const top = box.y + MOTIVATION_ROOM + (height - 100 * scale) / 2;
       inner.setAttribute("transform", `translate(${left} ${top}) scale(${scale})`);
-      attributes(motivation, {x: left, y: top - 14, "text-anchor": "start"});
+      // The line starts where the drawing does, the housing of the pump included, and stays at
+      // the top of the box: a drawing scaled to the width of its room stands lower in it, and
+      // the line which followed it ran into the axis of the course beside it.
+      attributes(motivation, {
+        x: left + REACH.left * scale, y: box.y + MOTIVATION_ROOM - 14, "text-anchor": "start",
+      });
     },
 
     update(readout: PerfusionReadout, settings: CircuitSettings): void {
