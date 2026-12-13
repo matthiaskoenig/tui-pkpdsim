@@ -1,6 +1,6 @@
 {
   "name": "tui-pkpdsim",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "description": "Tangible table applications of the PBPK/PD models of pkpdsim, driven by TUIO",
@@ -46,7 +46,7 @@
     "docs:build": "uv run zensical build --clean --strict"
   },
   "devDependencies": {
-    "@tui-core/simulator": "^0.2.0",
+    "@tui-core/simulator": "^0.3.0",
     "@types/node": "^26.6.6",
     "jsdom": "^31.0.1",
     "qrcode-generator": "^2.0.4",

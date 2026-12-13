@@ -283,7 +283,7 @@ export async function startLobesTable(host: TableHost): Promise<void> {
     tokenLayer.update({
       snapshot, roles, viewport,
       card: (token, role) => cardFor(voice, token, role, {
-        operation, sample, baseline: reference, factor,
+        operation, resting: operationAtDial(operations, 0), sample, baseline: reference, factor,
       }),
     });
     chrome.update({

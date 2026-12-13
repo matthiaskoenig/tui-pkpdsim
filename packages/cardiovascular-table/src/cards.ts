@@ -102,11 +102,12 @@ export function cardFor(
   }
   const angle = role.mode === "absolute" ? token.angle : token.turn;
   const dialled = valueFromAngle(role, angle, origins.get(token.sessionId) ?? 0);
-  const reading = role.id === "heartRate"
-    ? `${formatNumber(dialled, 0)} /min`
-    : formatFactor(dialled);
+  const written = (of: number): string => role.id === "heartRate"
+    ? `${formatNumber(of, 0)} /min`
+    : formatFactor(of);
   return {
-    kind: "dial", title: role.label, value: reading, note: noteFor(voice, role.id, value),
+    kind: "dial", title: role.label, value: written(dialled), reference: written(role.reference),
+    note: noteFor(voice, role.id, value),
     glyph: glyphFor(role, dialled), info: role.description,
   };
 }

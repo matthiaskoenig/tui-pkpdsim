@@ -41,6 +41,8 @@ export function lobeStats(voice: Voice): readonly StatDefinition<Sample>[] {
 export interface CardContext {
   /** The operation the knife is pointing at. */
   readonly operation: Operation;
+  /** The operation of the knife at its detent, which is the liver nobody has operated on. */
+  readonly resting: Operation;
   readonly sample: Sample;
   /** The same liver without the operation, which a segment is measured against. */
   readonly baseline: Sample;
@@ -71,6 +73,7 @@ export function cardFor(
     return {
       kind: "dial", title: role.label,
       value: operationName(voice, context.operation),
+      reference: operationName(voice, context.resting),
       note: context.operation.lobes.length === 0
         ? copy.whole
         : copy.takenAway(`${formatNumber(context.operation.removed * 100, 0)} %`),
@@ -81,6 +84,7 @@ export function cardFor(
   // the dial sits in.
   return {
     kind: "dial", title: role.label, value: copy.growthValue(formatNumber(context.factor, 1)),
+    reference: copy.growthValue(formatNumber(role.reference, 1)),
     note: voice.say(context.factor > 1.05
       ? copy.growsFaster
       : context.factor < 0.95 ? copy.growsSlower : copy.growsNormally),
