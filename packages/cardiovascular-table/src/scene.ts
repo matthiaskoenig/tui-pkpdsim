@@ -33,6 +33,7 @@ function radius(flow: number): number {
 }
 import type {Voice} from "@tui-core/kit";
 import {CARDIO_TEXT} from "./text.ts";
+import {nameColumns} from "./names.ts";
 import type {BeatCycle, BeatFrame} from "./beat.ts";
 
 export interface Viewport {
@@ -44,8 +45,6 @@ export interface Viewport {
 const TRUNK = {arterial: -16, venous: 16, top: 34, bottom: 148} as const;
 /** Where the portal organs meet before the portal vein carries them into the liver. */
 const PORTAL_NODE = {x: 10.5, y: 66} as const;
-/** The columns the names are read in, clear of the body. */
-const NAME = {left: -31, right: 31} as const;
 /** The share of the room under the band of numbers the body takes. */
 const BODY_SHARE = 0.96;
 /** What the figure keeps clear of: the panel, the plots, and the band of numbers above it. */
@@ -125,6 +124,8 @@ export function createScene(
   parent: SVGSVGElement, body: Body, reference: PressureReference, voice: Voice,
 ): Scene {
   const copy = voice.pick(CARDIO_TEXT);
+  // The columns the names are read in, clear of the body and of its hands.
+  const names = nameColumns(body);
   const root = svg("g", {class: "scene-body"}, parent);
   arrowDefs(root);
   // The exported body is a set of coloured anatomogram paths, not a single outline, and carries
@@ -190,14 +191,14 @@ export function createScene(
   const lungField = svg("circle", {class: "organ-field", cx: lungs.x, cy: lungs.y, r: 4.2}, discs);
   const lungRow = rowOf("lu");
   const lungLabel = svg("text", {
-    class: "organ-label", x: NAME.left, y: lungRow, "text-anchor": "end",
+    class: "organ-label", x: names.left, y: lungRow, "text-anchor": "end",
   }, labels);
   lungLabel.textContent = organName(voice, "lu", "Lungs");
   const lungValue = svg("text", {
-    class: "organ-value", x: NAME.left, y: lungRow + 3.4, "text-anchor": "end",
+    class: "organ-value", x: names.left, y: lungRow + 3.4, "text-anchor": "end",
   }, labels);
   svg("path", {
-    class: "organ-leader", d: line(NAME.left + 0.6, lungRow - 1, lungs.x - 1, lungs.y),
+    class: "organ-leader", d: line(names.left + 0.6, lungRow - 1, lungs.x - 1, lungs.y),
   }, leaders);
 
   // The liver hangs between three vessels: the artery, the portal vein and the hepatic vein.
@@ -247,7 +248,7 @@ export function createScene(
     let label: SVGTextElement | undefined;
     let value: SVGTextElement | undefined;
     if (row !== undefined) {
-      const x = right ? NAME.right : NAME.left;
+      const x = right ? names.right : names.left;
       label = svg("text", {
         class: "organ-label", x, y: row, "text-anchor": right ? "start" : "end",
       }, labels);
@@ -270,15 +271,15 @@ export function createScene(
   // The liver is named at the foot of the right column: it is where that blood goes.
   const liverRow = rowOf("li");
   const liverLabel = svg("text", {
-    class: "organ-label", x: NAME.right, y: liverRow, "text-anchor": "start",
+    class: "organ-label", x: names.right, y: liverRow, "text-anchor": "start",
   }, labels);
   liverLabel.textContent = organName(voice, "li", "Liver");
   const liverValue = svg("text", {
-    class: "organ-value", x: NAME.right, y: liverRow + 3.4, "text-anchor": "start",
+    class: "organ-value", x: names.right, y: liverRow + 3.4, "text-anchor": "start",
   }, labels);
   svg("path", {
     class: "organ-leader",
-    d: `M${NAME.right - 0.6} ${liverRow - 1} L${liver.x + 2.4} ${liver.y}`,
+    d: `M${names.right - 0.6} ${liverRow - 1} L${liver.x + 2.4} ${liver.y}`,
   }, leaders);
 
   // The beating heart: the ventricle at the anchor of the heart. The ring is how full it is at
@@ -297,7 +298,7 @@ export function createScene(
       const room = viewport.height - EDGES.band - EDGES.foot;
       const between = viewport.width - EDGES.panel - EDGES.plots;
       const scale = Math.min(
-        (room * BODY_SHARE) / body.height, between / (2 * Math.abs(NAME.left) + 24));
+        (room * BODY_SHARE) / body.height, between / (2 * Math.abs(names.left) + 24));
       // The circuit is as wide as its two name columns, and stands in the middle of what is
       // left between the panel and the plots rather than in the middle of the surface.
       const left = (EDGES.panel + (viewport.width - EDGES.plots)) / 2;
