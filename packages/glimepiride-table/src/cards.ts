@@ -22,8 +22,8 @@ export function glimepirideTraces(voice: Voice): readonly PlotTrace[] {
   const copy = voice.pick(GLIMEPIRIDE_TEXT).traces;
   return [
     {id: "gli", label: copy.gli, column: "[Cve_gli]", unit: "uM", colour: "#4fd1c5", factor: MICROMOLAR, digits: 3},
-    {id: "m1", label: copy.m1, column: "[Cve_m1]", unit: "uM", colour: "#e8a33d", factor: MICROMOLAR, digits: 3},
-    {id: "m2", label: copy.m2, column: "[Cve_m2]", unit: "uM", colour: "#a06cd5", factor: MICROMOLAR, digits: 3},
+    {id: "m1", label: copy.m1, column: "[Cve_gli_m1]", unit: "uM", colour: "#e8a33d", factor: MICROMOLAR, digits: 3},
+    {id: "m2", label: copy.m2, column: "[Cve_gli_m2]", unit: "uM", colour: "#a06cd5", factor: MICROMOLAR, digits: 3},
   ];
 }
 

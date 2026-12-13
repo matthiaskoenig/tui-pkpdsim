@@ -6,8 +6,10 @@
 
 import {describe, expect, it} from "vitest";
 
+import {createVoice} from "@tui-core/kit";
 import {GLIMEPIRIDE_COLUMNS, TABLET} from "@tui-pkpdsim/glimepiride-sim";
 import {amountIn, REGIONS} from "../src/body.ts";
+import {glimepirideTraces} from "../src/cards.ts";
 
 /** The columns which are no amount of the drug in a part of the body. */
 const NOT_AMOUNTS = new Set([
@@ -36,5 +38,14 @@ describe("the parts of the body", () => {
     const gut = REGIONS.find(region => region.id === "gut");
     expect(gut?.milligrams).toEqual([TABLET]);
     expect(amountIn(gut!, {[TABLET]: 4, Mr_gli: 490.616})).toBeCloseTo(4 / 490.616, 12);
+  });
+});
+
+describe("the plot", () => {
+  // A trace whose column the request does not ask for is drawn as nothing at all.
+  it("draws only columns the table asks the model for", () => {
+    const columns = new Set(GLIMEPIRIDE_COLUMNS);
+    const traces = glimepirideTraces(createVoice("en"));
+    expect(traces.map(trace => trace.column).filter(column => !columns.has(column))).toEqual([]);
   });
 });
