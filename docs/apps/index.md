@@ -98,7 +98,7 @@ Every table opens with one page, in the words of the chosen level and in the col
 
 Beside each object is a **light bulb** for the visitor who wants more than how to turn it. It opens the physiology behind that object in the place of the list, one at a time, closed again from its own corner, so the page keeps its size and the way in is never pushed off the glass. That matters on a table that cannot scroll. The text is one piece of prose rather than one per level, because the depth is the point of asking for it; the line above it follows the level.
 
-It is the same page on every table, built in `packages/tui-kit` out of what a table already tells its panel. Starting that table again brings the page back.
+It is the same page on every table, built by `@tui-core/kit` out of what a table already tells its panel. Starting that table again brings the page back.
 
 ## What a visitor is told
 

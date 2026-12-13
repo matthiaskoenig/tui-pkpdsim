@@ -1,6 +1,6 @@
 {
   "name": "@tui-pkpdsim/glimepiride-table",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "The glimepiride table: the dose, the genotype and the organs of one individual as objects",
@@ -12,7 +12,7 @@
     "@tui-pkpdsim/cardio-sim": "*",
     "@tui-pkpdsim/core-runtime": "*",
     "@tui-pkpdsim/glimepiride-sim": "*",
-    "@tui-core/input": "^0.1.2",
-    "@tui-core/kit": "^0.1.2"
+    "@tui-core/input": "^0.2.0",
+    "@tui-core/kit": "^0.2.0"
   }
 }

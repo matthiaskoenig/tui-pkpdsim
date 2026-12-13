@@ -36,7 +36,7 @@ One module per package holds all three languages side by side, so a sentence and
 
 | File | What it says |
 | --- | --- |
-| `packages/tui-kit/src/words.ts` | what every table says: the way back, the switches, the hints, the names of the organs |
+| `words.ts` of `@tui-core/kit` ([tui-core](https://github.com/matthiaskoenig/tui-core)) | what every table says: the way back, the switches, the hints, the names of the organs |
 | `apps/table/src/text.ts` | the landing page, and what each of the four tables is called on it |
 | `packages/<table>-table/src/text.ts` | one table: its about, its things to try, its numbers, its objects, the labels of its scene and the sentence under its title |
 
@@ -57,7 +57,7 @@ const copy = {
 
 ### Add a language
 
-1. Add the locale to `LOCALES` in `packages/tui-kit/src/voice.ts` and the language it is spoken in to `SPOKEN` in `speech.ts`.
+1. Add the locale to `LOCALES` in `voice.ts` of `@tui-core/kit` and the language it is spoken in to `SPOKEN` in its `speech.ts`, which is a release of [tui-core](https://github.com/matthiaskoenig/tui-core) first.
 2. Add its name to `languageOptions()` in `words.ts`.
 3. Add the new key to every `Record<Locale, …>`: the kit, the landing page and the four tables. The type checker lists them for you, and a missing one is an error and not a silent English fallback.
 4. Record its clips, and give the language a voice in `PIPER_VOICES` of `scripts/speak.py`.

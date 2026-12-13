@@ -21,13 +21,17 @@ import {
 import type {Individual, Sex} from "@tui-pkpdsim/cardio-sim";
 import {openTableInput} from "@tui-core/input";
 import {
-  bodyName, createPress, pictogram, pointerPoints, sayHtml, sayLabel,
+  bodyName, createPress, pictogram, pointerPoints, sayHtml, sayLabel, surfaceBox, surfacePoint,
 } from "@tui-core/kit";
-import type {Voice} from "@tui-core/kit";
+import type {Point, Voice} from "@tui-core/kit";
 import {HUB_TEXT} from "./text.ts";
 
-/** How tall a grown up stands on this screen, in pixels, and the height the two are drawn at. */
-const FIGURE = {height: 180, adult: 35} as const;
+/**
+ * How tall a grown up stands on this screen, in `rem` like the cards around them, and the age
+ * the two are drawn at. It was 180 pixels once, which is the same on the laptop and a figure
+ * twice the height of its card on a phone, standing over the dial below it.
+ */
+const FIGURE = {height: 11.25, adult: 35} as const;
 
 /** The address this table carries the person in. */
 export const PERSON_KEYS = ["age", "sex", "bw", "height"] as const;
@@ -246,7 +250,7 @@ export function askPerson(
         ? individualOf(age, value, weight, height)
         : individualOf(age, value);
       const shape = figureScale(shown, referenceBody(FIGURE.adult, value));
-      figure.style.height = `${(FIGURE.height * shape.y).toFixed(1)}px`;
+      figure.style.height = `${(FIGURE.height * shape.y).toFixed(3)}rem`;
       figure.style.transform = `scaleX(${shape.x.toFixed(3)})`;
     }
   };
@@ -277,24 +281,29 @@ export function askPerson(
     draw();
   };
 
-  /** The value a finger or a pointer at this place of the track stands for. */
-  const valueAt = (options: DialOptions, track: Element, x: number): number => {
-    const box = track.getBoundingClientRect();
+  /**
+   * The value a finger or a pointer at this place of the glass stands for on the track. Both
+   * are taken on the surface, which is the glass until a phone held upright turns it a
+   * quarter: then the track runs down the glass and is still read along its own length.
+   */
+  const valueAt = (options: DialOptions, track: Element, point: Point): number => {
+    const box = surfaceBox(track.getBoundingClientRect());
+    const x = surfacePoint(point).x;
     const at = box.width === 0 ? 0 : Math.min(1, Math.max(0, (x - box.left) / box.width));
     const raw = options.min + at * (options.max - options.min);
     return Math.round(raw / options.step) * options.step;
   };
 
-  const setFrom = (track: Element, x: number): void => {
+  const setFrom = (track: Element, point: Point): void => {
     const id = (track as HTMLElement).dataset["dialTrack"];
     if (id === "age") {
       // The age is the physiology the body is interpolated from, and nothing else: what the
       // visitor has put on the weight and the height dials stays where they put it.
-      age = clampAge(valueAt(ageDial, track, x));
+      age = clampAge(valueAt(ageDial, track, point));
     } else if (id === "weight") {
-      weight = clampWeight(valueAt(weightDial(), track, x));
+      weight = clampWeight(valueAt(weightDial(), track, point));
     } else if (id === "height") {
-      height = clampHeight(valueAt(heightDial(), track, x));
+      height = clampHeight(valueAt(heightDial(), track, point));
     } else {
       return;
     }
@@ -334,12 +343,12 @@ export function askPerson(
       const track = target.closest("[data-dial-track]");
       if (track === null) return;
       dragging = track;
-      setFrom(track, event.clientX);
+      setFrom(track, {x: event.clientX, y: event.clientY});
       event.preventDefault();
     });
     window.addEventListener("pointermove", event => {
       if (dragging === undefined) return;
-      setFrom(dragging, event.clientX);
+      setFrom(dragging, {x: event.clientX, y: event.clientY});
     });
     window.addEventListener("pointerup", () => {
       dragging = undefined;
@@ -364,7 +373,7 @@ export function askPerson(
           const target = document.elementFromPoint(point.x, point.y);
           const track = target?.closest?.("[data-dial-track]");
           if (track === null || track === undefined) return false;
-          setFrom(track, point.x);
+          setFrom(track, point);
           return true;
         },
       });

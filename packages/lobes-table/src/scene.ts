@@ -95,6 +95,8 @@ const OUTFLOW = 46;
 const BLOCK_GAP = 7;
 /** The room the panels take in the corners, which the course below the liver keeps out of. */
 const PANEL = 380;
+/** How far the sentence over the liver stays from the trunk of the hepatic veins. */
+const CAPTION_CLEAR = 24;
 /** A block narrower than this has no room for the name of its segment. */
 const NARROW = 190;
 /** A block narrower than this has no room for a number either. */
@@ -239,9 +241,17 @@ export function createLiverScene(
       const outline = liverOutline(blocks, box);
       attributes(shape, {d: outline});
       attributes(clipPath, {d: outline});
-      // Over the organ, above the trunk of the hepatic veins and under the band of numbers.
-      // Just over the organ, and clear of the band of numbers above it.
-      attributes(caption, {x: box.x - ORGAN.x, y: box.y - ORGAN.y - 14, "text-anchor": "start"});
+      // Just over the organ, clear of the band of numbers above it, and ending before the
+      // trunk of the hepatic veins: on a surface which is wider than it is tall the liver is
+      // drawn smaller, the sentence is not, and it ran under the vein and into its label. A
+      // sentence too long for the room left of the vein ends at the vein instead.
+      const start = box.x - ORGAN.x;
+      const vein = box.x + box.width / 2 - CAPTION_CLEAR;
+      const length = typeof caption.getComputedTextLength === "function"
+        ? caption.getComputedTextLength() : 0;
+      attributes(caption, start + length <= vein
+        ? {x: start, y: box.y - ORGAN.y - 14, "text-anchor": "start"}
+        : {x: vein, y: box.y - ORGAN.y - 14, "text-anchor": "end"});
       for (const block of blocks) {
         let visual = elements.get(block.token);
         if (visual === undefined) {
