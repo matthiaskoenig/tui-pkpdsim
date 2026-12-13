@@ -65,6 +65,9 @@ describe("what the glimepiride table reads", () => {
     expect(categoryOf(createVoice("es", "adult"), "renal", 20)).toBe("grave");
     expect(categoryOf(english, "renal", 10)).toBe("end stage");
     expect(categoryOf(createVoice("de", "adult"), "renal", 10)).toBe("terminal");
+    // A child of nine with healthy kidneys clears 69 ml/min, which is normal for the body.
+    expect(categoryOf(english, "renal", 69, {weight: 29.4, height: 132})).toBe("normal");
+    expect(categoryOf(english, "renal", 69)).toBe("mild");
   });
 
   it("sends a visitor who tries a question to the object it is about", () => {

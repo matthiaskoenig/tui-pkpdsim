@@ -46,7 +46,9 @@ export function glimepirideReading(
   }
   if (individual.renal < referenceIndividual.renal - 1) {
     who.push(copy.kidneys(
-      formatNumber(individual.renal, 0), categoryOf(voice, "renal", individual.renal)));
+      formatNumber(individual.renal, 0),
+      categoryOf(
+        voice, "renal", individual.renal, {weight: individual.weight, height: person.height})));
   }
   if (Math.abs(individual.weight - referenceIndividual.weight) > 1) {
     who.push(copy.weighs(formatNumber(individual.weight, 0)));

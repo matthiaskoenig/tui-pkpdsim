@@ -218,6 +218,8 @@ export async function startGlimepirideTable(host: TableHost): Promise<void> {
       weight: values.get("weight") ?? reference.weight,
     };
     const doses = Math.round(values.get("doses") ?? GLIMEPIRIDE_DOSES.value);
+    // The body the renal stage is read on, which is the body the table is solved for.
+    const body = {weight: individual.weight, height: person.height};
 
     const next = JSON.stringify({individual, doses});
     if (next !== solved) {
@@ -261,7 +263,7 @@ export async function startGlimepirideTable(host: TableHost): Promise<void> {
     tokenLayer.update({
       snapshot, roles, viewport,
       card: (token, role) => cardFor(
-        voice, token, role, {values, origins, doses, readout: current}),
+        voice, token, role, {values, origins, doses, readout: current, body}),
     });
     chrome.update({
       title: host.title, about: voice.say(copy.about),
@@ -273,7 +275,7 @@ export async function startGlimepirideTable(host: TableHost): Promise<void> {
       value: role => {
         if (role.id === "doses") return copy.doseCount(doses);
         const value = values.get(role.id) ?? role.reference;
-        const category = categoryOf(voice, role.id, value);
+        const category = categoryOf(voice, role.id, value, body);
         return category === "" ? formatValue(role, value) : `${formatValue(role, value)}, ${category}`;
       },
       live: new Set(values.keys()),

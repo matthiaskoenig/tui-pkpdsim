@@ -6,6 +6,8 @@
  * the number it is set to, and the category it is nearest to.
  */
 
+import {bodySurfaceArea, REFERENCE_BSA} from "./individual.ts";
+
 /**
  * The activity of one allele, as a fraction of the wild type: `cyp2c9_allele_activity` of the
  * simulation experiments of glimepiride-model 0.8.0 (Dai2014, Yang2018), which a genotype averages over its two.
@@ -53,6 +55,18 @@ export const RENAL_CLASSES: readonly Category[] = [
   {label: "severe", value: 20},
   {label: "end stage", value: 10.5},
 ];
+
+/**
+ * The clearance a renal stage is read at: the clearance of this body carried to the body
+ * surface area of the reference adult of the model, which the clearances of the stages are
+ * of. The stages of chronic kidney disease are a GFR per body surface area, so the healthy
+ * kidneys of a child of 30 kg, which clear 69 ml/min, are normal and not mild.
+ */
+export function stageClearance(
+  clearance: number, body: {readonly weight: number; readonly height: number},
+): number {
+  return clearance * REFERENCE_BSA / bodySurfaceArea(body.weight, body.height);
+}
 
 /** The category a value is nearest to, which is what the card beside the dial says. */
 export function nearestCategory(categories: readonly Category[], value: number): Category {

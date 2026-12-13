@@ -1,7 +1,7 @@
 /** The glimepiride model as a table application needs it. */
 
 export {
-  ALLELE_ACTIVITY, CIRRHOSIS_CLASSES, GENOTYPES, nearestCategory, RENAL_CLASSES,
+  ALLELE_ACTIVITY, CIRRHOSIS_CLASSES, GENOTYPES, nearestCategory, RENAL_CLASSES, stageClearance,
 } from "./categories.ts";
 export type {Category} from "./categories.ts";
 export {
