@@ -45,7 +45,7 @@ describe("the plot", () => {
   // A trace whose column the request does not ask for is drawn as nothing at all.
   it("draws only columns the table asks the model for", () => {
     const columns = new Set(GLIMEPIRIDE_COLUMNS);
-    const traces = glimepirideTraces(createVoice("en"));
+    const traces = glimepirideTraces(createVoice("en", "expert"));
     expect(traces.map(trace => trace.column).filter(column => !columns.has(column))).toEqual([]);
   });
 });
