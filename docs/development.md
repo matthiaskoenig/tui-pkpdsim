@@ -85,17 +85,19 @@ So a table is a clone, an install and `npm run table`. A checkout which writes t
 
 A model that is not exported by pkpdsim is compiled here instead. `scripts/export_model.py` takes an SBML file and writes the compiled model, its description and the browser runtime beside it, with the release of sbmlsim-core of the `dev` extra; `npm run export:glimepiride` is that command for the glimepiride model, which it expects in a `glimepiride-model` checkout beside this one; a model somewhere else is given as `npm run export:glimepiride -- --sbml <path>`, which every shell reads the same way. The script knows nothing about a model, so the next one is another line in `package.json`.
 
+The glimepiride table is a port of glimepiride-model 0.6, so that checkout is at the tag `0.6.3` when the model is compiled: 0.7.0 renamed the species and parameters the table reads and sets, and a table compiled from it solves nothing ([#60](https://github.com/matthiaskoenig/tui-pkpdsim/issues/60)).
+
 The model of the [machine perfusion table](apps/perfusion.md) is built from the perfusion library of pkpdsim, in a pkpdsim checkout, and then compiled here. The definition is the one of its documentation, a rat liver with four zones in a normothermic circuit:
 
 ```python
 # not executed
 from pathlib import Path
 
-from pkpdsim.pbpk.values import Value
+from pkpdsim.sbml.values import Value
 from pkpdsim.perfusion import (
     Circuit, CoreParameters, LiverOrgan, Perfusate, PerfusionDefinition, build,
 )
-from pkpdsim.perfusion.units import PU
+from pkpdsim.sbml.units import OrganUnits
 from pkpdsim.species import Species
 
 definition = PerfusionDefinition(
@@ -105,7 +107,7 @@ definition = PerfusionDefinition(
     organ=LiverOrgan.default(zones=4),
     circuit=Circuit.default(),
     perfusate=Perfusate.default(),
-    temperature=Value(37.0, PU.degC, "ModelChoice", "a normothermic perfusion"),
+    temperature=Value(37.0, OrganUnits.delta_degC, "ModelChoice", "a normothermic perfusion"),
     core=CoreParameters.default(),
 )
 assert definition.validate() == []
@@ -184,8 +186,10 @@ It says in the banner what it opens, and the simulator then accepts the control 
 A table is drawn on one surface, 1920 by 1080, and scaled to the glass in front of the visitor: the 4K table of the exhibition is that surface at twice the size, a laptop is it at its own size, and a window somebody made smaller is it smaller. How large the surface is is said in one place, the stylesheet of the kit, as the size of the text of the page:
 
 ```css
-font-size: max(10px, calc(16 * min(100vw / 1920, 100vh / 1080)));
+font-size: calc(16 * min(100vw / 1920, 100vh / 1080));
 ```
+
+There is no floor under it, so the surface is never smaller than 1920 by 1080 in its own pixels, and a phone or a tablet held upright turns the surface a quarter and lays the table out across its long side. A screen of this repository which reads where along an element a finger is, as the sliders of the person screen do, takes the point and the box on the surface with `surfacePoint` and `surfaceBox` of the kit, because on a turned phone the slider runs down the glass. See [The kit of a table](https://github.com/matthiaskoenig/tui-core/blob/develop/docs/packages/kit.md) in tui-core.
 
 Two rules follow from that, and a table which breaks either of them is a table which looks right on the machine it was written on and wrong on the glass:
 

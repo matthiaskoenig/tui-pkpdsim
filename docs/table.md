@@ -115,11 +115,13 @@ Put the marker on the underside of a puck, and a label and an arrow on the top. 
 
 The table of an exhibition is 4K and the laptop a table is written on is not, so everything is drawn on one surface, 1920 by 1080, and scaled to the glass it is shown on. A 4K table carries the same picture at twice the size: the same panel in the same corner, the same cards beside the objects, the same lines of the same thickness, the text twice as large. Nothing is set for this, and there is no setting to get wrong.
 
-A window of another shape is laid out for the shape it has rather than stretched: the panel at the edge of a wider surface stands further out, and the body in the middle keeps its proportions. Nothing is let below ten pixels of text, so a window somebody opened beside the simulator is small rather than unreadable.
+A window of another shape is laid out for the shape it has rather than stretched: the panel at the edge of a wider surface stands further out, and the body in the middle keeps its proportions. A small window is a small table, and still the whole of one: nothing puts a floor under the size of the text, because a floor makes the surface smaller than the one the tables are drawn for and no scene fits into it.
+
+A phone or a tablet held upright shows the table turned a quarter, across its long side, as a phone shows a film: a table is drawn across, and 390 by 844 cannot carry it upright at a size anybody reads. Turn the phone to read it. A phone which turns its page by itself shows it upright once it is turned, and one whose rotation is locked shows it across the screen.
 
 ## One side of the table
 
-Everything is upright for the people standing at the edge the panel is in: the panel in the corner, the band of numbers along that edge, and the card beside every object. Nothing is drawn twice. A booth has a front, and the room a second, upside down copy of every number would take goes to the body instead. A table people stand around on every side would want the mirrored copies back, which is a layout change in `packages/tui-kit`.
+Everything is upright for the people standing at the edge the panel is in: the panel in the corner, the band of numbers along that edge, and the card beside every object. Nothing is drawn twice. A booth has a front, and the room a second, upside down copy of every number would take goes to the body instead. A table people stand around on every side would want the mirrored copies back, which is a layout change in the kit of [tui-core](https://github.com/matthiaskoenig/tui-core).
 
 ## Full screen
 
