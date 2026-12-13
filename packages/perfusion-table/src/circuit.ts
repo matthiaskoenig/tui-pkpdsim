@@ -241,7 +241,12 @@ export function createCircuit(parent: SVGSVGElement, voice: Voice): Circuit {
       const left = box.x + (box.width - across * scale) / 2 - REACH.left * scale;
       const top = box.y + MOTIVATION_ROOM + (height - 100 * scale) / 2;
       inner.setAttribute("transform", `translate(${left} ${top}) scale(${scale})`);
-      attributes(motivation, {x: left, y: top - 14, "text-anchor": "start"});
+      // The line starts where the drawing does, the housing of the pump included, and stays at
+      // the top of the box: a drawing scaled to the width of its room stands lower in it, and
+      // the line which followed it ran into the axis of the course beside it.
+      attributes(motivation, {
+        x: left + REACH.left * scale, y: box.y + MOTIVATION_ROOM - 14, "text-anchor": "start",
+      });
     },
 
     update(readout: PerfusionReadout, settings: CircuitSettings): void {
