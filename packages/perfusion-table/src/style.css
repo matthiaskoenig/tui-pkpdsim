@@ -212,7 +212,7 @@
 }
 
 .circuit-label--gas {
-  text-anchor: middle;
+  text-anchor: end;
 }
 
 /* Why a liver is on a machine at all, over the drawing of one. */
