@@ -127,7 +127,7 @@ export function createCircuit(parent: SVGSVGElement, voice: Voice): Circuit {
       class: "circuit-membrane", d: `M ${36 + index * 3} 14.5 L ${36 + index * 3} 25.5`,
     }, oxygenator);
   }
-  svg("path", {class: "circuit-gas", d: "M 45 6 L 45 13"}, oxygenator);
+  svg("path", {class: "circuit-gas", d: "M 45 3 L 45 13"}, oxygenator);
   arrow(45, 11.5, 90);
 
   const label = (text: string, x: number, y: number, extra = ""): SVGTextElement => {
@@ -139,21 +139,25 @@ export function createCircuit(parent: SVGSVGElement, voice: Voice): Circuit {
     svg("text", {class: `circuit-value ${extra}`, x, y}, inner);
 
   label(copy.parts.reservoir, 15, 92);
-  label(copy.parts.pump, 16, 52);
+  // Under the head of the pump and clear of the tube beside it, which rises past the head on
+  // its left with an arrowhead on it.
+  label(copy.parts.pump, 19, 52);
   label(copy.parts.heater, 30, 31);
-  label(copy.parts.oxygenator, 45, 10, "circuit-label--gas");
+  // The name of the oxygenator to the left of its gas line and the oxygen of the gas to the
+  // right of it, so the line stays visible between the two.
+  label(copy.parts.oxygenator, 43, 8, "circuit-label--gas");
   label(copy.parts.liver, 75, 32);
   label(copy.parts.bile, 72, 76, "circuit-label--left");
-  const flowValue = value(16, 56);
+  const flowValue = value(19, 56);
   const heatValue = value(30, 35);
-  const oxygenValue = value(58, 11, "circuit-label--gas-value");
+  const oxygenValue = value(47, 8, "circuit-label--gas-value");
   const bileValue = value(72, 80, "circuit-label--left");
 
   // The fluid runs round the loop: out of the reservoir, up through the pump and the gas, into
   // the organ, and back along the floor of the drawing.
   arrow(10, 52, -90);
   arrow(10, 24, -90);
-  arrow(33, 20, 0);
+  arrow(20, 20, 0);
   arrow(50, 31, 90);
   arrow(94, 76, 90);
   arrow(60, 86, 180);
@@ -215,9 +219,10 @@ export function createCircuit(parent: SVGSVGElement, voice: Voice): Circuit {
     class: "circuit-zone-name", x: SINUSOID.x - 2, y: SINUSOID.y + 21, "text-anchor": "start",
   }, ends);
   periportal.textContent = copy.zones.periportal;
+  // The other end stands in the middle between the line of the bile at 78 and the return at 94,
+  // so that neither line runs into the first or the last letter of it.
   const pericentral = svg("text", {
-    class: "circuit-zone-name", x: SINUSOID.x + SINUSOID.width + 2, y: SINUSOID.y + 21,
-    "text-anchor": "end",
+    class: "circuit-zone-name", x: 86, y: SINUSOID.y + 21, "text-anchor": "middle",
   }, ends);
   pericentral.textContent = copy.zones.pericentral;
 

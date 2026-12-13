@@ -28,7 +28,8 @@
 .organ-value {
   fill: var(--ink);
   font-size: 2.6px;
-  text-anchor: middle;
+  /* No text-anchor here: the scene anchors every name at the end which faces its organ, and a
+     property of the sheet would win over that attribute and centre the name on its column. */
   /* The name of an organ is read over the organ itself, so it carries the white of the table
      around its letters rather than a shadow. */
   paint-order: stroke;
