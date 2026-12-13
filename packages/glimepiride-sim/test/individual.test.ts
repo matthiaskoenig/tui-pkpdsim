@@ -11,7 +11,7 @@ import {GLIMEPIRIDE_SIMULATION, glimepirideRequest} from "../src/request.ts";
 describe("the reference individual", () => {
   it("takes four milligrams and is otherwise the reference adult of their sex", () => {
     expect(referenceIndividual()).toEqual(
-      {dose: 4, absorption: 2, cyp2c9: 1, cirrhosis: 0, renal: 110, weight: 60});
+      {dose: 4, absorption: 2, cyp2c9: 1, cirrhosis: 0, renal: 101, weight: 60});
     expect(referenceIndividual("male").weight).toBe(73);
     expect(REFERENCE_BODIES.female).toEqual({weight: 60, height: 163});
   });
@@ -48,8 +48,10 @@ describe("normalizeIndividual", () => {
 
 describe("parametersOf", () => {
   it("turns the creatinine clearance into the renal function the model takes", () => {
-    const parameters = new Map(parametersOf({renal: 55}));
+    // The model takes the clearance as its glomerular filtration rate of 101 ml/min in health.
+    const parameters = new Map(parametersOf({renal: 50.5}));
     expect(parameters.get("KI__f_renal_function")).toBeCloseTo(0.5, 9);
+    expect(NORMAL_CRCL).toBe(101);
   });
 
   it("never clears more than the reference kidney", () => {
@@ -89,6 +91,15 @@ describe("glimepirideRequest", () => {
     }
   });
 
+  it("reads the lumen of the gut by the names glimepiride-model 0.7.0 gives it", () => {
+    const selections = glimepirideRequest().selections;
+    for (const column of ["GU__gli_lumen", "Clumen_m1", "Clumen_m2"]) {
+      expect(selections).toContain(column);
+    }
+    expect(selections).not.toContain("GU__m1_lumen");
+    expect(selections).not.toContain("GU__m2_lumen");
+  });
+
   it("asks for the plasma of the parent and of both metabolites", () => {
     expect(glimepirideRequest().selections).toContain("[Cve_gli]");
     expect(glimepirideRequest().selections).toContain("[Cve_m1]");
@@ -112,8 +123,10 @@ describe("the clinical categories", () => {
   it("finds the Child-Pugh class and the renal stage", () => {
     expect(nearestCategory(CIRRHOSIS_CLASSES, 0).label).toBe("healthy");
     expect(nearestCategory(CIRRHOSIS_CLASSES, 0.8).label).toBe("CPT C");
-    expect(nearestCategory(RENAL_CLASSES, 110).label).toBe("normal");
+    expect(nearestCategory(RENAL_CLASSES, 101).label).toBe("normal");
     expect(nearestCategory(RENAL_CLASSES, 30).label).toBe("moderate");
+    expect(nearestCategory(RENAL_CLASSES, 20).label).toBe("severe");
+    expect(nearestCategory(RENAL_CLASSES, 10).label).toBe("end stage");
   });
 });
 

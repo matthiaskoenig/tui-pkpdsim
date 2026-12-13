@@ -6,6 +6,7 @@ import {createVoice, LEVELS, LOCALES} from "@tui-core/kit";
 import {glimepirideReading} from "../src/audience.ts";
 import {categoryOf, glimepirideStats} from "../src/cards.ts";
 import {glimepirideRoles} from "../src/roles.ts";
+import {GLIMEPIRIDE_TEXT} from "../src/text.ts";
 import type {GlimepirideReadout} from "../src/cards.ts";
 
 const english = createVoice("en", "adult");
@@ -59,9 +60,25 @@ describe("what the glimepiride table reads", () => {
   it("says a genotype the same way everywhere and translates a clinical class", () => {
     expect(categoryOf(english, "cyp2c9", 1)).toBe("*1/*1");
     expect(categoryOf(createVoice("de", "adult"), "cyp2c9", 1)).toBe("*1/*1");
-    expect(categoryOf(english, "renal", 110)).toBe("normal");
+    expect(categoryOf(english, "renal", 101)).toBe("normal");
     expect(categoryOf(createVoice("de", "adult"), "renal", 20)).toBe("schwer");
     expect(categoryOf(createVoice("es", "adult"), "renal", 20)).toBe("grave");
+    expect(categoryOf(english, "renal", 10)).toBe("end stage");
+    expect(categoryOf(createVoice("de", "adult"), "renal", 10)).toBe("terminal");
+  });
+
+  it("sends a visitor who tries a question to the object it is about", () => {
+    // The two questions of the liver are the CYP2C9 activity, the one of the kidneys is the
+    // creatinine clearance, and an object is named by its marker.
+    const about: Readonly<Record<string, string>> = {liver: "cyp2c9", slow: "cyp2c9", kidneys: "renal"};
+    for (const locale of LOCALES) {
+      const roles = glimepirideRoles(createVoice(locale, "adult"));
+      for (const question of GLIMEPIRIDE_TEXT[locale].quiz) {
+        const marker = roles.find(role => role.id === about[question.id])?.markers[0];
+        expect(marker, `${locale} ${question.id}`).toBeDefined();
+        expect(question.tryIt?.match(/\d+/)?.[0], `${locale} ${question.id}`).toBe(String(marker));
+      }
+    }
   });
 });
 

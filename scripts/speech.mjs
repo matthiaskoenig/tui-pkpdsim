@@ -15,9 +15,7 @@ import {mkdir, writeFile} from "node:fs/promises";
 import {dirname, join} from "node:path";
 import {fileURLToPath} from "node:url";
 
-import {normalizeSpeech, speechKey} from "../packages/tui-kit/src/speech.ts";
-import {createVoice, LEVELS, LOCALES} from "../packages/tui-kit/src/voice.ts";
-import {words} from "../packages/tui-kit/src/words.ts";
+import {createVoice, LEVELS, LOCALES, normalizeSpeech, speechKey, words} from "@tui-core/kit";
 import {HUB_TEXT} from "../apps/table/src/text.ts";
 import {entryCopy, TABLES} from "../apps/table/src/tables.ts";
 import {CARDIO_TEXT} from "../packages/cardiovascular-table/src/text.ts";

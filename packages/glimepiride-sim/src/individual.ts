@@ -2,9 +2,9 @@
  * The individual the glimepiride model is solved for: the dose they take, the activity of their
  * CYP2C9, how cirrhotic their liver is, what their kidneys still clear and what they weigh.
  *
- * The parameters are the ones of `glimepiride_body_flat.xml`, and the named categories are the
- * ones the marimo application of the model uses, so a table and that application describe the
- * same patient with the same numbers.
+ * The parameters are the ones of `glimepiride_body_flat.xml` of glimepiride-model 0.7.0, and the
+ * named categories are the ones its simulation experiments use, so a table and the model describe
+ * the same patient with the same numbers.
  */
 
 /** The parameter of the model each control writes, and the values it may take. */
@@ -39,7 +39,7 @@ export const HEIGHT_PARAMETER = "HEIGHT";
 
 /**
  * The reference individual takes 4 mg, has two wild type alleles, no cirrhosis, a creatinine
- * clearance of 110 ml/min and is the reference adult female of 60 kg. The male body is the same
+ * clearance of 101 ml/min and is the reference adult female of 60 kg. The male body is the same
  * individual at the male reference of 73 kg and 176 cm.
  */
 /**
@@ -88,8 +88,10 @@ export const GLIMEPIRIDE_CONTROLS = {
     min: 0, max: 0.95, value: 0,
   },
   renal: {
+    // The model takes the creatinine clearance as its glomerular filtration rate, which is
+    // 101 ml/min in health (`KI__GFR_base`), and down to the end stage renal disease of 10 ml/min.
     id: "renal", parameter: "KI__f_renal_function", label: "Creatinine clearance", unit: "ml/min",
-    min: 10, max: 110, value: 110,
+    min: 10, max: 101, value: 101,
   },
   weight: {
     // From the lightest body of four years, which is where the tables start, to a heavy adult.
@@ -103,8 +105,12 @@ export type GlimepirideIndividual = {
   -readonly [K in keyof typeof GLIMEPIRIDE_CONTROLS]: number;
 };
 
-/** The creatinine clearance of a person whose kidneys work as the model expects. */
-export const NORMAL_CRCL = 110;
+/**
+ * The creatinine clearance of a person whose kidneys work as the model expects: its glomerular
+ * filtration rate in health, `KI__GFR_base` of glimepiride-model 0.7.0, which `KI__crcl` of the
+ * model is equal to.
+ */
+export const NORMAL_CRCL = 101;
 
 /** The reference individual of a body, which is who is simulated with nothing on the table. */
 export function referenceIndividual(sex: Sex = "female"): GlimepirideIndividual {

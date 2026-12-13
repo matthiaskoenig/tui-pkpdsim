@@ -10,19 +10,29 @@ import {GLIMEPIRIDE_CONTROLS, heightOf, parametersOf} from "./individual.ts";
 import type {GlimepirideIndividual} from "./individual.ts";
 
 /**
+ * The lumen of the gut, for the drug and each metabolite. The lumen of glimepiride is the
+ * dissolved tablet which has not been taken up yet; the lumen of M1 and M2 is what the liver has
+ * sent into the bile and the faeces have not yet carried out. The model names the two kinds of
+ * lumen differently, which is why they are spelled out rather than made from one pattern.
+ */
+export const LUMEN: Readonly<Record<"gli" | "m1" | "m2", string>> = {
+  gli: "GU__gli_lumen", m1: "Clumen_m1", m2: "Clumen_m2",
+};
+
+/**
  * The columns the table reads: the plasma, what leaves in the urine and in the faeces, and the
  * amount of the drug in every part of the body, which is in millimoles because the species of
  * the model are. A part which is a whole organ in the model is read as its own states: the
- * lumen of the gut is the tablet which has not been taken up, the liver is the hepatocytes and
- * the plasma of the organ together.
+ * lumen of the gut is the tablet which has not been taken up and the metabolites the bile has
+ * brought into it, the liver is the hepatocytes and the plasma of the organ together.
  */
 export const GLIMEPIRIDE_COLUMNS: readonly string[] = [
   "time", "[Cve_gli]", "[Cve_m1]", "[Cve_m2]", "[Cve_m1_m2]", "Aurine_m1_m2", "Afeces_gli",
   "PODOSE_gli", "Mr_gli", "Afeces_m1", "Afeces_m2",
   "GU__gli_stomach",
   // Only the tablet is swallowed, so only it has a stomach to dissolve in.
-  ...["gli", "m1", "m2"].flatMap(drug => [
-    `GU__${drug}_lumen`, `Cgu_plasma_${drug}`,
+  ...(["gli", "m1", "m2"] as const).flatMap(drug => [
+    LUMEN[drug], `Cgu_plasma_${drug}`,
     `LI__${drug}`, `Cli_plasma_${drug}`, `Cki_plasma_${drug}`,
     `Clu_${drug}`, `Clu_plasma_${drug}`, `Cre_${drug}`, `Cre_plasma_${drug}`,
     `Cve_${drug}`, `Car_${drug}`, `Cpo_${drug}`, `Chv_${drug}`,

@@ -64,7 +64,7 @@ const EN: GlimepirideCopy = {
       answer: "break",
       because: "The liver takes glimepiride apart with an enzyme called CYP2C9. What is left of it"
         + " is carried out of the blood by the kidneys.",
-      tryIt: "Try it: turn object 2 down and watch the curve climb.",
+      tryIt: "Try it: turn object 4 down and watch the curve climb.",
     },
     {
       id: "slow",
@@ -77,7 +77,7 @@ const EN: GlimepirideCopy = {
       answer: "slow",
       because: "A slow liver takes less apart every hour, so more of it stays. Weight spreads the"
         + " drug through more body, which lowers the level rather than raising it.",
-      tryIt: "Try it: turn object 2 to the left and read the peak.",
+      tryIt: "Try it: turn object 4 to the left and read the peak.",
     },
     {
       id: "kidneys",
@@ -90,7 +90,7 @@ const EN: GlimepirideCopy = {
       answer: "urine",
       because: "The kidneys filter the blood, and what they take out of it is in the urine. When"
         + " they work less well, more of the drug stays in the body.",
-      tryIt: "Try it: turn object 4 down and watch the number under the urine.",
+      tryIt: "Try it: turn object 6 down and watch the number under the urine.",
     },
   ],
   about: {
@@ -218,6 +218,7 @@ const EN: GlimepirideCopy = {
   },
   categories: {
     healthy: "healthy", normal: "normal", mild: "mild", moderate: "moderate", severe: "severe",
+    "end stage": "end stage",
   },
   traces: {gli: "glimepiride", m1: "M1", m2: "M2"},
   regions: {
@@ -273,7 +274,7 @@ const DE: GlimepirideCopy = {
       answer: "break",
       because: "Die Leber baut Glimepirid mit dem Enzym CYP2C9 ab. Was davon übrig bleibt, holen"
         + " die Nieren aus dem Blut.",
-      tryIt: "Probier es: Dreh Objekt 2 herunter und sieh zu, wie die Kurve steigt.",
+      tryIt: "Probier es: Dreh Objekt 4 herunter und sieh zu, wie die Kurve steigt.",
     },
     {
       id: "slow",
@@ -286,7 +287,7 @@ const DE: GlimepirideCopy = {
       answer: "slow",
       because: "Eine langsame Leber baut pro Stunde weniger ab, also bleibt mehr übrig. Gewicht"
         + " verteilt den Stoff auf mehr Körper und senkt den Spiegel eher, als dass es ihn hebt.",
-      tryIt: "Probier es: Dreh Objekt 2 nach links und lies den Spitzenwert ab.",
+      tryIt: "Probier es: Dreh Objekt 4 nach links und lies den Spitzenwert ab.",
     },
     {
       id: "kidneys",
@@ -299,7 +300,7 @@ const DE: GlimepirideCopy = {
       answer: "urine",
       because: "Die Nieren filtern das Blut, und was sie herausholen, steht im Urin. Arbeiten sie"
         + " schlechter, bleibt mehr davon im Körper.",
-      tryIt: "Probier es: Dreh Objekt 4 herunter und sieh dir die Zahl beim Urin an.",
+      tryIt: "Probier es: Dreh Objekt 6 herunter und sieh dir die Zahl beim Urin an.",
     },
   ],
   about: {
@@ -427,6 +428,7 @@ const DE: GlimepirideCopy = {
   },
   categories: {
     healthy: "gesund", normal: "normal", mild: "leicht", moderate: "mittel", severe: "schwer",
+    "end stage": "terminal",
   },
   traces: {gli: "Glimepirid", m1: "M1", m2: "M2"},
   regions: {
@@ -485,7 +487,7 @@ const ES: GlimepirideCopy = {
       answer: "break",
       because: "El hígado descompone la glimepirida con una enzima que se llama CYP2C9. Lo que"
         + " queda lo sacan los riñones de la sangre.",
-      tryIt: "Pruébalo: baja el objeto 2 y mira cómo sube la curva.",
+      tryIt: "Pruébalo: baja el objeto 4 y mira cómo sube la curva.",
     },
     {
       id: "slow",
@@ -498,7 +500,7 @@ const ES: GlimepirideCopy = {
       answer: "slow",
       because: "Un hígado lento descompone menos cada hora, así que queda más. El peso reparte el"
         + " fármaco por más cuerpo y baja el nivel en vez de subirlo.",
-      tryIt: "Pruébalo: gira el objeto 2 a la izquierda y lee el pico.",
+      tryIt: "Pruébalo: gira el objeto 4 a la izquierda y lee el pico.",
     },
     {
       id: "kidneys",
@@ -511,7 +513,7 @@ const ES: GlimepirideCopy = {
       answer: "urine",
       because: "Los riñones filtran la sangre, y lo que sacan de ella está en la orina. Si"
         + " trabajan peor, queda más fármaco en el cuerpo.",
-      tryIt: "Pruébalo: baja el objeto 4 y mira el número de la orina.",
+      tryIt: "Pruébalo: baja el objeto 6 y mira el número de la orina.",
     },
   ],
   about: {
@@ -639,6 +641,7 @@ const ES: GlimepirideCopy = {
   },
   categories: {
     healthy: "sano", normal: "normal", mild: "leve", moderate: "moderada", severe: "grave",
+    "end stage": "terminal",
   },
   traces: {gli: "glimepirida", m1: "M1", m2: "M2"},
   regions: {
