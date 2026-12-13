@@ -104,8 +104,9 @@ export function cardFor(
       : role.id === "temperature"
         ? copy.bile(formatNumber(readout.bile, 2))
         : copy.ofThePerfusion;
+  const written = (of: number): string => `${formatNumber(of, digits)} ${role.unit}`;
   return {
-    kind: "dial", title: role.label, value: `${formatNumber(value, digits)} ${role.unit}`,
+    kind: "dial", title: role.label, value: written(value), reference: written(role.reference),
     note, glyph: glyphFor(role, value), info: role.description,
   };
 }

@@ -127,6 +127,7 @@ export function cardFor(
     const copy = voice.pick(GLIMEPIRIDE_TEXT);
     return {
       kind: "dial", title: role.label, value: copy.doseCount(context.doses),
+      reference: copy.doseCount(Math.round(role.reference)),
       note: copy.everyMorning,
       glyph: glyphFor(role, value), info: role.description,
     };
@@ -134,6 +135,7 @@ export function cardFor(
   const category = categoryOf(voice, role.id, value);
   return {
     kind: "dial", title: role.label, value: formatValue(role, value),
+    reference: formatValue(role, role.reference),
     // A dial which has no clinical class says nothing twice: its value is on the card already.
     note: category,
     glyph: glyphFor(role, value), info: role.description,
